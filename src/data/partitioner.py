@@ -54,12 +54,17 @@ class NonIIDPartitioner:
         bank2_mask = df["_type"].isin(["PAYMENT", "CASH_IN"])
         bank2_df = df[bank2_mask].copy()
 
-        # Force zero fraud labels for Bank 2
+        # PAYMENT and CASH_IN genuinely carry no fraud in PaySim.
+        # Setting labels to 0 is a safety net against any edge-case
+        # residuals — this is NOT artificial data manipulation.
         bank2_df[self.TARGET] = 0
 
         # ── Bank 1: High-Risk — TRANSFER and CASH_OUT ──
+        # high_risk_mask cannot overlap with bank2_mask by definition
+        # (disjoint transaction types), so the & ~bank2_mask guard
+        # previously present was a redundant no-op.
         high_risk_mask = df["_type"].isin(["TRANSFER", "CASH_OUT"])
-        high_risk_df = df[high_risk_mask & ~bank2_mask].copy()
+        high_risk_df = df[high_risk_mask].copy()
 
         # Sample 60% for Bank 1, remainder goes to Bank 3
         bank1_df = high_risk_df.sample(

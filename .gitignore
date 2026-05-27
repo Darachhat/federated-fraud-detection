@@ -1,57 +1,120 @@
+# ─────────────────────────────────────────────
 # AI assistant context — local only
+# ─────────────────────────────────────────────
 CLAUDE.md
+SKILL.md
 
+# ─────────────────────────────────────────────
 # Data — never commit raw or processed data
+# ─────────────────────────────────────────────
 data/raw/
 data/processed/
 data/partitions/
+data/external/
+*.csv
+*.parquet
+*.feather
+*.h5
+*.hdf5
 
-# Models — never commit trained model files
+# ─────────────────────────────────────────────
+# Models — never commit trained model weights
+# ─────────────────────────────────────────────
 models/
+*.pt
+*.pth
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+*.bin
+*.safetensors
 
-# Logs
+# ─────────────────────────────────────────────
+# Logs & experiment outputs
+# ─────────────────────────────────────────────
 logs/
+*.log
+experiments/results/
+runs/
+mlruns/
+wandb/
+.neptune/
+lightning_logs/
 
+# ─────────────────────────────────────────────
 # Python
+# ─────────────────────────────────────────────
 __pycache__/
 *.py[cod]
+*$py.class
 *.egg-info/
+*.egg
 dist/
 build/
 .eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.prof
 
-# Virtual environment
+# ─────────────────────────────────────────────
+# Virtual environments
+# ─────────────────────────────────────────────
 venv/
 env/
+.venv/
+.env/
+ENV/
+
+# ─────────────────────────────────────────────
+# Environment variables / secrets
+# ─────────────────────────────────────────────
 .env
+.env.*
+!.env.example
+secrets.yaml
+secrets.json
 
+# ─────────────────────────────────────────────
 # Jupyter
+# ─────────────────────────────────────────────
 .ipynb_checkpoints/
+*.ipynb_checkpoints
 
-# OS
+# ─────────────────────────────────────────────
+# IDEs & editors
+# ─────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.spyderproject.db
+.spyproject/
+
+# ─────────────────────────────────────────────
+# OS artifacts
+# ─────────────────────────────────────────────
 .DS_Store
 Thumbs.db
+desktop.ini
 
-# Results — optional: remove if you want to track results
-experiments/results/
-```
+# ─────────────────────────────────────────────
+# Federated learning runtime artifacts
+# ─────────────────────────────────────────────
+*.round_*.json
+global_model_*.json
+bank*_round_*.json
 
----
-
-## How to Run — 4 Terminal Workflow
-```
-Terminal 0          Terminal 1          Terminal 2          Terminal 3
-─────────────       ─────────────       ─────────────       ─────────────
-run_server.py       run_client.py       run_client.py       run_client.py
-                    --bank bank1        --bank bank2        --bank bank3
-
-    │                    │                   │                   │
-    │◄────── bank1_round_1.json ─────────────┘                   │
-    │◄────── bank2_round_1.json ─────────────────────────────────┘
-    │◄────── bank3_round_1.json ─────────────────────────────────┘
-    │
-    │── JSON Tree Concatenation Algorithm ──►
-    │
-    │──── global_model_round_1.json ────────►│───────────────────►
-    │                                        │                   │
-    [Repeat for Rounds 2 → 5]
+# ─────────────────────────────────────────────
+# Demo — Nuxt.js / Node.js app
+# ─────────────────────────────────────────────
+demo/node_modules/
+demo/.nuxt/
+demo/.output/
+demo/.nitro/
+demo/dist/
+demo/.cache/

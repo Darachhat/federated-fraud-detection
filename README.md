@@ -57,7 +57,7 @@ Bank 1 ◄── federated global model ◄────────────�
 Bank 2 ◄── federated global model ◄────────────────────────┤
 Bank 3 ◄── federated global model ◄────────────────────────┘
 
-Result: Bank 2 AUPRC = 0.0000 → [FL Round 5 score]
+Result: Bank 2 AUPRC = 0.0000 → 0.9830 (FL Round 5)
         No raw data ever leaves any institution.
 ```
 
@@ -112,8 +112,6 @@ federated-fraud-detection/
 │   ├── 02_baseline_analysis.ipynb
 │   └── 03_federated_results_visualization.ipynb
 │
-├── CLAUDE.md                   # Instructions for Claude AI
-├── SKILL.md                    # Reusable project skill procedures
 ├── README.md
 ├── requirements.txt
 ├── setup.py
@@ -122,7 +120,7 @@ federated-fraud-detection/
 
 ---
 
-## Federated Learning Architecture Diagr`am
+## Federated Learning Architecture Diagram
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                     FEDERATED ROUND N                           │
@@ -261,14 +259,18 @@ jupyter notebook notebooks/03_federated_results_visualization.ipynb
 
 ## Experimental Results
 
-| Condition | Bank 1 AUPRC | Bank 2 AUPRC | Bank 3 AUPRC |
-|---|---|---|---|
-| **Local-Only** | 0.9514 | **0.0000** ⚠ | 0.9263 |
-| **Centralized** | 0.9442 | 0.9442 | 0.9442 |
-| **FL Round 5** | TBD | TBD | TBD |
+All results produced with `--rounds 5 --seed 42`.
 
-> ⚠ Bank 2 AUPRC = 0.0000 represents total fraud detection failure
-> under data isolation — the **blind spot problem**.
+| Condition | Bank 1 AUPRC | Bank 2 AUPRC | Bank 3 AUPRC | F1 (all banks) |
+|---|---|---|---|---|
+| **Local-Only (Round 0)** | 0.9343 | **0.5006** ⚠ | 0.9932 | 0.0541 / 0.0000 / 0.6556 |
+| **Centralized (upper bound)** | 0.9976 | 0.9976 | 0.9976 | 0.9516 |
+| **FL Round 1** | 0.9830 | 0.9830 | 0.9830 | 0.8430 |
+| **FL Round 5** | 0.9830 | 0.9830 | 0.9830 | 0.8526 |
+| **Privacy Tax** | −0.0146 (−1.46%) | — | — | — |
+
+> ⚠ Bank 2 AUPRC = 0.5006 at Local-Only represents near-random detection
+> (blind spot) — resolved to **0.9830** after just one federation round.
 
 ---
 
@@ -373,12 +375,12 @@ MIT License — see `LICENSE` for details.
 
 ## Citation
 ```bibtex
-@thesis{darachhat2025federated,
+@thesis{darachhat2026federated,
   title     = {A Federated Learning Framework for Early Fraud
                Detection using XGBoost: Balancing Model
                Performance and Data Privacy},
   author    = {Sothun Darachhat},
-  year      = {2025},
+  year      = {2026},
   school    = {Royal University of Phnom Penh},
   type      = {Bachelor's Thesis},
   supervisor = {Chhim Bunchhun}

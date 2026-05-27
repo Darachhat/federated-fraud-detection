@@ -131,6 +131,15 @@ class FederatedSimulation:
         """Load all bank training sets and the global test set."""
         self.logger.info("Loading datasets...")
 
+        # Validate all bank configs reference the same global test set
+        global_paths = [
+            cfg["data"]["global_test_path"] for cfg in self.bank_configs
+        ]
+        assert len(set(global_paths)) == 1, (
+            f"All bank configs must share the same global_test_path. "
+            f"Found: {set(global_paths)}"
+        )
+
         # Global test set — loaded once, shared across all banks
         global_test_path = self.bank_configs[0]["data"]["global_test_path"]
         self.global_test_df = load_dataframe(global_test_path)

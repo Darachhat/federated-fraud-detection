@@ -148,27 +148,28 @@ def fig1():
     ax.axis('off'); ax.set_facecolor('white')
     fig.patch.set_facecolor('white')
 
-    # ── COLOR PALETTE ──────────────────────────────────────────
-    C_B1     = '#1565C0'   # Bank 1 blue
-    C_B2     = '#B71C1C'   # Bank 2 red
-    C_B3     = '#1B5E20'   # Bank 3 green
-    C_SRV    = '#263238'   # Server dark
-    C_SRV2   = '#37474F'   # Server lighter
-    C_GOLD   = '#FFD54F'   # Accent gold
-    C_PRIV   = '#E8F5E9'   # Privacy banner bg
-    C_ARROW  = '#546E7A'   # Neutral arrows
+    # ── COLOR PALETTE (max 3 colors: Slate-950 dark, white, gold accent) ──
+    C_DARK   = '#0F172A'   # Slate-950 primary
+    C_B1     = '#0F172A'   # Bank 1 — slate-950
+    C_B2     = '#0F172A'   # Bank 2 — slate-950
+    C_B3     = '#0F172A'   # Bank 3 — slate-950
+    C_SRV    = '#0F172A'   # Server dark — slate-950
+    C_SRV2   = '#1E293B'   # Server lighter — slate-800
+    C_GOLD   = '#FFD54F'   # Accent gold (highlight only)
+    C_PRIV   = '#F1F5F9'   # Privacy banner bg — slate-100
+    C_ARROW  = '#94A3B8'   # Neutral arrows — slate-400
 
     # ╔══════════════════════════════════════════════════════════╗
     # ║  ROW 1: CLIENT BANKS — Local Data (top)                 ║
     # ╚══════════════════════════════════════════════════════════╝
     bank_data = [
-        (0.4,  C_B1, 'BANK 1', 'High-Risk',
+        (0.4,  C_B1, 'Simulated Bank 1', 'High-Risk',
          'TRANSFER + CASH_OUT',
          '1,064,011 records', '3,077 fraud (0.29%)'),
-        (5.6,  C_B2, 'BANK 2', 'Retail / Blind Spot',
+        (5.6,  C_B2, 'Simulated Bank 2', 'Retail / Blind Spot',
          'PAYMENT + CASH_IN',
          '2,272,208 records', '0 fraud (0.00%)'),
-        (10.8, C_B3, 'BANK 3', 'Mixed',
+        (10.8, C_B3, 'Simulated Bank 3', 'Mixed',
          'All remaining types',
          '735,859 records', '2,129 fraud (0.29%)'),
     ]
@@ -177,18 +178,11 @@ def fig1():
         # Main bank card
         rbox(ax, bx, 7.8, 4.8, 2.7, col, ec='white', lw=2.5, r=0.20)
 
-        # Bank icon circle
-        circle = plt.Circle((bx+0.55, 9.85), 0.32,
-                             color='white', alpha=0.25, lw=0)
-        ax.add_patch(circle)
-        txt(ax, bx+0.55, 9.85, '[B]',
-            fontsize=11, fontweight='bold', color='white')
-
-        # Bank name
+        # Bank name (no icon — clean label)
         txt(ax, bx+2.4, 10.05, name,
-            fontsize=14, fontweight='bold', color='white')
+            fontsize=13, fontweight='bold', color='white')
         # Profile subtitle
-        txt(ax, bx+2.4, 9.58, profile,
+        txt(ax, bx+2.4, 9.60, profile,
             fontsize=10, color='white', alpha=0.92)
 
         # Divider line
@@ -228,13 +222,13 @@ def fig1():
                     arrowprops=dict(**arrow_down, color=col))
 
     # Arrow labels (left side)
-    txt(ax, 2.8, 7.15, 'JSON trees',
+    txt(ax, 2.8,  7.15, 'JSON model files',
         fontsize=8.5, color=C_B1, fontweight='bold',
         fontstyle='italic')
-    txt(ax, 8.0, 7.15, 'JSON trees',
+    txt(ax, 8.0,  7.15, 'JSON model files',
         fontsize=8.5, color=C_B2, fontweight='bold',
         fontstyle='italic')
-    txt(ax, 13.2, 7.15, 'JSON trees',
+    txt(ax, 13.2, 7.15, 'JSON model files',
         fontsize=8.5, color=C_B3, fontweight='bold',
         fontstyle='italic')
 
@@ -245,27 +239,26 @@ def fig1():
     rbox(ax, 1.5, 4.4, 13.0, 2.1, C_SRV,
          ec='white', lw=2.5, alpha=0.95, r=0.18)
 
-    # Server icon
-    circle_s = plt.Circle((3.0, 5.45), 0.38,
-                           color=C_GOLD, alpha=0.30, lw=0)
-    ax.add_patch(circle_s)
-    txt(ax, 3.0, 5.45, '[S]',
-        fontsize=14, fontweight='bold', color=C_GOLD)
+    # Server icon removed — replaced with clean text label
+    txt(ax, 3.0, 5.45, 'SERVER',
+        fontsize=10, fontweight='bold', color=C_GOLD, alpha=0.80)
 
     # Server title + subtitle
     txt(ax, 5.5, 5.72, 'GLOBAL SERVER',
         fontsize=14, fontweight='bold', color='white', ha='left')
     txt(ax, 5.5, 5.20, 'JSON Tree Concatenation Algorithm',
         fontsize=11, color='white', alpha=0.92, ha='left')
+    # (subtitle unchanged — already correct)
 
     # Formula box (right side of server)
     rbox(ax, 9.8, 4.65, 4.4, 1.6, C_SRV2,
          ec=C_GOLD, lw=2, alpha=0.95, r=0.14)
-    txt(ax, 12.0, 5.58, 'y-hat = Sum f_k(x)',
-        fontsize=14, color=C_GOLD,
-        fontweight='bold', fontstyle='italic')
-    txt(ax, 12.0, 5.05, 'for k in T1 + T2 + T3',
-        fontsize=10, color='white', alpha=0.85)
+    txt(ax, 12.0, 5.62,
+        r'$\hat{y}_{fed}(x) = \sum_c \sum_k f_{c,k}(x)$',
+        fontsize=12, color=C_GOLD,
+        fontweight='bold')
+    txt(ax, 12.0, 5.10, 'c = client bank,  k = tree index',
+        fontsize=9, color='white', alpha=0.85)
 
     # Round indicator badges
     for i in range(5):
@@ -300,16 +293,18 @@ def fig1():
     # ╔══════════════════════════════════════════════════════════╗
     # ║  ROW 3: FEDERATED RESULTS (bottom cards)                ║
     # ╚══════════════════════════════════════════════════════════╝
+    fl_auprc = FL['bank1']['auprc'][-1]   # same for all banks
+    fl_f1    = FL['bank1']['f1'][-1]      # same for all banks
     result_data = [
-        (0.4,  C_B1, 'BANK 1 -- Federated',
-         'AUPRC = 0.9830', 'F1 = 0.8526',
-         'Local: 0.9343 -> 0.9830'),
-        (5.6,  C_B2, 'BANK 2 -- Federated',
-         'AUPRC = 0.9830', 'F1 = 0.8526',
-         'Local: 0.5006 -> 0.9830  [!]'),
-        (10.8, C_B3, 'BANK 3 -- Federated',
-         'AUPRC = 0.9830', 'F1 = 0.8526',
-         'Local: 0.9932 -> 0.9830'),
+        (0.4,  C_B1, 'Simulated Bank 1 — Federated',
+         f'AUPRC = {fl_auprc:.4f}', f'F1 = {fl_f1:.4f}',
+         f'Local: {LOCAL["bank1"]["auprc"]:.4f} \u2192 {fl_auprc:.4f}'),
+        (5.6,  C_B2, 'Simulated Bank 2 — Federated',
+         f'AUPRC = {fl_auprc:.4f}', f'F1 = {fl_f1:.4f}',
+         f'Local: {LOCAL["bank2"]["auprc"]:.4f} \u2192 {fl_auprc:.4f}  [!]'),
+        (10.8, C_B3, 'Simulated Bank 3 — Federated',
+         f'AUPRC = {fl_auprc:.4f}', f'F1 = {fl_f1:.4f}',
+         f'Local: {LOCAL["bank3"]["auprc"]:.4f} \u2192 {fl_auprc:.4f}'),
     ]
 
     for rx, col, title, auprc, f1, delta in result_data:
@@ -328,31 +323,37 @@ def fig1():
         if '[!]' in delta:
             txt(ax, rx+2.4, 1.95, delta,
                 fontsize=9, fontweight='bold', color=C_GOLD)
-            txt(ax, rx+2.4, 1.65, 'Blind Spot Resolved in Round 1',
+            txt(ax, rx+2.4, 1.65, 'Blind Spot Reduced after Federation',
                 fontsize=7.5, fontweight='bold', color='white',
                 alpha=0.85)
         else:
             txt(ax, rx+2.4, 1.85, delta,
                 fontsize=8.5, color='white', alpha=0.80)
 
+    # Shared-model note + PaySim provenance note
+    txt(ax, 8.0, 1.30,
+        'The same federated global model is distributed to all participating banks.',
+        fontsize=8.5, color='#64748B', fontstyle='italic')
+
     # ╔══════════════════════════════════════════════════════════╗
-    # ║  PRIVACY GUARANTEE BANNER (bottom)                      ║
+    # ║  RAW-DATA ISOLATION BANNER (moved up from edge)         ║
     # ╚══════════════════════════════════════════════════════════╝
-    rbox(ax, 0.4, 0.15, 15.2, 0.95,
-         C_PRIV, ec='#43A047', lw=2.5, alpha=1.0, r=0.12)
+    rbox(ax, 0.4, 0.22, 15.2, 0.95,
+         C_PRIV, ec='#94A3B8', lw=1.5, alpha=1.0, r=0.12)
 
-    # Shield icon
-    txt(ax, 1.2, 0.62, '[SAFE]',
-        fontsize=10, fontweight='bold', color='#1B5E20')
+    txt(ax, 5.5, 0.82,
+        'Raw-Data Isolation',
+        fontsize=11, fontweight='bold', color='#0F172A', ha='left')
+    txt(ax, 8.3, 0.40,
+        'No raw transaction records are transferred between participating '
+        'institutions at any stage; only JSON model files are exchanged.',
+        fontsize=8.5, color='#334155')
 
-    txt(ax, 8.3, 0.68,
-        'PRIVACY GUARANTEE',
-        fontsize=12, fontweight='bold', color='#1B5E20')
-    txt(ax, 8.3, 0.32,
-        'No raw transaction data is transferred between any '
-        'institution -- only serialized JSON tree structures '
-        '(split features, thresholds, leaf scores)',
-        fontsize=9, color='#2E7D32')
+    # PaySim dataset provenance note
+    txt(ax, 8.0, 0.10,
+        'Bank 1, Bank 2, and Bank 3 are simulated client banks '
+        'created from the PaySim dataset.',
+        fontsize=7.5, color='#94A3B8', fontstyle='italic')
 
     # ── Title ──────────────────────────────────────────────────
     ax.set_title(
@@ -410,9 +411,7 @@ def fig2():
     axes[1].set_facecolor('#FAFAFA')
 
     fig.suptitle(
-        'Figure 2: PaySim Dataset -- Extreme Class Imbalance\n'
-        'Fraud Prevalence = 0.13%  |  773:1 Imbalance Ratio  |  '
-        'Accuracy EXCLUDED throughout this thesis',
+        'Figure 2: PaySim Dataset Class Distribution',
         fontsize=12, fontweight='bold', fontfamily=FONT_FAMILY)
     save('fig2_class_distribution')
 
@@ -421,6 +420,12 @@ def fig2():
 # FIGURE 3  Amount Distribution Before/After Log
 # ══════════════════════════════════════════════════════════════
 def fig3():
+    # NOTE: This figure is ILLUSTRATIVE.
+    # It uses synthetically generated amount values whose statistical
+    # properties (exponential + uniform mixture) approximate the real
+    # PaySim distribution. The actual PaySim CSV is not loaded here to
+    # keep figure generation self-contained and fast. This is explicitly
+    # stated in the thesis caption: "illustrative distribution".
     np.random.seed(42)
     legit_amt = np.concatenate([
         np.random.exponential(scale=45_000, size=75_000),
@@ -455,7 +460,7 @@ def fig3():
                         edgecolor='white', alpha=0.88)
         axes[0, i].set_title(tr, fontweight='bold', fontsize=11,
                               fontfamily=FONT_FAMILY)
-        axes[0, i].set_xlabel('Amount (USD)', fontfamily=FONT_FAMILY)
+        axes[0, i].set_xlabel('Transaction Amount', fontfamily=FONT_FAMILY)
         axes[0, i].set_ylabel('Frequency', fontfamily=FONT_FAMILY)
         axes[0, i].xaxis.set_major_formatter(
             plt.FuncFormatter(fmt_x))
@@ -472,8 +477,7 @@ def fig3():
     fig.suptitle(
         'Figure 3: Transaction Amount Distribution -- '
         'Raw vs. Log1p-Transformed\n'
-        'Logarithmic transformation normalises right-skewed '
-        'distribution for XGBoost training',
+        'log1p transformation reduces right-skewness',
         fontsize=12, fontweight='bold', fontfamily=FONT_FAMILY)
     save('fig3_amount_distribution')
 
@@ -517,10 +521,7 @@ def fig4():
     max_total = max(totals)
     axes[0].set_ylim(0, max_total * 1.22)
 
-    # Legend placed lower-right to avoid the tallest bar
-    axes[0].legend(fontsize=10, prop={'family': FONT_FAMILY},
-                   loc='upper right',
-                   bbox_to_anchor=(0.98, 0.98))
+    # No legend — bars are labelled by bank name on x-axis
     axes[0].set_facecolor('#FAFAFA')
 
     # Count labels placed INSIDE the top of each bar
@@ -565,9 +566,7 @@ def fig4():
 
     fig.suptitle(
         'Figure 4: Non-IID Dataset Partitioning Across '
-        'Three Client Banks\n'
-        'Bank 2 holds zero fraud labels -- '
-        'structural condition causing the Blind Spot Problem',
+        'Three Client Banks',
         fontsize=12, fontweight='bold', fontfamily=FONT_FAMILY)
     save('fig4_partition_statistics')
 
@@ -581,22 +580,22 @@ def fig5():
     ax.axis('off'); ax.set_facecolor('white')
     fig.patch.set_facecolor('white')
 
-    # ── Colors ─────────────────────────────────────────────────
-    C_CLIENT = '#1565C0'   # Client-side blue
-    C_SERVER = '#E65100'   # Server-side orange
-    C_DARK   = '#263238'
-    C_GOLD   = '#FFD54F'
-    C_PRIV   = '#E8F5E9'
-    C_FORM   = '#FFF8E1'
+    # ── Colors (max 3: Slate-950, white, gold accent) ──────────
+    C_CLIENT = '#0F172A'   # Slate-950 — client boxes
+    C_SERVER = '#1E293B'   # Slate-800 — server boxes (slight contrast)
+    C_DARK   = '#0F172A'   # Slate-950
+    C_GOLD   = '#FFD54F'   # Gold accent
+    C_PRIV   = '#F1F5F9'   # Slate-100 — banner bg
+    C_FORM   = '#F1F5F9'   # Slate-100 — formula banner bg
 
     # ╔══════════════════════════════════════════════════════════╗
     # ║  SECTION HEADER: CLIENT-SIDE                            ║
     # ╚══════════════════════════════════════════════════════════╝
-    rbox(ax, 0.3, 10.55, 15.4, 0.55, C_CLIENT,
-         ec='white', lw=2, alpha=0.15, r=0.10)
+    rbox(ax, 0.3, 10.55, 15.4, 0.55, C_DARK,
+         ec='white', lw=2, alpha=0.12, r=0.10)
     txt(ax, 0.8, 10.82,
         'CLIENT-SIDE  (Each Bank Independently)',
-        fontsize=11, fontweight='bold', color=C_CLIENT,
+        fontsize=11, fontweight='bold', color=C_DARK,
         ha='left')
 
     # ── STEP 1 ─────────────────────────────────────────────────
@@ -625,7 +624,7 @@ def fig5():
         fontsize=9, color='white', alpha=0.85)
 
     # ── STEP 2 ─────────────────────────────────────────────────
-    rbox(ax, 8.3, 8.3, 7.2, 2.1, '#0D47A1',
+    rbox(ax, 8.3, 8.3, 7.2, 2.1, C_CLIENT,
          ec='white', lw=2.5, alpha=0.92, r=0.16)
 
     circle2 = plt.Circle((9.0, 9.90), 0.38,
@@ -669,11 +668,11 @@ def fig5():
     # ╔══════════════════════════════════════════════════════════╗
     # ║  SECTION HEADER: SERVER-SIDE                            ║
     # ╚══════════════════════════════════════════════════════════╝
-    rbox(ax, 0.3, 6.35, 15.4, 0.55, C_SERVER,
-         ec='white', lw=2, alpha=0.15, r=0.10)
+    rbox(ax, 0.3, 6.35, 15.4, 0.55, C_DARK,
+         ec='white', lw=2, alpha=0.12, r=0.10)
     txt(ax, 0.8, 6.62,
         'SERVER-SIDE  (Global Server -- Aggregation)',
-        fontsize=11, fontweight='bold', color=C_SERVER,
+        fontsize=11, fontweight='bold', color=C_DARK,
         ha='left')
 
     # ── STEP 3 ─────────────────────────────────────────────────
@@ -707,7 +706,7 @@ def fig5():
             alpha=0.95 if i == 0 else 0.80, ha='center')
 
     # ── STEP 4 ─────────────────────────────────────────────────
-    rbox(ax, 8.3, 3.75, 7.2, 2.45, '#BF360C',
+    rbox(ax, 8.3, 3.75, 7.2, 2.45, C_SERVER,
          ec='white', lw=2.5, alpha=0.92, r=0.16)
 
     circle4 = plt.Circle((9.0, 5.75), 0.38,
@@ -744,10 +743,10 @@ def fig5():
     # ║  FORMULA BANNER                                         ║
     # ╚══════════════════════════════════════════════════════════╝
     rbox(ax, 0.5, 2.50, 15.0, 1.05, C_FORM,
-         ec='#F9A825', lw=2.5, alpha=1.0, r=0.12)
+         ec='#94A3B8', lw=1.5, alpha=1.0, r=0.12)
     txt(ax, 8.0, 3.20,
-        'Theoretical Basis (Additive Scoring Semantics)',
-        fontsize=10, fontweight='bold', color='#E65100')
+        'Theoretical Basis: XGBoost additive scoring enables tree-list concatenation.',
+        fontsize=10, fontweight='bold', color=C_DARK)
     txt(ax, 8.0, 2.78,
         'y-hat_fed = Sum f_k(x) for k in T1  +  '
         'Sum f_k(x) for k in T2  +  '
@@ -759,24 +758,23 @@ def fig5():
     # ║  PRIVACY GUARANTEE BANNER                               ║
     # ╚══════════════════════════════════════════════════════════╝
     rbox(ax, 0.5, 1.20, 15.0, 1.10, C_PRIV,
-         ec='#43A047', lw=2.5, alpha=1.0, r=0.12)
+         ec='#94A3B8', lw=1.5, alpha=1.0, r=0.12)
     txt(ax, 8.0, 1.95,
-        'PRIVACY GUARANTEE',
-        fontsize=12, fontweight='bold', color='#1B5E20')
+        'Raw-Data Isolation',
+        fontsize=12, fontweight='bold', color=C_DARK)
     txt(ax, 8.0, 1.52,
-        'No raw transaction data transferred at any step '
-        '-- only JSON model files',
-        fontsize=9.5, color='#2E7D32')
+        'No raw transaction records are transferred at any step; '
+        'only JSON model files are exchanged.',
+        fontsize=9.5, color='#334155')
     txt(ax, 8.0, 1.28,
         '(split features, split thresholds, leaf scores, '
         'tree metadata)',
-        fontsize=8.5, color='#388E3C', fontstyle='italic')
+        fontsize=8.5, color='#64748B', fontstyle='italic')
 
     # ── Title ──────────────────────────────────────────────────
     ax.set_title(
-        'Figure 5: JSON Tree Concatenation Algorithm -- '
-        'Four-Step Aggregation Process\n'
-        'Primary Technical Contribution of this Thesis',
+        'Figure 5: JSON Tree Concatenation Algorithm \u2014 '
+        'Four-Step Aggregation Process',
         fontsize=14, fontweight='bold', pad=16,
         fontfamily=FONT_FAMILY)
     save('fig5_algorithm_diagram')
@@ -786,64 +784,97 @@ def fig5():
 # FIGURE 6  Federated Training Protocol
 # ══════════════════════════════════════════════════════════════
 def fig6():
-    fig, ax = plt.subplots(figsize=(14, 8))
-    ax.set_xlim(0, 14); ax.set_ylim(0, 8.5)
+    # ── Colors (Slate-950 palette, max 3) ──────────────────────
+    C_SRV   = '#0F172A'   # Slate-950 — server
+    C_B1    = '#1E293B'   # Slate-800 — Bank 1
+    C_B2    = '#334155'   # Slate-700 — Bank 2
+    C_B3    = '#475569'   # Slate-600 — Bank 3
+    C_GOLD  = '#FFD54F'   # Gold — server-to-client arrows
+    C_PRIV  = '#F1F5F9'   # Slate-100 — banner bg
+    C_SLATE = '#94A3B8'   # Slate-400 — neutral elements
+
+    fig, ax = plt.subplots(figsize=(14, 10))
+    ax.set_xlim(0, 14); ax.set_ylim(0, 10)
     ax.axis('off'); ax.set_facecolor('white')
     fig.patch.set_facecolor('white')
 
+    # ── Terminal cards ─────────────────────────────────────────
     terminals = [
-        (0.3,  '#37474F', 'Terminal 0', 'Global Server',  'Aggregation Hub'),
-        (3.8,  '#1565C0', 'Terminal 1', 'Bank 1',         'High-Risk'),
-        (7.3,  '#C62828', 'Terminal 2', 'Bank 2',         'Retail / Blind Spot'),
-        (10.8, '#2E7D32', 'Terminal 3', 'Bank 3',         'Mixed'),
+        (0.3,  C_SRV, 'Terminal 0', 'Global Server',  'Aggregation Hub'),
+        (3.8,  C_B1,  'Terminal 1', 'Bank 1',          'High-Risk'),
+        (7.3,  C_B2,  'Terminal 2', 'Bank 2',          'Retail / Blind Spot'),
+        (10.8, C_B3,  'Terminal 3', 'Bank 3',          'Mixed'),
     ]
     for x, col, term, name, role in terminals:
-        rbox(ax, x, 6.5, 2.9, 1.7, col, alpha=0.92, r=0.18)
-        txt(ax, x+1.45, 7.65, term,
-            fontsize=9, color='white', alpha=0.85,
+        rbox(ax, x, 8.05, 2.9, 1.7, col, alpha=0.95, r=0.18)
+        txt(ax, x+1.45, 9.20, term,
+            fontsize=9, color='white', alpha=0.82,
             fontfamily=FONT_FAMILY)
-        txt(ax, x+1.45, 7.22, name,
+        txt(ax, x+1.45, 8.77, name,
             fontsize=11, fontweight='bold', color='white',
             fontfamily=FONT_FAMILY)
-        txt(ax, x+1.45, 6.82, role,
+        txt(ax, x+1.45, 8.37, role,
             fontsize=9, color='white', alpha=0.88,
             fontfamily=FONT_FAMILY)
 
-    round_ys    = [5.6, 4.5, 3.4, 2.3, 1.2]
-    round_ecols = ['#1565C0','#C62828','#2E7D32','#E65100','#6A1B9A']
+    # ── Arrow direction legend (just below terminals) ──────────
+    ax.text(6.5, 7.72,
+            '\u2190  JSON model files  (Client \u2192 Server)',
+            ha='center', fontsize=9, color=C_SLATE,
+            fontstyle='italic', fontfamily=FONT_FAMILY)
+    ax.text(6.5, 7.45,
+            '\u2192  Federated global model  (Server \u2192 Clients)',
+            ha='center', fontsize=9, color='#64748B',
+            fontstyle='italic', fontfamily=FONT_FAMILY)
 
-    for i, (ry, re) in enumerate(zip(round_ys, round_ecols)):
+    # ── Communication rounds ───────────────────────────────────
+    round_ys = [6.60, 5.60, 4.60, 3.60, 2.60]
+
+    for i, ry in enumerate(round_ys):
         ax.text(0.05, ry+0.28, f'Round {i+1}',
                 ha='left', va='center',
-                fontsize=9.5, fontweight='bold', color=re,
+                fontsize=9.5, fontweight='bold', color='#0F172A',
                 fontfamily=FONT_FAMILY)
+        # Client -> Server (slate/grey, upper lane)
         for bx in [3.8, 7.3, 10.8]:
-            ax.annotate('', xy=(1.2, ry+0.28), xytext=(bx, ry+0.28),
+            ax.annotate('', xy=(1.2, ry+0.40), xytext=(bx, ry+0.40),
                         arrowprops=dict(arrowstyle='->',
-                                        color='#78909C', lw=1.4,
+                                        color=C_SLATE, lw=1.4,
                                         connectionstyle='arc3,rad=0'))
+        # Server -> Clients (gold, lower lane)
         for bx in [3.8, 7.3, 10.8]:
-            ax.annotate('', xy=(bx, ry+0.05), xytext=(1.2, ry+0.05),
+            ax.annotate('', xy=(bx, ry+0.12), xytext=(1.2, ry+0.12),
                         arrowprops=dict(arrowstyle='->',
-                                        color=re, lw=1.8,
+                                        color=C_GOLD, lw=1.8,
                                         connectionstyle='arc3,rad=0'))
 
-    ax.text(6.5, 5.98,
-            '<- JSON model files  (client -> server)',
-            ha='center', fontsize=9,
-            color='#78909C', fontstyle='italic',
-            fontfamily=FONT_FAMILY)
-    ax.text(6.5, 0.75,
-            '-> Federated global model  (server -> clients)',
-            ha='center', fontsize=9,
-            color='#546E7A', fontstyle='italic',
-            fontfamily=FONT_FAMILY)
+    # ── Raw-Data Isolation banner ──────────────────────────────
+    rbox(ax, 0.3, 1.60, 13.4, 0.72, C_PRIV,
+         ec=C_SLATE, lw=1.5, alpha=1.0, r=0.10)
+    txt(ax, 7.0, 2.05,
+        'Raw-Data Isolation',
+        fontsize=11, fontweight='bold', color='#0F172A')
+    txt(ax, 7.0, 1.77,
+        'No raw transaction records are transferred; '
+        'only JSON model files and federated model artifacts are exchanged.',
+        fontsize=8.5, color='#334155')
 
+    # ── Deduplication note ─────────────────────────────────────
+    rbox(ax, 0.3, 0.75, 13.4, 0.70, C_PRIV,
+         ec=C_SLATE, lw=1.0, alpha=0.80, r=0.10)
+    txt(ax, 7.0, 1.17,
+        'Deduplication note:',
+        fontsize=8.5, fontweight='bold', color='#0F172A')
+    txt(ax, 7.0, 0.90,
+        'Duplicate trees are excluded; only newly trained trees are '
+        'aggregated in later rounds to prevent uncontrolled model growth.',
+        fontsize=8, color='#475569', fontstyle='italic')
+
+    # ── Title ──────────────────────────────────────────────────
     ax.set_title(
-        'Figure 6: Federated Training Protocol -- '
-        '5 Communication Rounds\n'
-        '4-Terminal Architecture: Global Server + 3 Client Banks',
-        fontsize=13, fontweight='bold', pad=12,
+        'Figure 6: Federated Training Protocol \u2014 '
+        'Five-Round Communication Diagram',
+        fontsize=13, fontweight='bold', pad=14,
         fontfamily=FONT_FAMILY)
     save('fig6_training_protocol')
 
@@ -866,7 +897,7 @@ def fig7():
             label='Good model  (AUPRC ~ 0.72)')
     ax.fill_between(r, p_good, alpha=0.10, color='#2E7D32')
     ax.axhline(y=0.0013, color='#C62828', lw=2.0, ls='--',
-               label='Random classifier  (AUPRC ~ 0.50)')
+               label='Random classifier baseline  (AUPRC ≈ fraud prevalence ≈ 0.0013)')
 
     ax.annotate('Shaded area\n= AUPRC',
                 xy=(0.35, 0.68), xytext=(0.55, 0.85),
@@ -882,7 +913,7 @@ def fig7():
     ax.set_title(
         'Figure 7: Precision-Recall Curve -- '
         'AUPRC Conceptual Illustration\n'
-        'Higher AUPRC = Better fraud detection under class imbalance',
+        'Higher AUPRC Indicates Better Minority-Class Detection',
         fontsize=12, fontweight='bold', fontfamily=FONT_FAMILY)
     ax.set_xlim(0, 1.02); ax.set_ylim(0, 1.06)
     ax.legend(loc='upper right', fontsize=11, framealpha=0.9,
@@ -898,9 +929,9 @@ def fig8():
     fig, ax = plt.subplots(figsize=(10, 6))
     fig.patch.set_facecolor('white')
 
-    metrics = ['Accuracy\n(Degenerate\nClassifier)',
-               'AUPRC\n(Degenerate\nClassifier)',
-               'F1-Score\n(Degenerate\nClassifier)']
+    metrics = ['Accuracy\n(Majority-Class\nClassifier)',
+               'AUPRC\n(Majority-Class\nClassifier)',
+               'F1-Score\n(Majority-Class\nClassifier)']
     values  = [0.9987, 0.0013, 0.0000]
     colors  = ['#EF5350', '#42A5F5', '#42A5F5']
 
@@ -917,7 +948,7 @@ def fig8():
     ax.set_ylabel('Score', fontsize=12, fontfamily=FONT_FAMILY)
     ax.set_title(
         'Figure 8: Accuracy Exclusion Justification\n'
-        'Degenerate Classifier -- '
+        'Majority-Class Classifier -- '
         'Predicts "Legitimate" for Every Transaction',
         fontsize=12, fontweight='bold', fontfamily=FONT_FAMILY)
     ax.set_facecolor('#FAFAFA')
@@ -962,7 +993,7 @@ def fig9():
                       edgecolor='white', width=0.5)
         ax.axhline(y=ref, color='#37474F', ls='--', lw=2.2,
                    alpha=0.85,
-                   label=f'Centralized ceiling ({ref:.4f})')
+                   label=f'Centralized baseline ({ref:.4f})')
         ax.set_xticks(x)
         ax.set_xticklabels(blabels, fontsize=10,
                            fontfamily=FONT_FAMILY)
@@ -1031,7 +1062,7 @@ def fig10():
     ax.set_title(
         'Figure 10: Precision-Recall Curve -- '
         'Centralized Baseline\n'
-        'Privacy-Violated Upper Bound  [!]  Not for deployment',
+        'Centralized Baseline \u2014 Raw-Data-Pooling Reference Benchmark',
         fontsize=12, fontweight='bold', fontfamily=FONT_FAMILY)
     ax.set_xlim(0, 1.02); ax.set_ylim(0, 1.06)
     ax.legend(loc='upper right', fontsize=11,
@@ -1061,7 +1092,7 @@ def fig11():
 
     ax.axhline(y=CENTRALIZED_AUPRC, color='#37474F',
                ls='--', lw=2.2, alpha=0.85,
-               label=f'Centralized ceiling ({CENTRALIZED_AUPRC:.4f})')
+               label=f'Centralized baseline ({CENTRALIZED_AUPRC:.4f})')
     ax.annotate(
         'Bank 2:\n0.5006 -> 0.9830\nin Round 1',
         xy=(1, 0.9830), xytext=(1.5, 0.77),
@@ -1074,9 +1105,8 @@ def fig11():
     ax.set_ylabel('AUPRC', fontsize=12, fontfamily=FONT_FAMILY)
     ax.set_title(
         'Figure 11: AUPRC Trajectory Across '
-        '5 Federated Communication Rounds\n'
-        'Bank 2 recovers from 0.5006 (random) to 0.9830 -- '
-        'achieved in Round 1',
+        'Five Federated Communication Rounds\n'
+        'Bank 2 improves from AUPRC = 0.5006 to 0.9830 after Round 1',
         fontsize=12, fontweight='bold', fontfamily=FONT_FAMILY)
     ax.set_xticks(FL_ROUNDS)
     ax.set_xticklabels(['Round 0\n(Local-Only)',
@@ -1111,15 +1141,16 @@ def fig12():
 
     ax.axhline(y=CENTRALIZED_F1, color='#37474F',
                ls='--', lw=2.2, alpha=0.85,
-               label=f'Centralized ceiling ({CENTRALIZED_F1:.4f})')
+               label=f'Centralized baseline ({CENTRALIZED_F1:.4f})')
 
     ax.set_xlabel('Federation Round', fontsize=12,
                   fontfamily=FONT_FAMILY)
     ax.set_ylabel('F1-Score', fontsize=12, fontfamily=FONT_FAMILY)
     ax.set_title(
         'Figure 12: F1-Score Trajectory Across '
-        '5 Federated Communication Rounds\n'
-        'All banks converge to F1 = 0.8526 from Round 2 onward',
+        'Five Federated Communication Rounds\n'
+        'Bank 2 improves from F1 = 0.0000 to 0.8430 in Round 1 '
+        'and 0.8526 from Round 2 onward',
         fontsize=12, fontweight='bold', fontfamily=FONT_FAMILY)
     ax.set_xticks(FL_ROUNDS)
     ax.set_xticklabels(['Round 0\n(Local-Only)',
@@ -1148,8 +1179,8 @@ def fig13():
         [b2_auprc, b2_f1],
         ['AUPRC', 'F1-Score'],
         [CENTRALIZED_AUPRC, CENTRALIZED_F1],
-        [f'Centralized ceiling ({CENTRALIZED_AUPRC:.4f})',
-         f'Centralized ceiling ({CENTRALIZED_F1:.4f})'],
+        [f'Centralized baseline ({CENTRALIZED_AUPRC:.4f})',
+         f'Centralized baseline ({CENTRALIZED_F1:.4f})'],
     ):
         ax.plot(FL_ROUNDS, vals, marker='o', lw=3.0,
                 markersize=12, color='#C62828',
@@ -1170,8 +1201,8 @@ def fig13():
                       fontfamily=FONT_FAMILY)
         ax.set_ylabel(ylabel, fontsize=12, fontfamily=FONT_FAMILY)
         ax.set_title(
-            f'Bank 2 -- {ylabel} Recovery\n'
-            '(Blind Spot -> Functional Detector)',
+            f'Bank 2 -- {ylabel} Trajectory\n'
+            '(Blind Spot Reduction via Federated Learning)',
             fontweight='bold', fontsize=12,
             fontfamily=FONT_FAMILY)
         ax.set_xticks(FL_ROUNDS)
@@ -1182,7 +1213,7 @@ def fig13():
         ax.legend(fontsize=10, prop={'family': FONT_FAMILY})
         ax.set_facecolor('#FAFAFA')
 
-        ax.annotate('Blind Spot\n(~ random)',
+        ax.annotate('Blind Spot\n(near-zero)',
                     xy=(0, vals[0]), xytext=(0.5, 0.25),
                     fontsize=9.5, color='#B71C1C', fontweight='bold',
                     fontfamily=FONT_FAMILY,
@@ -1190,10 +1221,8 @@ def fig13():
                                     lw=1.8))
 
     fig.suptitle(
-        'Figure 13: Bank 2 Blind Spot Resolution via '
-        'Federated Learning\n'
-        'AUPRC: 0.5006 -> 0.9830  |  '
-        'F1: 0.0000 -> 0.8526  |  Achieved in Round 1',
+        'Figure 13: Bank 2 Blind Spot Reduction Through Federated Learning\n'
+        'AUPRC: 0.5006 \u2192 0.9830  |  F1: 0.0000 \u2192 0.8526 by Round 5',
         fontsize=12, fontweight='bold', fontfamily=FONT_FAMILY)
     save('fig13_bank2_recovery')
 
@@ -1226,7 +1255,7 @@ def fig14():
                     color='#90CAF9', edgecolor='white', lw=1.0)
         b2 = ax.bar(x,    fla, bw, label='FL Round 5',
                     color='#1565C0', edgecolor='white', lw=1.0)
-        b3 = ax.bar(x+bw, ca,  bw, label='Centralized [!]',
+        b3 = ax.bar(x+bw, ca,  bw, label='Centralized Baseline',
                     color='#546E7A', edgecolor='white',
                     lw=1.0, hatch='//')
 
@@ -1246,7 +1275,7 @@ def fig14():
                            fontsize=10, fontfamily=FONT_FAMILY)
         ax.set_ylabel(ylab, fontsize=12, fontfamily=FONT_FAMILY)
         ax.set_title(f'{ylab} Comparison\n'
-                     'Local vs FL Round 5 vs Centralized',
+                     'Local-Only vs FL Round 5 vs Centralized Baseline',
                      fontweight='bold', fontsize=11,
                      fontfamily=FONT_FAMILY)
         ax.set_ylim(0, 1.18)
@@ -1262,11 +1291,14 @@ def fig14():
                         arrowprops=dict(arrowstyle='->',
                                         color='#B71C1C', lw=1.8))
 
+    _tax     = CENTRALIZED_AUPRC - FL['bank1']['auprc'][-1]
+    _tax_pct = _tax / CENTRALIZED_AUPRC * 100
     fig.suptitle(
-        'Figure 14: AUPRC and F1-Score Comparison -- '
-        'All Experimental Conditions\n'
-        'Privacy Tax = 0.9976 - 0.9830 = 0.0146  '
-        '(1.46% -- operationally negligible)',
+        'Figure 14: Performance Comparison \u2014 '
+        'Local-Only, Federated Round 5, and Centralized Baseline\n'
+        f'AUPRC Gap: {CENTRALIZED_AUPRC:.4f} \u2212 '
+        f"{FL['bank1']['auprc'][-1]:.4f} = "
+        f'{_tax:.4f} \u2248 {_tax_pct:.2f}%',
         fontsize=12, fontweight='bold', fontfamily=FONT_FAMILY)
     save('fig14_comparative_bar')
 
@@ -1339,27 +1371,30 @@ def fig16():
 
     r      = np.linspace(0, 1, 500)
     p_b1   = np.clip(0.82  * np.exp(-0.30*r) + 0.14,  0, 1)
-    p_b2   = np.full_like(r, 0.0013)
+    # Bank 2 local-only: AUPRC=0.5006 (near-random, not flat at prevalence).
+    # A near-random classifier sits just above the random baseline, producing
+    # a shallow curve slightly above prevalence at low recall.
+    p_b2   = np.clip(0.002 * (1 - r) + 0.0012, 0, 1)   # near-random
     p_b3   = np.clip(0.95  * np.exp(-0.06*r) + 0.043, 0, 1)
     p_cent = np.clip(0.965 * np.exp(-0.04*r) + 0.033, 0, 1)
     p_fl   = np.clip(0.95  * np.exp(-0.08*r) + 0.032, 0, 1)
 
     ax.plot(r, p_b1,   color='#1565C0', lw=2.2,
-            label='Bank 1 Local-Only  (AUPRC = 0.9343)')
+            label=f'Bank 1 Local-Only  (AUPRC = {LOCAL["bank1"]["auprc"]:.4f})')
     ax.plot(r, p_b2,   color='#C62828', lw=2.2, ls=':',
-            label='Bank 2 Local-Only  (AUPRC = 0.5006 ~ random)')
+            label=f'Bank 2 Local-Only  (AUPRC = {LOCAL["bank2"]["auprc"]:.4f} — near-zero)')
     ax.plot(r, p_b3,   color='#2E7D32', lw=2.2,
-            label='Bank 3 Local-Only  (AUPRC = 0.9932)')
+            label=f'Bank 3 Local-Only  (AUPRC = {LOCAL["bank3"]["auprc"]:.4f})')
     ax.plot(r, p_cent, color='#37474F', lw=2.5, ls='--',
-            label='Centralized  (AUPRC = 0.9976)  '
-                  '[!] Privacy-Violated')
+            label=f'Centralized Baseline  (AUPRC = {CENTRALIZED_AUPRC:.4f})')
     ax.plot(r, p_fl,   color='#6A1B9A', lw=2.8,
-            label='Federated Round 5 -- all banks  '
-                  '(AUPRC = 0.9830)')
+            label=f"Federated Round 5 -- all banks  "
+                  f"(AUPRC = {FL['bank1']['auprc'][-1]:.4f})")
     ax.axhline(y=0.0013, color='#9E9E9E', lw=1.5, ls=':',
                label='Random classifier  (prevalence = 0.0013)')
 
-    ax.annotate('Privacy Tax\n= 0.0146\n(1.46%)',
+    _tax = CENTRALIZED_AUPRC - FL['bank1']['auprc'][-1]
+    ax.annotate(f'AUPRC Gap\n= {_tax:.4f}\n({_tax / CENTRALIZED_AUPRC * 100:.2f}%)',
                 xy=(0.2, 0.885), xytext=(0.38, 0.78),
                 fontsize=9.5, color='#B71C1C', fontweight='bold',
                 fontfamily=FONT_FAMILY,
@@ -1369,10 +1404,10 @@ def fig16():
     ax.set_xlabel('Recall', fontsize=12, fontfamily=FONT_FAMILY)
     ax.set_ylabel('Precision', fontsize=12, fontfamily=FONT_FAMILY)
     ax.set_title(
-        'Figure 16: Precision-Recall Curves -- '
-        'All Models Overlaid\n'
-        'Federated model approaches centralized ceiling  |  '
-        'Privacy Tax = 0.0146',
+        'Figure 16: Precision-Recall Curves — '
+        'Local-Only, Centralized, and Federated Models\n'
+        'Federated Round 5 approaches the Centralized baseline '
+        'with AUPRC gap = 0.0146',
         fontsize=12, fontweight='bold', fontfamily=FONT_FAMILY)
     ax.set_xlim(0, 1.02); ax.set_ylim(0, 1.06)
     ax.legend(loc='upper right', fontsize=9.5, framealpha=0.92,
@@ -1390,21 +1425,22 @@ def fig17():
 
     for ax, (c_val, f_val, ylab) in zip(
         axes,
-        [(CENTRALIZED_AUPRC, 0.9830, 'AUPRC'),
-         (CENTRALIZED_F1,    0.8526, 'F1-Score')],
+        [(CENTRALIZED_AUPRC, FL['bank1']['auprc'][-1], 'AUPRC'),
+         (CENTRALIZED_F1,    FL['bank1']['f1'][-1],    'F1-Score')],
     ):
         bars = ax.bar(
-            ['Centralized\n(Privacy-Violated\nUpper Bound)',
-             'Federated Round 5\n(Privacy-Preserved)'],
+            ['Centralized\nBaseline',
+             'Federated\nRound 5'],
             [c_val, f_val],
             color=['#90A4AE', '#1565C0'],
             edgecolor='white', width=0.45)
         for bar, val in zip(bars, [c_val, f_val]):
-            ax.text(bar.get_x()+bar.get_width()/2,
-                    bar.get_height()+0.003,
+            ax.text(bar.get_x() + bar.get_width() / 2,
+                    val - 0.008,
                     f'{val:.4f}',
-                    ha='center', fontsize=14, fontweight='bold',
-                    fontfamily=FONT_FAMILY)
+                    ha='center', va='top',
+                    fontsize=13, fontweight='bold',
+                    color='white', fontfamily=FONT_FAMILY)
 
         tax = c_val - f_val
         pct = tax / c_val * 100
@@ -1416,24 +1452,28 @@ def fig17():
                     textcoords=('axes fraction','data'),
                     arrowprops=dict(arrowstyle='<->',
                                     color='#B71C1C', lw=2.5))
-        ax.text(0.5, y_mid+0.005,
-                f'Privacy Tax\n= {tax:.4f}\n({pct:.2f}%)',
-                ha='center', va='bottom', fontsize=10,
-                color='#B71C1C', fontweight='bold',
-                fontfamily=FONT_FAMILY,
-                transform=ax.get_xaxis_transform())
+        gap_label = 'AUPRC Gap' if ylab == 'AUPRC' else 'F1 Gap'
+        ax.annotate(f'{gap_label}\n= {tax:.4f}\n(\u2248{pct:.2f}%)',
+                    xy=(0.74, y_mid),
+                    xycoords=('axes fraction', 'data'),
+                    xytext=(14, 0), textcoords='offset points',
+                    fontsize=10, color='#B71C1C', fontweight='bold',
+                    fontfamily=FONT_FAMILY,
+                    va='center', ha='left',
+                    bbox=dict(boxstyle='round,pad=0.3',
+                              fc='white', ec='#B71C1C',
+                              lw=1.2, alpha=0.92))
 
         ax.set_ylabel(ylab, fontsize=12, fontfamily=FONT_FAMILY)
-        ax.set_ylim(c_val-0.12, c_val+0.02)
-        ax.set_title(f'{ylab} Privacy-Performance Trade-off',
+        ax.set_ylim(c_val - 0.16, c_val + 0.03)
+        ax.set_title(f'{ylab} — Centralized Baseline vs. Federated Round 5',
                      fontweight='bold', fontsize=11,
                      fontfamily=FONT_FAMILY)
         ax.set_facecolor('#FAFAFA')
 
     fig.suptitle(
         'Figure 17: Privacy-Performance Trade-off Analysis\n'
-        'AUPRC Privacy Tax = 0.0146 (1.46%) -- '
-        'Operationally Negligible',
+        'AUPRC Gap = 0.0146 (\u22481.46%)  |  F1 Gap = 0.0990 (\u224810.40%)',
         fontsize=12, fontweight='bold', fontfamily=FONT_FAMILY)
     save('fig17_privacy_tax')
 

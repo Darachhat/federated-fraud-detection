@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Dict, List
 
 import xgboost as xgb
+from loguru import logger
 
 
 class JSONTreeConcatenator:
@@ -28,7 +29,9 @@ class JSONTreeConcatenator:
     """
 
     def __init__(self):
-        self._tree_count_log: List[Dict] = []
+        # logger is the module-level loguru singleton — no handler
+        # registration needed here; the server sets up handlers.
+        self.logger = logger.bind(component="aggregator")
 
     def extract_trees(self, model_path: str) -> List[Dict]:
         """
@@ -54,8 +57,8 @@ class JSONTreeConcatenator:
             ["trees"]
         )
 
-        print(
-            f"[AGGREGATOR] Extracted {len(trees)} trees "
+        self.logger.info(
+            f"Extracted {len(trees)} trees "
             f"from {Path(model_path).name}"
         )
         return trees
@@ -85,9 +88,8 @@ class JSONTreeConcatenator:
                 all_trees.append(tree_copy)
                 tree_index += 1
 
-        print(
-            f"[AGGREGATOR] Total concatenated trees: "
-            f"{len(all_trees)} "
+        self.logger.info(
+            f"Total concatenated trees: {len(all_trees)} "
             f"(from {len(model_paths)} clients)"
         )
         return all_trees
@@ -98,6 +100,21 @@ class JSONTreeConcatenator:
         concatenated_trees: List[Dict],
         output_path: str
     ) -> None:
+        """
+        Inject the concatenated tree list into the base model's
+        JSON structure and write the federated global model.
+
+        Assumption:
+            iteration_indptr is set to range(num_trees + 1), which
+            assumes 1 tree per boosting iteration. This is correct
+            for binary classification with num_parallel_tree=1
+            (the default), as used throughout this thesis.
+
+        Args:
+            base_model_path:      Template model for JSON structure.
+            concatenated_trees:   All client trees, re-indexed.
+            output_path:          Destination path for the global model.
+        """
         with open(base_model_path, "r") as f:
             fed_model = json.load(f)
 
@@ -130,6 +147,7 @@ class JSONTreeConcatenator:
         ) = [0] * num_trees
 
         # iteration_indptr tracks cumulative tree counts.
+        # Assumes 1 tree per iteration (binary classification default).
         (
             fed_model["learner"]
             ["gradient_booster"]
@@ -142,8 +160,8 @@ class JSONTreeConcatenator:
         with open(output_path, "w") as f:
             json.dump(fed_model, f, indent=2)
 
-        print(
-            f"[AGGREGATOR] Federated model saved → {output_path} "
+        self.logger.info(
+            f"Federated model saved → {output_path} "
             f"({num_trees} trees total)"
         )
 
@@ -170,11 +188,9 @@ class JSONTreeConcatenator:
         Returns:
             Path to the saved federated global model.
         """
-        print(
-            f"\n{'═' * 50}\n"
-            f"  JSON Tree Concatenation Algorithm\n"
-            f"  Aggregating {len(client_model_paths)} client models\n"
-            f"{'═' * 50}"
+        self.logger.info(
+            f"JSON Tree Concatenation Algorithm — "
+            f"aggregating {len(client_model_paths)} client models"
         )
 
         concatenated_trees = self.concatenate(client_model_paths)
@@ -184,4 +200,4 @@ class JSONTreeConcatenator:
             output_path=output_path
         )
 
-        return output_path
+        return output_path
