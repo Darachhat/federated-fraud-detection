@@ -12,7 +12,8 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      version: packageJSON.version || ''
+      version: packageJSON.version || '',
+      apiBase: process.env.NUXT_PUBLIC_API_BASE || 'http://localhost:8000/api/v1.0.0'
     }
   },
 
