@@ -207,33 +207,34 @@ const fedBanks = computed(() => [
     <!-- ═══════════════════════════════════════════════════════════════════
          NAV — Fixed editorial navigation bar with Language Switcher
     ═══════════════════════════════════════════════════════════════════ -->
-    <nav class="fixed top-0 left-0 right-0 z-50 h-[52px] flex items-center border-b border-rule bg-ink/96 backdrop-blur-sm px-8">
-      <div class="flex items-center gap-3">
-        <div class="w-[18px] h-[18px] bg-cobalt shrink-0" aria-hidden="true"></div>
-        <span class="e-label">{{ t('nav.title') }}</span>
+    <nav class="fixed top-0 left-0 right-0 z-50 h-[52px] flex items-center border-b border-rule bg-ink/96 backdrop-blur-sm px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <div class="w-4 h-4 sm:w-[18px] sm:h-[18px] bg-cobalt shrink-0" aria-hidden="true"></div>
+        <span class="e-label text-[10px] sm:text-[11px]">{{ t('nav.title') }}</span>
       </div>
-      <div class="mx-6 h-4 w-px bg-rule hidden sm:block"></div>
-      <span class="e-label text-stone-dark hidden md:inline">{{ t('nav.subtitle') }}</span>
+      <div class="mx-4 lg:mx-6 h-4 w-px bg-rule hidden md:block"></div>
+      <span class="e-label text-stone-dark hidden md:inline truncate">{{ t('nav.subtitle') }}</span>
 
       <!-- Right actions: Language Switcher + Author + Year -->
-      <div class="ml-auto flex items-center gap-6">
+      <div class="ml-auto flex items-center gap-3 sm:gap-6">
 
-        <!-- Editorial Language Switcher [ EN | KM | KO ] -->
+        <!-- Editorial Language Switcher with Precision SVG Country Flags [ EN | KM | KO ] -->
         <div class="flex items-center border border-rule divide-x divide-rule bg-surface/80">
           <button
             v-for="loc in availableLocales"
             :key="loc.code"
             :id="`lang-btn-${loc.code}`"
-            class="px-2.5 py-1 text-[11px] font-mono tracking-wider transition-all duration-200"
+            class="px-2 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-mono tracking-wider flex items-center gap-1.5 transition-all duration-200"
             :class="locale === loc.code ? 'bg-cobalt text-paper font-semibold shadow-sm' : 'text-stone hover:text-paper hover:bg-surface-raised'"
             :title="`${loc.name} (${loc.region})`"
             @click="setLocale(loc.code)"
           >
-            {{ loc.label }}
+            <CountryFlag :code="loc.code" size="sm" />
+            <span>{{ loc.label }}</span>
           </button>
         </div>
 
-        <div class="hidden sm:flex items-center gap-6">
+        <div class="hidden lg:flex items-center gap-6">
           <div class="h-4 w-px bg-rule" aria-hidden="true"></div>
           <span class="e-label">{{ t('nav.author') }}</span>
           <div class="h-4 w-px bg-rule" aria-hidden="true"></div>
@@ -249,37 +250,37 @@ const fedBanks = computed(() => [
     <header class="pt-[52px] border-b border-rule overflow-hidden">
 
       <!-- Display headline section -->
-      <div class="border-b border-rule px-8 pt-14 pb-12 overflow-hidden">
+      <div class="border-b border-rule px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 lg:pt-14 pb-8 sm:pb-10 lg:pb-12 overflow-hidden">
         <!-- Top metadata row: parallax reveal from left -->
-        <div class="flex items-center justify-between mb-12">
-          <span data-reveal="left" class="e-label">{{ t('hero.tag') }}</span>
-          <span data-reveal="left" data-delay="100" class="e-label">{{ t('hero.stack') }}</span>
+        <div class="flex items-center justify-between mb-6 sm:mb-10 lg:mb-12">
+          <span data-reveal="left" class="e-label text-[10px] sm:text-[11px]">{{ t('hero.tag') }}</span>
+          <span data-reveal="left" data-delay="100" class="e-label text-[10px] sm:text-[11px]">{{ t('hero.stack') }}</span>
         </div>
 
         <!-- Display title — parallax at 30% scroll speed -->
         <div class="parallax-slow scroll-skew" :style="{ ...heroParallax, ...skewStyle }">
           <h1 class="e-display max-w-5xl">
-            <span data-reveal class="block overflow-hidden">
+            <span data-reveal class="block overflow-visible py-0.5">
               <span class="block">{{ t('hero.line1') }}</span>
             </span>
-            <span data-reveal data-delay="80" class="block overflow-hidden">
+            <span data-reveal data-delay="80" class="block overflow-visible py-0.5">
               <span class="block">{{ t('hero.line2') }}</span>
             </span>
-            <span data-reveal data-delay="160" class="block overflow-hidden">
+            <span data-reveal data-delay="160" class="block overflow-visible py-0.5">
               <span class="block text-cobalt">{{ t('hero.line3') }}</span>
             </span>
-            <span data-reveal data-delay="240" class="block overflow-hidden">
+            <span data-reveal data-delay="240" class="block overflow-visible py-0.5">
               <span class="block">{{ t('hero.line4') }}</span>
             </span>
           </h1>
         </div>
 
         <!-- Bottom row: description + author -->
-        <div class="mt-10 flex flex-col md:flex-row md:items-end justify-between gap-8">
-          <p data-reveal data-delay="300" class="text-[0.9375rem] text-stone leading-[1.75] max-w-md">
+        <div class="mt-6 sm:mt-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6 sm:gap-8">
+          <p data-reveal data-delay="300" class="text-[0.875rem] sm:text-[0.9375rem] text-stone leading-[1.75] max-w-md">
             {{ t('hero.desc') }}
           </p>
-          <span data-reveal="fade" data-delay="400" class="e-label md:text-right shrink-0">
+          <span data-reveal="fade" data-delay="400" class="e-label sm:text-right shrink-0">
             {{ t('hero.meta') }}<br>
             <span class="text-stone-light mt-1 block">{{ t('nav.author') }} · {{ t('nav.year') }}</span>
           </span>
@@ -289,8 +290,8 @@ const fedBanks = computed(() => [
       <!-- Metric strip — slight parallax offset from hero -->
       <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-rule parallax-medium" :style="metricParallax">
 
-        <div data-reveal="scale" class="px-8 py-7">
-          <p class="e-label mb-4">{{ t('strip.bank2Auprc') }}</p>
+        <div data-reveal="scale" class="px-4 sm:px-6 lg:px-8 py-5 sm:py-6 lg:py-7">
+          <p class="e-label mb-3 sm:mb-4">{{ t('strip.bank2Auprc') }}</p>
           <p class="e-num-xl text-danger-text leading-none">0.5006</p>
           <div class="flex items-center gap-2 mt-3">
             <div class="w-1.5 h-1.5 rounded-full bg-danger status-dot shrink-0"></div>
@@ -298,8 +299,8 @@ const fedBanks = computed(() => [
           </div>
         </div>
 
-        <div data-reveal="scale" data-delay="120" class="px-8 py-7">
-          <p class="e-label mb-4">{{ t('strip.afterFed') }}</p>
+        <div data-reveal="scale" data-delay="120" class="px-4 sm:px-6 lg:px-8 py-5 sm:py-6 lg:py-7">
+          <p class="e-label mb-3 sm:mb-4">{{ t('strip.afterFed') }}</p>
           <p class="e-num-xl text-cobalt leading-none">0.9830</p>
           <div class="flex items-center gap-2 mt-3">
             <svg class="w-3 h-3 text-cobalt shrink-0" viewBox="0 0 24 24" fill="currentColor">
@@ -309,8 +310,8 @@ const fedBanks = computed(() => [
           </div>
         </div>
 
-        <div data-reveal="scale" data-delay="240" class="px-8 py-7">
-          <p class="e-label mb-4">{{ t('strip.privacyTax') }}</p>
+        <div data-reveal="scale" data-delay="240" class="px-4 sm:px-6 lg:px-8 py-5 sm:py-6 lg:py-7">
+          <p class="e-label mb-3 sm:mb-4">{{ t('strip.privacyTax') }}</p>
           <p class="e-num-xl text-warn-text leading-none">1.46%</p>
           <div class="mt-3">
             <span class="e-label text-stone">{{ t('strip.vsBaseline') }}</span>
@@ -346,60 +347,130 @@ const fedBanks = computed(() => [
     <main>
 
       <!-- ─── CONTROLS ────────────────────────────────────────────────── -->
-      <section class="border-b border-rule px-8 py-7">
-        <div data-reveal="left" class="flex items-center gap-3 mb-6">
-          <span class="e-label">— {{ t('controls.label') }}</span>
-          <span class="e-label text-stone-dark">{{ t('controls.hint') }}</span>
+      <section class="border-b border-rule px-4 sm:px-6 lg:px-8 py-5 sm:py-6 lg:py-7 bg-surface/30">
+        <!-- Section Header with Interactive Sequence Status -->
+        <div data-reveal="left" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-5 sm:mb-6">
+          <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
+            <span class="e-label text-paper font-semibold text-[10px] sm:text-[11px]">— {{ t('controls.label') }}</span>
+            <div class="h-3 w-px bg-rule" aria-hidden="true"></div>
+            <span class="e-label text-stone text-[10px] sm:text-[11px]">{{ t('controls.hint') }}</span>
+          </div>
+
+          <!-- Step Progression Indicator Track -->
+          <div class="flex items-center gap-2 self-start sm:self-auto">
+            <!-- Step 1 pill -->
+            <div
+              class="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 border text-[9.5px] sm:text-[10px] font-mono tracking-wider transition-colors"
+              :class="localMetrics ? 'border-success-border text-success-text bg-success-dim' : 'border-cobalt text-cobalt bg-cobalt-dim'"
+            >
+              <span v-if="localMetrics" class="w-1.5 h-1.5 rounded-full bg-success"></span>
+              <span v-else class="w-1.5 h-1.5 rounded-full bg-cobalt status-dot"></span>
+              <span>{{ t('controls.step1Label') }}</span>
+            </div>
+
+            <span class="text-stone font-mono text-xs">→</span>
+
+            <!-- Step 2 pill -->
+            <div
+              class="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 border text-[9.5px] sm:text-[10px] font-mono tracking-wider transition-colors"
+              :class="federatedMetrics ? 'border-success-border text-success-text bg-success-dim' : (localMetrics ? 'border-cobalt text-cobalt bg-cobalt-dim' : 'border-rule text-stone-dark bg-transparent')"
+            >
+              <span v-if="federatedMetrics" class="w-1.5 h-1.5 rounded-full bg-success"></span>
+              <span v-else-if="localMetrics" class="w-1.5 h-1.5 rounded-full bg-cobalt status-dot"></span>
+              <span v-else class="w-1.5 h-1.5 rounded-full bg-stone-dark"></span>
+              <span>{{ t('controls.step2Label') }}</span>
+            </div>
+          </div>
         </div>
 
-        <div data-reveal data-delay="100" class="flex flex-wrap items-center gap-3">
+        <!-- Button Actions Row with Attention Hook Animations -->
+        <div data-reveal data-delay="100" class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
 
-          <button
-            id="btn-train-local"
-            class="e-btn e-btn-filled"
-            :class="{ 'opacity-40 pointer-events-none': isTraining }"
-            @click="trainLocalModels"
-            :disabled="isTraining"
-          >
-            <svg v-if="localMetrics && !isTraining" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-            </svg>
-            <svg v-else-if="isTraining" class="w-4 h-4 shrink-0 animate-spin" viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2.5" stroke-dasharray="31.4" stroke-dashoffset="10" stroke-linecap="round"/>
-            </svg>
-            <svg v-else class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zM11.5 1L2 6v2h19V6l-9.5-5z"/>
-            </svg>
-            <span>{{ isTraining ? t('controls.trainingBtn') : t('controls.trainBtn') }}</span>
-          </button>
-
-          <button
-            id="btn-federate"
-            class="e-btn e-btn-tonal"
-            :class="federateBtnClass"
-            @click="federateModels"
-            :disabled="!localMetrics || isFederating"
-          >
-            <svg v-if="federatedMetrics && !isFederating" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-            </svg>
-            <svg v-else-if="isFederating" class="w-4 h-4 shrink-0 animate-spin" viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2.5" stroke-dasharray="31.4" stroke-dashoffset="10" stroke-linecap="round"/>
-            </svg>
-            <svg v-else class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M13 3v2.06c3.35.5 5.91 3.37 5.99 6.84H21C20.93 7.23 17.46 3.29 13 3zM4.01 12c.08-3.47 2.64-6.34 5.99-6.84V3C5.54 3.29 2.07 7.23 2 12H4.01zM11 21c-4.02-.49-7.27-3.74-7.97-7.97L1 13.05c.77 5.58 5.38 9.9 10.97 9.95H12v-2.06l-1 .06zm1-2.06V21h.03c5.59-.05 10.2-4.37 10.97-9.95l-2.03-.02C20.27 14.26 16.02 18 12 18.94z"/>
-            </svg>
-            <span>{{ isFederating ? t('controls.federatingBtn') : t('controls.fedBtn') }}</span>
-          </button>
-
-          <div v-if="localMetrics && !federatedMetrics && !isFederating" class="ml-2 flex items-center gap-2">
-            <div class="w-1.5 h-1.5 rounded-full bg-cobalt status-dot"></div>
-            <span class="e-label text-cobalt">{{ t('controls.step1Done') }}</span>
+          <!-- Step 1 Button: Train local models (Active hook animation on initial load) -->
+          <div class="relative inline-flex w-full sm:w-auto">
+            <span v-if="!localMetrics && !isTraining" class="e-beacon-ring" aria-hidden="true"></span>
+            <button
+              id="btn-train-local"
+              class="e-btn e-btn-filled relative z-10 w-full sm:w-auto justify-center"
+              :class="{
+                'e-btn-hook-primary': !localMetrics && !isTraining,
+                'opacity-50 pointer-events-none': isTraining
+              }"
+              @click="trainLocalModels"
+              :disabled="isTraining"
+            >
+              <svg v-if="localMetrics && !isTraining" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+              </svg>
+              <svg v-else-if="isTraining" class="w-4 h-4 shrink-0 animate-spin" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2.5" stroke-dasharray="31.4" stroke-dashoffset="10" stroke-linecap="round"/>
+              </svg>
+              <svg v-else class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zM11.5 1L2 6v2h19V6l-9.5-5z"/>
+              </svg>
+              <span>{{ isTraining ? t('controls.trainingBtn') : t('controls.trainBtn') }}</span>
+            </button>
           </div>
-          <div v-if="federatedMetrics" class="ml-2 flex items-center gap-2">
-            <div class="w-1.5 h-1.5 rounded-full bg-success status-dot"></div>
-            <span class="e-label text-success-text">{{ t('controls.fedDone') }}</span>
+
+          <!-- Step 2 Button: Run JSON tree concatenation (Active hook animation after step 1 completes) -->
+          <div class="relative inline-flex w-full sm:w-auto">
+            <span v-if="localMetrics && !federatedMetrics && !isFederating" class="e-beacon-ring" aria-hidden="true"></span>
+            <button
+              id="btn-federate"
+              class="e-btn e-btn-tonal relative z-10 w-full sm:w-auto justify-center"
+              :class="[
+                federateBtnClass,
+                { 'e-btn-hook-secondary': localMetrics && !federatedMetrics && !isFederating }
+              ]"
+              @click="federateModels"
+              :disabled="!localMetrics || isFederating"
+            >
+              <svg v-if="federatedMetrics && !isFederating" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+              </svg>
+              <svg v-else-if="isFederating" class="w-4 h-4 shrink-0 animate-spin" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2.5" stroke-dasharray="31.4" stroke-dashoffset="10" stroke-linecap="round"/>
+              </svg>
+              <svg v-else class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M13 3v2.06c3.35.5 5.91 3.37 5.99 6.84H21C20.93 7.23 17.46 3.29 13 3zM4.01 12c.08-3.47 2.64-6.34 5.99-6.84V3C5.54 3.29 2.07 7.23 2 12H4.01zM11 21c-4.02-.49-7.27-3.74-7.97-7.97L1 13.05c.77 5.58 5.38 9.9 10.97 9.95H12v-2.06l-1 .06zm1-2.06V21h.03c5.59-.05 10.2-4.37 10.97-9.95l-2.03-.02C20.27 14.26 16.02 18 12 18.94z"/>
+              </svg>
+              <span>{{ isFederating ? t('controls.federatingBtn') : t('controls.fedBtn') }}</span>
+            </button>
           </div>
+
+          <!-- Dynamic Action Prompt Hook Callout -->
+          <!-- State 1: Prompt user to click Step 1 -->
+          <div
+            v-if="!localMetrics && !isTraining"
+            class="flex items-center justify-center sm:justify-start gap-2 px-3.5 py-1.5 border border-cobalt/40 bg-cobalt-dim animate-editorial-reveal w-full sm:w-auto"
+            style="border-radius: 2px"
+          >
+            <div class="w-1.5 h-1.5 rounded-full bg-cobalt status-dot shrink-0"></div>
+            <span class="e-label text-cobalt font-semibold text-[10px] sm:text-[11px]">{{ t('controls.startPrompt') }}</span>
+            <span class="text-cobalt e-prompt-bob font-mono text-xs">→</span>
+          </div>
+
+          <!-- State 2: Prompt user to click Step 2 -->
+          <div
+            v-else-if="localMetrics && !federatedMetrics && !isFederating"
+            class="flex items-center justify-center sm:justify-start gap-2 px-3.5 py-1.5 border border-cobalt bg-cobalt-dim animate-editorial-reveal w-full sm:w-auto"
+            style="border-radius: 2px"
+          >
+            <div class="w-1.5 h-1.5 rounded-full bg-cobalt status-dot shrink-0"></div>
+            <span class="e-label text-cobalt font-semibold text-[10px] sm:text-[11px]">{{ t('controls.nextPrompt') }}</span>
+            <span class="text-cobalt e-prompt-bob font-mono text-xs">→</span>
+          </div>
+
+          <!-- State 3: Federation Complete -->
+          <div
+            v-else-if="federatedMetrics"
+            class="flex items-center justify-center sm:justify-start gap-2 px-3.5 py-1.5 border border-success-border bg-success-dim animate-editorial-reveal w-full sm:w-auto"
+            style="border-radius: 2px"
+          >
+            <div class="w-1.5 h-1.5 rounded-full bg-success status-dot shrink-0"></div>
+            <span class="e-label text-success-text font-semibold text-[10px] sm:text-[11px]">{{ t('controls.fedDone') }}</span>
+          </div>
+
         </div>
       </section>
 
@@ -407,9 +478,9 @@ const fedBanks = computed(() => [
       <Transition name="editorial">
         <section v-if="localMetrics && showLocalCards" class="border-b border-rule">
 
-          <div data-reveal="left" class="px-8 py-5 border-b border-rule flex items-center justify-between">
-            <div class="flex items-center gap-4">
-              <span class="e-label text-cobalt">{{ t('step1.num') }}</span>
+          <div data-reveal="left" class="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 border-b border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-3 sm:gap-4">
+              <span class="e-label text-cobalt">01</span>
               <div class="w-px h-3 bg-rule"></div>
               <span class="e-label">{{ t('step1.title') }}</span>
             </div>
@@ -440,11 +511,11 @@ const fedBanks = computed(() => [
             </div>
           </div>
 
-          <div data-reveal class="px-8 py-6 border-t border-rule flex items-start gap-6">
+          <div data-reveal class="px-4 sm:px-6 lg:px-8 py-4 sm:py-6 border-t border-rule flex items-start gap-4 sm:gap-6">
             <div class="w-px self-stretch bg-danger shrink-0"></div>
             <div>
               <p class="e-label text-danger-text mb-2">{{ t('step1.blindSpotTitle') }}</p>
-              <p class="text-[0.9375rem] text-stone leading-relaxed max-w-2xl">
+              <p class="text-[0.875rem] sm:text-[0.9375rem] text-stone leading-relaxed max-w-2xl">
                 {{ t('step1.blindSpotDesc') }}
               </p>
             </div>
@@ -457,21 +528,21 @@ const fedBanks = computed(() => [
       <Transition name="editorial">
         <section v-if="localMetrics && !federatedMetrics" class="border-b border-rule">
 
-          <div data-reveal="left" class="px-8 py-5 border-b border-rule flex items-center justify-between">
+          <div data-reveal="left" class="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 border-b border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <span class="e-label">{{ t('protocol.title') }}</span>
             <span class="e-label text-stone-dark">{{ t('protocol.sub') }}</span>
           </div>
 
-          <div class="px-8 py-10 flex flex-col items-center">
-            <p data-reveal="fade" class="e-label text-stone-dark mb-10 text-center tracking-[0.35em]">
+          <div class="px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex flex-col items-center overflow-x-hidden">
+            <p data-reveal="fade" class="e-label text-stone-dark mb-6 sm:mb-10 text-center tracking-[0.2em] sm:tracking-[0.35em]">
               {{ t('protocol.hint') }}
             </p>
 
-            <div data-reveal class="flex items-center justify-center gap-6 w-full max-w-xl">
-              <div class="flex flex-col gap-5">
-                <div v-for="bank in fedBanks" :key="bank.id" class="flex items-center gap-4">
+            <div data-reveal class="flex items-center justify-center gap-4 sm:gap-6 w-full max-w-xl overflow-x-auto pb-2">
+              <div class="flex flex-col gap-5 shrink-0">
+                <div v-for="bank in fedBanks" :key="bank.id" class="flex items-center gap-3 sm:gap-4">
                   <div
-                    class="w-11 h-11 flex flex-col items-center justify-center border transition-all duration-500"
+                    class="w-10 h-10 sm:w-11 sm:h-11 flex flex-col items-center justify-center border transition-all duration-500"
                     :class="isFederating ? 'scale-105' : 'scale-100'"
                     :style="{
                       borderColor: `${bank.color}60`,
@@ -543,8 +614,8 @@ const fedBanks = computed(() => [
       <Transition name="editorial">
         <section v-if="federatedMetrics && showFedSection">
 
-          <div data-reveal="left" class="px-8 py-5 border-b border-rule flex items-center justify-between">
-            <div class="flex items-center gap-4">
+          <div data-reveal="left" class="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 border-b border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-3 sm:gap-4">
               <span class="e-label text-cobalt">{{ t('step2.num') }}</span>
               <div class="w-px h-3 bg-rule"></div>
               <span class="e-label">{{ t('step2.title') }}</span>
@@ -552,22 +623,22 @@ const fedBanks = computed(() => [
             <span class="e-label text-stone-dark">{{ t('step2.sub') }}</span>
           </div>
 
-          <div data-reveal class="px-8 py-6 border-b border-rule flex items-start gap-6">
+          <div data-reveal class="px-4 sm:px-6 lg:px-8 py-4 sm:py-6 border-b border-rule flex items-start gap-4 sm:gap-6">
             <div class="w-px self-stretch bg-cobalt shrink-0"></div>
             <div class="flex-1">
               <p class="e-label text-cobalt mb-2">{{ t('step2.recoveryTitle') }}</p>
-              <p class="text-[0.9375rem] text-stone leading-relaxed max-w-2xl">
+              <p class="text-[0.875rem] sm:text-[0.9375rem] text-stone leading-relaxed max-w-2xl">
                 {{ t('step2.recoveryDesc') }}
               </p>
-              <div class="flex flex-wrap gap-4 mt-4">
-                <div class="border border-rule px-4 py-3 text-sm">
-                  <span class="e-label block mb-2">{{ t('step2.bank2AuprcLabel') }}</span>
+              <div class="flex flex-wrap gap-3 sm:gap-4 mt-4">
+                <div class="border border-rule px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm">
+                  <span class="e-label block mb-1.5 sm:mb-2 text-[10px] sm:text-[11px]">{{ t('step2.bank2AuprcLabel') }}</span>
                   <span class="font-mono text-danger-text">0.5006</span>
                   <span class="text-stone mx-2">→</span>
                   <span class="font-mono text-cobalt font-semibold">0.9830</span>
                 </div>
-                <div class="border border-rule px-4 py-3 text-sm">
-                  <span class="e-label block mb-2">{{ t('step2.bank2F1Label') }}</span>
+                <div class="border border-rule px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm">
+                  <span class="e-label block mb-1.5 sm:mb-2 text-[10px] sm:text-[11px]">{{ t('step2.bank2F1Label') }}</span>
                   <span class="font-mono text-danger-text">0.0000</span>
                   <span class="text-stone mx-2">→</span>
                   <span class="font-mono text-cobalt font-semibold">0.8526</span>
@@ -601,41 +672,41 @@ const fedBanks = computed(() => [
           </div>
 
           <div class="border-b border-rule">
-            <div data-reveal="left" class="px-8 py-5 border-b border-rule flex items-center justify-between">
+            <div data-reveal="left" class="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 border-b border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <span class="e-label">{{ t('step2.chartTitle') }}</span>
               <span class="e-label text-stone-dark">{{ t('step2.chartSub') }}</span>
             </div>
-            <div data-reveal class="px-8 py-8">
+            <div data-reveal class="px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
               <AuprcBarChart :local-metrics="localMetrics" :federated-auprc="federatedMetrics.global_model_metrics.auprc" />
             </div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-rule border-b border-rule">
-            <div data-reveal class="px-8 py-8">
-              <p class="e-label text-success-text mb-5">{{ t('step2.fedModel') }}</p>
+            <div data-reveal class="px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+              <p class="e-label text-success-text mb-3 sm:mb-5">{{ t('step2.fedModel') }}</p>
               <p class="e-num-xl text-success-text">{{ (federatedMetrics.global_model_metrics.auprc * 100).toFixed(2) }}%</p>
-              <p class="e-label mt-2 mb-5">{{ t('step2.auprc') }}</p>
-              <div class="border-t border-rule pt-5">
+              <p class="e-label mt-2 mb-4 sm:mb-5">{{ t('step2.auprc') }}</p>
+              <div class="border-t border-rule pt-4 sm:pt-5">
                 <p class="e-num-md text-success-text">{{ federatedMetrics.global_model_metrics.f1_score.toFixed(4) }}</p>
                 <p class="e-label mt-1.5">{{ t('step2.f1') }}</p>
               </div>
             </div>
-            <div data-reveal data-delay="120" class="px-8 py-8">
-              <p class="e-label text-warn-text mb-5">{{ t('step2.taxTitle') }}</p>
+            <div data-reveal data-delay="120" class="px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+              <p class="e-label text-warn-text mb-3 sm:mb-5">{{ t('step2.taxTitle') }}</p>
               <p class="e-num-xl text-warn-text">{{ federatedMetrics.privacy_tax }}</p>
-              <p class="e-label mt-2 mb-5">{{ t('step2.taxSub') }}</p>
-              <div class="border-t border-rule pt-5">
-                <p class="text-[0.875rem] text-stone leading-relaxed">
+              <p class="e-label mt-2 mb-4 sm:mb-5">{{ t('step2.taxSub') }}</p>
+              <div class="border-t border-rule pt-4 sm:pt-5">
+                <p class="text-[0.8125rem] sm:text-[0.875rem] text-stone leading-relaxed">
                   {{ t('step2.taxNote') }}
                 </p>
               </div>
             </div>
-            <div data-reveal data-delay="240" class="px-8 py-8">
-              <p class="e-label text-stone mb-5">{{ t('step2.baselineTitle') }}</p>
+            <div data-reveal data-delay="240" class="px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+              <p class="e-label text-stone mb-3 sm:mb-5">{{ t('step2.baselineTitle') }}</p>
               <p class="e-num-xl text-stone-light">{{ (federatedMetrics.centralized_baseline_reference.auprc * 100).toFixed(2) }}%</p>
-              <p class="e-label mt-2 mb-5">{{ t('step2.baselineSub') }}</p>
-              <div class="border-t border-rule pt-5">
-                <p class="text-[0.875rem] text-stone-dark leading-relaxed">
+              <p class="e-label mt-2 mb-4 sm:mb-5">{{ t('step2.baselineSub') }}</p>
+              <div class="border-t border-rule pt-4 sm:pt-5">
+                <p class="text-[0.8125rem] sm:text-[0.875rem] text-stone-dark leading-relaxed">
                   {{ t('step2.baselineNote') }}
                 </p>
               </div>
@@ -643,22 +714,22 @@ const fedBanks = computed(() => [
           </div>
 
           <div v-if="featureImportance" class="border-b border-rule">
-            <div data-reveal="left" class="px-8 py-5 border-b border-rule flex items-center justify-between">
+            <div data-reveal="left" class="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 border-b border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <span class="e-label">{{ t('step2.featTitle') }}</span>
-              <div class="flex items-center gap-5">
-                <span class="flex items-center gap-2 e-label">
+              <div class="flex items-center gap-4 sm:gap-5 flex-wrap">
+                <span class="flex items-center gap-2 e-label text-[10px] sm:text-[11px]">
                   <span class="w-2.5 h-1 bg-cobalt inline-block"></span>{{ t('step2.featEngineered') }}
                 </span>
-                <span class="flex items-center gap-2 e-label">
+                <span class="flex items-center gap-2 e-label text-[10px] sm:text-[11px]">
                   <span class="w-2.5 h-1 bg-rule-light inline-block"></span>{{ t('step2.featRaw') }}
                 </span>
               </div>
             </div>
-            <div data-reveal class="px-8 py-8">
+            <div data-reveal class="px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
               <FeatureImportanceChart :features="featureImportance.top_features" />
-              <div class="mt-6 border-l border-cobalt pl-5">
+              <div class="mt-6 border-l border-cobalt pl-4 sm:pl-5">
                 <p class="e-label text-cobalt mb-2">{{ t('step2.insightTitle') }}</p>
-                <p class="text-[0.9375rem] text-stone leading-relaxed">
+                <p class="text-[0.875rem] sm:text-[0.9375rem] text-stone leading-relaxed">
                   {{ t('step2.insightDesc') }}
                 </p>
               </div>
@@ -671,18 +742,18 @@ const fedBanks = computed(() => [
       <!-- ─── ALGORITHM ─────────────────────────────────────────────────── -->
       <section class="border-b border-rule">
 
-        <div data-reveal="left" class="px-8 py-5 border-b border-rule flex items-center justify-between">
+        <div data-reveal="left" class="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 border-b border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <span class="e-label">{{ t('algo.title') }}</span>
           <span class="e-label text-stone-dark">{{ t('algo.sub') }}</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-rule">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-rule">
           <div
             v-for="(step, i) in algoSteps" :key="step.num"
             data-reveal :data-delay="i * 100"
-            class="px-8 py-8 hover:bg-surface transition-colors duration-300"
+            class="px-5 sm:px-6 lg:px-8 py-6 sm:py-8 hover:bg-surface transition-colors duration-300"
           >
-            <div class="flex items-center gap-3 mb-5">
+            <div class="flex items-center gap-3 mb-4 sm:mb-5">
               <span class="e-label text-cobalt">{{ step.num }}</span>
               <div class="w-px h-3 bg-rule"></div>
               <svg class="w-4 h-4 text-stone" viewBox="0 0 24 24" fill="currentColor">
@@ -692,36 +763,41 @@ const fedBanks = computed(() => [
                 <path v-else-if="step.iconKey === 'hub'"   d="M13 3v2.06c3.35.5 5.91 3.37 5.99 6.84H21C20.93 7.23 17.46 3.29 13 3zM4.01 12c.08-3.47 2.64-6.34 5.99-6.84V3C5.54 3.29 2.07 7.23 2 12H4.01zM11 21c-4.02-.49-7.27-3.74-7.97-7.97L1 13.05c.77 5.58 5.38 9.9 10.97 9.95H12v-2.06l-1 .06zm1-2.06V21h.03c5.59-.05 10.2-4.37 10.97-9.95l-2.03-.02C20.27 14.26 16.02 18 12 18.94z"/>
               </svg>
             </div>
-            <h4 class="text-[1.0625rem] font-semibold text-paper mb-3 leading-tight">{{ step.title }}</h4>
-            <p class="text-[0.9375rem] text-stone leading-relaxed">{{ step.desc }}</p>
+            <h4 class="text-[1rem] sm:text-[1.0625rem] font-semibold text-paper mb-2 sm:mb-3 leading-tight">{{ step.title }}</h4>
+            <p class="text-[0.875rem] sm:text-[0.9375rem] text-stone leading-relaxed">{{ step.desc }}</p>
           </div>
         </div>
 
-        <div data-reveal class="px-8 py-8 border-t border-rule">
-          <p class="e-label text-center mb-5">{{ t('algo.basisLabel') }}</p>
-          <p class="font-mono text-[1rem] text-stone-light text-center">
-            ŷ<sub>fed</sub>(x) = Σ<sub>k∈T₁</sub>fₖ(x) + Σ<sub>k∈T₂</sub>fₖ(x) + Σ<sub>k∈T₃</sub>fₖ(x)
-          </p>
-          <p class="e-label text-center text-stone-dark mt-3" style="letter-spacing:0.15em">
+        <div data-reveal class="px-4 sm:px-6 lg:px-8 py-6 sm:py-8 border-t border-rule">
+          <p class="e-label text-center mb-4 sm:mb-5">{{ t('algo.basisLabel') }}</p>
+          <div class="overflow-x-auto py-1">
+            <p class="font-mono text-[0.875rem] sm:text-[1rem] text-stone-light text-center whitespace-nowrap">
+              ŷ<sub>fed</sub>(x) = Σ<sub>k∈T₁</sub>fₖ(x) + Σ<sub>k∈T₂</sub>fₖ(x) + Σ<sub>k∈T₃</sub>fₖ(x)
+            </p>
+          </div>
+          <p class="e-label text-center text-stone-dark mt-3 text-[10px] sm:text-[11px]" style="letter-spacing:0.15em">
             {{ t('algo.basisNote') }}
           </p>
         </div>
 
-        <div data-reveal class="border-t border-rule px-8 py-6 flex items-start gap-5">
+        <div data-reveal class="border-t border-rule px-4 sm:px-6 lg:px-8 py-5 sm:py-6 flex items-start gap-4 sm:gap-5">
           <div class="w-8 h-8 border border-rule flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 text-stone" viewBox="0 0 24 24" fill="currentColor">
               <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
             </svg>
           </div>
           <div>
-            <p class="text-[1rem] font-semibold text-paper mb-2">{{ t('algo.privacyTitle') }}</p>
-            <p class="text-[0.9375rem] text-stone leading-relaxed">
+            <p class="text-[0.9375rem] sm:text-[1rem] font-semibold text-paper mb-1.5 sm:mb-2">{{ t('algo.privacyTitle') }}</p>
+            <p class="text-[0.875rem] sm:text-[0.9375rem] text-stone leading-relaxed">
               {{ t('algo.privacyDesc') }}
             </p>
           </div>
         </div>
 
       </section>
+
+      <!-- ─── RESEARCHGATE PUBLICATION SHOWCASE ────────────────────────── -->
+      <ResearchGatePaperCard />
 
       <!-- ─── SECOND MARQUEE (reversed direction) ───────────────────────── -->
       <div class="border-b border-rule py-3 overflow-hidden" aria-hidden="true">
@@ -746,7 +822,7 @@ const fedBanks = computed(() => [
     <!-- ═══════════════════════════════════════════════════════════════════
          FOOTER
     ═══════════════════════════════════════════════════════════════════ -->
-    <footer data-reveal="fade" class="px-8 py-6 flex items-center justify-between">
+    <footer data-reveal="fade" class="px-4 sm:px-6 lg:px-8 py-5 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
       <span class="e-label">{{ t('footer.left') }}</span>
       <span class="e-label text-stone-dark">{{ t('footer.right') }}</span>
     </footer>

@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-ink text-paper font-sans">
+  <div class="min-h-screen w-full overflow-x-hidden bg-ink text-paper font-sans">
     <NuxtPage />
   </div>
 </template>
@@ -15,15 +15,20 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 body {
   background-color: #0B0B0B;
   color: #FFFFFF;
-  font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Pretendard', 'Kantumruy Pro', 'Noto Sans Khmer', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+  overflow-x: hidden;
+  width: 100%;
+  min-width: 0;
 }
 
 /* ── SCROLLBAR: editorial hairline ─────────────────────────────────────── */
@@ -50,16 +55,71 @@ body {
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: #6B6B6B;
-  line-height: 1;
+  line-height: 1.2;
 }
 
 /* Display heading — massive editorial scale */
 .e-display {
   font-size: clamp(3.25rem, 7.5vw, 7.5rem);
   font-weight: 900;
-  line-height: 0.9;
+  line-height: 0.95;
   letter-spacing: -0.035em;
   text-transform: uppercase;
+}
+
+/* ── KHMER (KM) TYPOGRAPHY OVERRIDES ────────────────────────────────────── */
+/* Prevents vertical clipping of stacked consonants and vowel diacritics */
+html[lang="km"] {
+  font-family: 'Kantumruy Pro', 'Noto Sans Khmer', 'Pretendard', sans-serif;
+}
+
+html[lang="km"] body {
+  font-family: 'Kantumruy Pro', 'Noto Sans Khmer', 'Pretendard', sans-serif;
+  line-height: 1.6;
+}
+
+html[lang="km"] .e-display {
+  font-size: clamp(2.25rem, 5.5vw, 5.25rem);
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 700;
+}
+
+html[lang="km"] .e-label {
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  text-transform: none;
+  font-size: 0.75rem;
+}
+
+html[lang="km"] .e-heading {
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+html[lang="km"] .e-btn {
+  letter-spacing: 0;
+  line-height: 1.45;
+  font-size: 0.875rem;
+}
+
+html[lang="km"] p,
+html[lang="km"] span,
+html[lang="km"] strong {
+  line-height: 1.65;
+}
+
+/* ── KOREAN (KO) TYPOGRAPHY OVERRIDES ───────────────────────────────────── */
+html[lang="ko"] .e-display {
+  font-size: clamp(2.75rem, 6.5vw, 6.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+html[lang="ko"] .e-label {
+  letter-spacing: 0.12em;
+  line-height: 1.3;
 }
 
 /* Sub-display — section titles */
@@ -114,6 +174,8 @@ body {
   user-select: none;
   position: relative;
   overflow: hidden;
+  touch-action: manipulation;
+  min-height: 42px;
 }
 .e-btn:disabled { opacity: 0.35; cursor: not-allowed; pointer-events: none; }
 
@@ -146,6 +208,68 @@ body {
 .e-btn-tonal.e-btn-tonal--done {
   border-color: #1A7A4A;
   color: #3DB87A;
+}
+
+/* ── EDITORIAL BUTTON HOOK ANIMATIONS ──────────────────────────────────── */
+
+/* Primary Button Attention Hook (Pulsing cobalt aura) */
+.e-btn-hook-primary {
+  position: relative;
+  animation: hookPulsePrimary 2.4s ease-in-out infinite;
+}
+@keyframes hookPulsePrimary {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(0, 71, 255, 0), 0 0 0 0 rgba(0, 71, 255, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(0, 71, 255, 0.4), 0 0 20px rgba(0, 71, 255, 0.35);
+  }
+}
+
+/* Secondary/Federate Button Attention Hook (Active Step 2) */
+.e-btn-hook-secondary {
+  position: relative;
+  animation: hookPulseSecondary 2.4s ease-in-out infinite;
+}
+@keyframes hookPulseSecondary {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(0, 71, 255, 0);
+    border-color: #0047FF;
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(0, 71, 255, 0.35), 0 0 22px rgba(0, 71, 255, 0.35);
+    background-color: rgba(0, 71, 255, 0.12);
+    border-color: #0047FF;
+  }
+}
+
+/* Radar Ping Beacon Ring */
+.e-beacon-ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 4px;
+  border: 1.5px solid #0047FF;
+  animation: beaconPing 2.4s cubic-bezier(0.1, 0.8, 0.2, 1) infinite;
+  pointer-events: none;
+}
+@keyframes beaconPing {
+  0% {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+  70%, 100% {
+    transform: scale(1.08);
+    opacity: 0;
+  }
+}
+
+/* Attention Prompt Arrow Bobbing */
+.e-prompt-bob {
+  animation: promptBob 1.6s ease-in-out infinite;
+}
+@keyframes promptBob {
+  0%, 100% { transform: translateX(0); }
+  50%       { transform: translateX(4px); }
 }
 
 /* ── STATUS ANIMATIONS ──────────────────────────────────────────────────── */

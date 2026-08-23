@@ -1,6 +1,6 @@
 {
   "nav": {
-    "title": "ការស្វែង·ការក្លែង·បន្លំ",
+    "title": "FED·FRAUD·DETECT",
     "subtitle": "ការបង្ហាញ JSON Tree Concatenation",
     "author": "Sothun Darachhat",
     "year": "2026"
@@ -10,14 +10,14 @@
     "stack": "XGBoost + ការរៀនសហព័ន្ធ",
     "line1": "ការរៀន",
     "line2": "សហព័ន្ធ",
-    "line3": "ការស្វែង",
+    "line3": "ស្វែងរក",
     "line4": "ការក្លែងបន្លំ",
-    "desc": "ក្បួនដោះស្រាយថ្មីក្នុងការការពារឯកជនភាព ដែលប្រើប្រាស់ nature additive នៃ XGBoost decision trees — ដែលអនុញ្ញាតឱ្យចែករំលែកគំរូ federated តាមរយៈ JSON file concatenation ដោយគ្មានការផ្ទេរទិន្នន័យ raw ណាមួយ។",
+    "desc": "ក្បួនដោះស្រាយថ្មីក្នុងការការពារឯកជនភាព ដែលប្រើប្រាស់លក្ខណៈបូកបន្ថែម (additive) នៃ XGBoost decision trees — ដែលអនុញ្ញាតឱ្យចែករំលែកគំរូ federated តាមរយៈ JSON file concatenation ដោយគ្មានការផ្ទេរទិន្នន័យ raw ណាមួយ។",
     "meta": "PaySim · 6.35 លាន កំណត់ត្រា"
   },
   "strip": {
     "bank2Auprc": "AUPRC ក្នុងស្រុករបស់ ធនាគារ 2",
-    "blindSpot": "រកឃើញចំណុចខ្វក់",
+    "blindSpot": "រកឃើញចំណុចខ្វាក់",
     "afterFed": "បន្ទាប់ពីការសហព័ន្ធ",
     "recovered": "ស្ដារឡើងវិញតាម JSON trees",
     "privacyTax": "ពន្ធឯកជនភាព",
@@ -31,20 +31,24 @@
     "fedBtn": "ដំណើរការ JSON tree concatenation",
     "federatingBtn": "កំពុងដំណើរការ…",
     "step1Done": "ជំហានទី 01 បានបញ្ចប់ — បន្តទៅជំហានទី 02",
-    "fedDone": "ការសហព័ន្ធបានបញ្ចប់"
+    "fedDone": "ការសហព័ន្ធបានបញ្ចប់",
+    "startPrompt": "ចុចដើម្បីចាប់ផ្ដើម",
+    "nextPrompt": "បន្តទៅជំហានទី 02 — ដំណើរការសហព័ន្ធ",
+    "step1Label": "ជំហាន 01",
+    "step2Label": "ជំហាន 02"
   },
   "step1": {
     "num": "01",
     "title": "លទ្ធផលការបណ្ដុះបណ្ដាលក្នុងស្រុក",
     "sub": "AUPRC + F1-Score ក្នុងមួយធនាគារ",
-    "blindSpotTitle": "បញ្ហាចំណុចខ្វក់",
-    "blindSpotDesc": "ធនាគារ 2 មានប្រតិបត្តិការស្របច្បាប់ 2,272,208 ប៉ុន្តែគ្មានស្លាក fraud ណាមួយ — វាមិនអាចរៀនលំនាំ fraud ដោយ isolate។ AUPRC 0.5006 របស់វា ស្មមនឹងម៉ាស៊ីនចៃដន្យ។"
+    "blindSpotTitle": "បញ្ហាចំណុចខ្វាក់",
+    "blindSpotDesc": "ធនាគារ 2 មានប្រតិបត្តិការស្របច្បាប់ 2,272,208 ប៉ុន្តែគ្មានគំរូការក្លែងបន្ល៉ ណាមួយ — វាមិនអាចរៀនលំនាំការក្លែងបន្ល៉ ដោយឯកឯង។ AUPRC 0.5006 របស់វា ស្មមនឹងម៉ាស៊ីនចៃដន្យ។"
   },
   "banks": {
     "bank1Name": "ធនាគារ 1",
     "bank1Label": "ប្រវត្តិហានិភ័យខ្ពស់",
     "bank2Name": "ធនាគារ 2",
-    "bank2Label": "ការលក់រាយ / ចំណុចខ្វក់",
+    "bank2Label": "ការលក់រាយ / ចំណុចខ្វាក់",
     "bank2RecLabel": "ការលក់រាយ / ស្ដារឡើងវិញ",
     "bank3Name": "ធនាគារ 3",
     "bank3Label": "ប្រវត្តិចម្រុះ"
@@ -56,7 +60,7 @@
     "bank1": "ធនាគារ 1",
     "bank2": "ធនាគារ 2",
     "bank3": "ធនាគារ 3",
-    "server": "ម៉ាស៊ីន",
+    "server": "ម៉ាស៊ីនមេ",
     "aggregator": "ម៉ាស៊ីន\nប្រមូល global",
     "awaiting": "កំពុងរង់ចាំ trigger ការសហព័ន្ធ",
     "receiving": "កំពុងទទួល JSON model files…"
@@ -65,8 +69,8 @@
     "num": "02",
     "title": "លទ្ធផលបន្ទាប់ពីការសហព័ន្ធ",
     "sub": "បន្ទាប់ពី JSON tree concatenation",
-    "recoveryTitle": "ចំណុចខ្វក់ត្រូវបានលុបបំបាត់",
-    "recoveryDesc": "ក្បួន JSON Tree Concatenation បានផ្ទេរភាពវាងវៃក្នុងការស្វែងរក fraud ពីធនាគារ 1 និងធនាគារ 3 ទៅធនាគារ 2 ដោយគ្មានការផ្ទេរទិន្នន័យ raw ណាមួយ។",
+    "recoveryTitle": "ចំណុចខ្វាក់ត្រូវបានលុបបំបាត់",
+    "recoveryDesc": "ក្បួន JSON Tree Concatenation បានផ្ទេរភាពវាងវៃក្នុងការស្វែងរកការក្លែងបន្ល៉ ពីធនាគារ 1 និងធនាគារ 3 ទៅធនាគារ 2 ដោយគ្មានការផ្ទេរទិន្នន័យ raw ណាមួយ។",
     "bank2AuprcLabel": "AUPRC របស់ ធនាគារ 2",
     "bank2F1Label": "F1-Score របស់ ធនាគារ 2",
     "chartTitle": "ការប្រៀបធៀប AUPRC — ក្នុងស្រុក vs. សហព័ន្ធ",
@@ -84,7 +88,7 @@
     "featEngineered": "ដែលបានកែច្នៃ",
     "featRaw": "ដើម",
     "insightTitle": "ការអង្កេតសំខាន់",
-    "insightDesc": "errorBalanceOrig (gain: 45,200) និង errorBalanceDest (gain: 21,500) ជា feature balance-anomaly ដែលបានកែច្នៃ accounting for over 77% of total model gain។"
+    "insightDesc": "errorBalanceOrig (gain: 45,200) និង errorBalanceDest (gain: 21,500) ជា feature balance-anomaly ដែលបានកែច្នៃ ដោយមានចំណែកលើសពី ៧៧% នៃ gain សរុបរបស់គំរូ។"
   },
   "algo": {
     "title": "ក្បួន JSON tree concatenation",
@@ -96,7 +100,7 @@
     "step3Title": "ការ Concatenate tree array",
     "step3Desc": "Server concatenate tree arrays: trees_fed = T₁ ⊕ T₂ ⊕ T₃ ។ មិនមែន averaging — ជា structural concatenation ដ៏ស្អាត នៃ decision trees។",
     "step4Title": "ការ Redistribute គំរូ global",
-    "step4Desc": "គំរូ federated ត្រូវបាន redistribute ទៅធនាគារទាំងអស់។ ធនាគារ 2 ទទួល trees ដែលស្វែងរក fraud ដែលវាមិនអាចរៀន ក្នុងស្រុក។",
+    "step4Desc": "គំរូ federated ត្រូវបាន redistribute ទៅធនាគារទាំងអស់។ ធនាគារ 2 ទទួល trees ដែលស្វែងរកការក្លែងបន្ល៉ ដែលវាមិនអាចរៀន ក្នុងស្រុក។",
     "basisLabel": "មូលដ្ឋានទ្រឹស្ដី — XGBoost additive scoring",
     "basisNote": "tree arrays ពី K₁ + K₂ + K₃ estimators មាន JSON schema structure ដូចគ្នា — concatenation គ្មានការបាត់បង់",
     "privacyTitle": "ការធានាការ Isolate ទិន្នន័យ Raw",
@@ -105,11 +109,38 @@
   "card": {
     "auprc": "AUPRC",
     "f1": "F1-Score",
-    "blindSpotChip": "ចំណុចខ្វក់",
+    "blindSpotChip": "ចំណុចខ្វាក់",
     "recoveredChip": "ស្ដារឡើងវិញ",
-    "zeroFraudNote": "គ្មានស្លាក fraud — គំរូមិនអាចរៀនលំនាំ fraud",
-    "recoveryLabel": "ចំណុចខ្វក់ត្រូវបានលុបបំបាត់ តាម JSON tree concatenation",
-    "recoveryDetail": "ទទួល trees ការស្វែងរក fraud ពី ធនាគារ 1 និង ធនាគារ 3 ដោយគ្មានការផ្ទេរទិន្នន័យ raw ណាមួយ។"
+    "zeroFraudNote": "គ្មានគំរូការក្លែងបន្ល៉ — គំរូមិនអាចរៀនលំនាំការក្លែងបន្ល៉",
+    "recoveryLabel": "ចំណុចខ្វាក់ត្រូវបានលុបបំបាត់ តាម JSON tree concatenation",
+    "recoveryDetail": "ទទួល trees ការស្វែងរកការក្លែងបន្ល៉ ពី ធនាគារ 1 និង ធនាគារ 3 ដោយគ្មានការផ្ទេរទិន្នន័យ raw ណាមួយ។"
+  },
+  "paper": {
+    "sectionTitle": "ការបោះពុម្ពផ្សាយនិក្ខេបបទបរិញ្ញាបត្រ",
+    "downloadPdf": "ទាញយក PDF",
+    "viewPaper": "មើលលើ ResearchGate",
+    "copyDoi": "ចម្លង DOI",
+    "copyBibtex": "ចម្លង BibTeX",
+    "copied": "បានចម្លង!",
+    "citeThisThesis": "យោងនិក្ខេបបទនេះ (BibTeX)",
+    "degree": "បរិញ្ញាបត្រវិស្វកម្មបច្ចេកវិទ្យាព័ត៌មាន",
+    "university": "សាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ (RUPP)",
+    "fullTitle": "A Federated Learning Framework for Early Fraud Detection using XGBoost: Balancing Model Performance and Data Privacy",
+    "authorLabel": "អ្នកនិពន្ធ",
+    "authorName": "Sothun Darachhat",
+    "authorAffil": "មហាវិទ្យាល័យវិស្វកម្ម, សាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ",
+    "advisorLabel": "សាស្ត្រាចារ្យណែនាំ",
+    "advisorName": "លោក ឈឹម ប៊ុនឈុន",
+    "advisorAffil": "សាស្ត្រាចារ្យ មហាវិទ្យាល័យវិស្វកម្ម, RUPP",
+    "abstractTitle": "សង្ខេប (ABSTRACT)",
+    "abstractText": "ស្ថាប័នហិរញ្ញវត្ថុដែលបម្រើអតិថិជនកម្រិតហានិភ័យទាប អាចប្រមូលប្រតិបត្តិការក្នុងបរិមាណធំ ប៉ុន្តែមិនសូវមានករណីការក្លែងបន្ល៉ បញ្ជាក់ឡើយ។ ក្រោមលក្ខខណ្ឌនេះ គំរូស្វែងរកការក្លែងបន្ល៉ ក្នុងស្រុកងាយនឹងជួបប្រទះបញ្ហាចំណុចខ្វាក់ (fraud blind spots)។ យើងបង្ហាញនូវក្របខ័ណ្ឌ Federated Learning ថ្មីសម្រាប់ការស្វែងរកការក្លែងបន្ល៉ ដំណាក់កាលដំបូង ដោយប្រើ XGBoost និងក្បួន JSON Tree Concatenation។ ការវាយតម្លៃលើទិន្នន័យ PaySim ៦.៣៦ លានប្រតិបត្តិការក្រោមលក្ខខណ្ឌ non-IID រវាងធនាគារចំនួនបី បានបង្ហាញថា គំរូ federated បានលុបបំបាត់ចំណុចខ្វាក់របស់ធនាគារ ២ ទាំងស្រុង ដោយបង្កើន AUPRC ពី ០.៥០០៦ ដល់ ០.៩៨៣០ ខណៈដែលពន្ធឯកជនភាពមានត្រឹម ១.៤៦% បើធៀបនឹងដែនកំណត់ baseline centralized។",
+    "keyMetric1Label": "ប្រតិបត្តិការសរុប",
+    "keyMetric1Sub": "ទិន្នន័យ PaySim (សមាមាត្រ 773:1)",
+    "keyMetric2Label": "ការស្ដារចំណុចខ្វាក់ធនាគារ ២",
+    "keyMetric2Sub": "AUPRC (គ្មានគំរូការក្លែងបន្ល៉ ក្នុងប្រពន្ធ័)",
+    "keyMetric3Label": "ពន្ធឯកជនភាព",
+    "keyMetric3Sub": "គម្លាតធៀបនឹង centralized upper bound",
+    "footerNote": "បោះពុម្ពផ្សាយលើ ResearchGate · DOI: 10.13140/RG.2.2.20045.40164 · អាជ្ញាបណ្ណ CC BY 4.0"
   },
   "footer": {
     "left": "Sothun Darachhat · និក្ខេបបទបរិញ្ញាបត្រ · 2026",

@@ -31,7 +31,11 @@
     "fedBtn": "Run JSON tree concatenation",
     "federatingBtn": "Running concatenation…",
     "step1Done": "Step 01 complete — proceed to step 02",
-    "fedDone": "Federation complete"
+    "fedDone": "Federation complete",
+    "startPrompt": "Click to start pipeline",
+    "nextPrompt": "Proceed to step 02 — Run federation",
+    "step1Label": "STEP 01",
+    "step2Label": "STEP 02"
   },
   "step1": {
     "num": "01",
@@ -110,6 +114,33 @@
     "zeroFraudNote": "Zero fraud labels — model cannot learn fraud patterns",
     "recoveryLabel": "Blind spot eliminated via JSON tree concatenation",
     "recoveryDetail": "Received fraud-detection trees from Bank 1 and Bank 3 with zero raw data transfer."
+  },
+  "paper": {
+    "sectionTitle": "Bachelor's Thesis Publication",
+    "downloadPdf": "Download PDF",
+    "viewPaper": "View on ResearchGate",
+    "copyDoi": "Copy DOI",
+    "copyBibtex": "Copy BibTeX",
+    "copied": "Copied!",
+    "citeThisThesis": "Cite this thesis (BibTeX)",
+    "degree": "Bachelor of Information Technology Engineering",
+    "university": "Royal University of Phnom Penh (RUPP)",
+    "fullTitle": "A Federated Learning Framework for Early Fraud Detection using XGBoost: Balancing Model Performance and Data Privacy",
+    "authorLabel": "AUTHOR",
+    "authorName": "Sothun Darachhat",
+    "authorAffil": "Faculty of Engineering, RUPP",
+    "advisorLabel": "ADVISOR",
+    "advisorName": "Mr. Chhim Bunchhun",
+    "advisorAffil": "Lecturer, Faculty of Engineering, RUPP",
+    "abstractTitle": "ABSTRACT",
+    "abstractText": "Retail financial institutions serving low-risk customer segments may accumulate large volumes of transaction records while observing few or no confirmed fraud cases. Under such conditions, standard fraud detection models trained solely on local data are susceptible to fraud blind spots. We present a novel Federated Learning framework for early fraud detection utilizing XGBoost and a JSON Tree Concatenation algorithm. Evaluated on 6.36 million PaySim mobile transactions under non-IID conditions across three simulated banks, the federated model completely eliminates Bank 2's fraud blind spot—surging AUPRC from 0.5006 to 0.9830 while incurring only a 1.46% privacy tax compared to a centralized upper bound.",
+    "keyMetric1Label": "TOTAL TRANSACTIONS",
+    "keyMetric1Sub": "PaySim Dataset (773:1 Imbalance)",
+    "keyMetric2Label": "BANK 2 BLIND SPOT RECOVERY",
+    "keyMetric2Sub": "AUPRC (Zero fraud labels locally)",
+    "keyMetric3Label": "PRIVACY TAX",
+    "keyMetric3Sub": "Gap vs. centralized pooling upper bound",
+    "footerNote": "Published on ResearchGate · DOI: 10.13140/RG.2.2.20045.40164 · CC BY 4.0 License"
   },
   "footer": {
     "left": "Sothun Darachhat · Bachelor's Thesis · 2026",

@@ -97,7 +97,7 @@ const chartOptions = computed(() => ({
 </script>
 
 <template>
-  <div class="h-64">
+  <div class="relative w-full h-64 sm:h-72 lg:h-80">
     <Bar :data="chartData" :options="chartOptions" />
   </div>
 </template>

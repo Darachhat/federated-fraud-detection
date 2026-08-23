@@ -77,17 +77,17 @@ const animStyle = computed(() => ({
 <template>
   <!-- Editorial card: sharp edges, shared 1px borders, no standalone card radius -->
   <div
-    class="px-8 py-8 animate-editorial-reveal"
+    class="px-4 sm:px-6 lg:px-8 py-5 sm:py-6 lg:py-8 animate-editorial-reveal"
     :style="animStyle"
   >
 
     <!-- ── Header row ──────────────────────────────────────────────────── -->
-    <div class="flex items-start justify-between mb-7">
+    <div class="flex items-start justify-between mb-5 sm:mb-7 gap-2">
       <!-- Bank identifier block -->
       <div>
-        <p class="e-label mb-2">{{ bankId.replace('_', ' ').toUpperCase() }}</p>
-        <h3 class="text-[1.125rem] font-semibold text-paper leading-tight">{{ bankName }}</h3>
-        <p class="text-[0.875rem] text-stone mt-0.5">{{ bankLabel }}</p>
+        <p class="e-label mb-1.5 sm:mb-2 text-[10px] sm:text-[11px]">{{ bankId.replace('_', ' ').toUpperCase() }}</p>
+        <h3 class="text-[1rem] sm:text-[1.125rem] font-semibold text-paper leading-tight">{{ bankName }}</h3>
+        <p class="text-[0.8125rem] sm:text-[0.875rem] text-stone mt-0.5">{{ bankLabel }}</p>
       </div>
 
       <!-- Status chip: thin border, uppercase tracked label -->

@@ -87,6 +87,7 @@ function detectUserLocale(): LocaleCode {
 export function useI18n() {
   if (typeof window !== 'undefined' && !isInitialized.value) {
     currentLocale.value = detectUserLocale()
+    document.documentElement.lang = currentLocale.value
     isInitialized.value = true
   }
 

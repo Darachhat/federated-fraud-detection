@@ -1,6 +1,6 @@
 {
   "nav": {
-    "title": "연합·사기·탐지",
+    "title": "FED·FRAUD·DETECT",
     "subtitle": "JSON 트리 연결 데모",
     "author": "Sothun Darachhat",
     "year": "2026"
@@ -31,7 +31,11 @@
     "fedBtn": "JSON 트리 연결 실행",
     "federatingBtn": "연결 실행 중…",
     "step1Done": "01단계 완료 — 02단계로 진행하세요",
-    "fedDone": "연합 완료"
+    "fedDone": "연합 완료",
+    "startPrompt": "클릭하여 파이프라인 시작",
+    "nextPrompt": "02단계로 진행 — 연합 실행",
+    "step1Label": "01단계",
+    "step2Label": "02단계"
   },
   "step1": {
     "num": "01",
@@ -110,6 +114,33 @@
     "zeroFraudNote": "사기 레이블 없음 — 모델이 사기 패턴을 학습할 수 없음",
     "recoveryLabel": "JSON 트리 연결로 블라인드 스팟 해소",
     "recoveryDetail": "은행 1과 은행 3으로부터 원시 데이터 전송 없이 사기 탐지 트리를 수신했습니다."
+  },
+  "paper": {
+    "sectionTitle": "학사 논문 출판",
+    "downloadPdf": "PDF 다운로드",
+    "viewPaper": "ResearchGate에서 보기",
+    "copyDoi": "DOI 복사",
+    "copyBibtex": "BibTeX 복사",
+    "copied": "복사됨!",
+    "citeThisThesis": "논문 인용하기 (BibTeX)",
+    "degree": "정보기술공학 학사",
+    "university": "프놈펜 왕립 대학교 (RUPP)",
+    "fullTitle": "A Federated Learning Framework for Early Fraud Detection using XGBoost: Balancing Model Performance and Data Privacy",
+    "authorLabel": "저자",
+    "authorName": "Sothun Darachhat",
+    "authorAffil": "공과대학, 프놈펜 왕립 대학교",
+    "advisorLabel": "지도교수",
+    "advisorName": "Mr. Chhim Bunchhun",
+    "advisorAffil": "강사, 공과대학, RUPP",
+    "abstractTitle": "초록 (ABSTRACT)",
+    "abstractText": "저위험 고객 세그먼트를 담당하는 소매 금융 기관은 많은 거래 기록을 보유하면서도 확인된 사기 사례가 거의 없을 수 있습니다. 이러한 환경에서 로컬 데이터로만 훈련된 사기 탐지 모델은 사기 블라인드 스팟에 취약합니다. 본 연구는 XGBoost와 JSON 트리 연결 알고리즘을 활용한 조기 사기 탐지를 위한 새로운 연합 학습 프레임워크를 제안합니다. 세 개 시뮬레이션 은행의 비-IID 환경에서 636만 건의 PaySim 모바일 거래 데이터를 평가한 결과, 연합 모델은 은행 2의 사기 블라인드 스팟을 완전히 해소하여 AUPRC를 0.5006에서 0.9830으로 상승시켰으며, 중앙화 상한선 대비 프라이버시 세금은 1.46%에 불과했습니다.",
+    "keyMetric1Label": "총 거래 건수",
+    "keyMetric1Sub": "PaySim 데이터셋 (773:1 불균형)",
+    "keyMetric2Label": "은행 2 블라인드 스팟 복구",
+    "keyMetric2Sub": "AUPRC (로컬 사기 레이블 부재)",
+    "keyMetric3Label": "프라이버시 세금",
+    "keyMetric3Sub": "중앙화 데이터 풀링 상한선 대비 격차",
+    "footerNote": "ResearchGate 출판 · DOI: 10.13140/RG.2.2.20045.40164 · CC BY 4.0 라이선스"
   },
   "footer": {
     "left": "Sothun Darachhat · 학사 논문 · 2026",
