@@ -1,69 +1,342 @@
-<script setup lang="ts">
-const route = useRoute()
-
-const navItems = [
-  { label: 'Dashboard', to: '/', icon: 'dashboard' },
-]
-</script>
-
 <template>
-  <div class="flex h-dvh overflow-hidden bg-slate-100 text-slate-800">
-    <aside class="hidden h-dvh w-36 shrink-0 flex-col bg-[#1a233a] md:flex">
-      <div class="flex h-20 items-center justify-center border-b border-slate-700">
-        <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-amber-400 text-sm font-semibold text-slate-950">
-          TF
-        </div>
-      </div>
-
-      <nav class="flex flex-1 flex-col gap-2 overflow-y-auto p-2 pt-4">
-        <NuxtLink
-          v-for="item in navItems"
-          :key="item.to"
-          :to="item.to"
-          class="flex flex-col items-center justify-center gap-1.5 rounded-xl p-3 text-sm text-slate-400 transition hover:bg-slate-700/30 hover:text-white"
-          :class="route.path === item.to ? 'border-b-2 border-amber-400 bg-slate-700/50 text-amber-400' : ''"
-        >
-          <span class="material-icons-outlined text-[24px]">{{ item.icon }}</span>
-          <span>{{ item.label }}</span>
-        </NuxtLink>
-      </nav>
-
-      <div class="p-3 text-center text-xs font-mono text-slate-500">
-        v1.0.0
-      </div>
-    </aside>
-
-    <div class="flex h-dvh min-w-0 flex-1 flex-col overflow-y-auto">
-      <header class="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4 shadow-sm md:px-6">
-        <div class="flex items-center gap-3">
-          <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1a233a] text-xs font-semibold text-amber-300 md:hidden">
-            TF
-          </div>
-          <div>
-            <p class="text-xs uppercase text-slate-400">Template</p>
-            <h1 class="text-lg font-medium leading-tight text-slate-900">Default Pattern</h1>
-          </div>
-        </div>
-
-        <div id="header-actions" class="flex items-center gap-3 empty:hidden" />
-      </header>
-
-      <main class="flex-1 p-4 pb-20 md:p-6">
-        <slot />
-      </main>
-    </div>
-
-    <nav class="fixed inset-x-0 bottom-0 z-40 flex border-t border-slate-700 bg-[#1a233a] shadow-2xl md:hidden">
-      <NuxtLink
-        v-for="item in navItems"
-        :key="item.to"
-        :to="item.to"
-        class="flex flex-1 flex-col items-center justify-center gap-0.5 px-3 py-2 text-xs transition"
-        :class="route.path === item.to ? 'text-amber-400' : 'text-slate-500'"
-      >
-        <span class="material-icons-outlined text-[22px]">{{ item.icon }}</span>
-        <span>{{ item.label }}</span>
-      </NuxtLink>
-    </nav>
+  <div class="min-h-screen bg-ink text-paper font-sans">
+    <NuxtPage />
   </div>
 </template>
+
+<style>
+@import 'lenis/dist/lenis.css';
+
+/* ── RESET & BASE ────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root { color-scheme: dark; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: #0B0B0B;
+  color: #FFFFFF;
+  font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+}
+
+/* ── SCROLLBAR: editorial hairline ─────────────────────────────────────── */
+::-webkit-scrollbar { width: 2px; height: 2px; }
+::-webkit-scrollbar-track { background: #0B0B0B; }
+::-webkit-scrollbar-thumb { background: #1E1E1E; }
+::-webkit-scrollbar-thumb:hover { background: #0047FF; }
+
+/* ── PAGE TRANSITION ────────────────────────────────────────────────────── */
+.fade-enter-active, .fade-leave-active { transition: opacity 0.25s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+
+/* ── EDITORIAL LAYOUT PRIMITIVES ────────────────────────────────────────── */
+
+/* Structural 1px rule borders — the grid framework */
+.e-rule          { border-color: #1E1E1E; }
+.e-rule-soft     { border-color: #2A2A2A; }
+.e-rule-light    { border-color: #3A3A3A; }
+
+/* Metadata label — 11px uppercase tracked */
+.e-label {
+  font-size: 0.6875rem;    /* 11px */
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #6B6B6B;
+  line-height: 1;
+}
+
+/* Display heading — massive editorial scale */
+.e-display {
+  font-size: clamp(3.25rem, 7.5vw, 7.5rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+/* Sub-display — section titles */
+.e-heading {
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* Data number — large mono metric display */
+.e-num-xl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.e-num-lg {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(1.75rem, 3vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.e-num-md {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* ── EDITORIAL BUTTON SYSTEM (M3 anatomy, Korean-editorial aesthetics) ──── */
+
+/* Container: sharp edges (2px radius), dynamic inline-flex width */
+.e-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6875rem 1.375rem;   /* 11px 22px */
+  font-size: 0.8125rem;           /* 13px */
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, opacity 120ms ease;
+  white-space: nowrap;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+.e-btn:disabled { opacity: 0.35; cursor: not-allowed; pointer-events: none; }
+
+/* Filled — Primary action (cobalt fill) */
+.e-btn-filled {
+  background-color: #0047FF;
+  color: #FFFFFF;
+  border-color: #0047FF;
+}
+.e-btn-filled:not(:disabled):hover {
+  background-color: #0033CC;
+  border-color: #0033CC;
+}
+
+/* Tonal — Secondary action (cobalt outline, transparent fill) */
+.e-btn-tonal {
+  background-color: transparent;
+  color: #6B6B6B;
+  border-color: #2A2A2A;
+}
+.e-btn-tonal:not(:disabled):hover {
+  border-color: #0047FF;
+  color: #0047FF;
+}
+/* Active state — when step 1 is done and step 2 is available */
+.e-btn-tonal.e-btn-tonal--active {
+  border-color: #0047FF;
+  color: #0047FF;
+}
+.e-btn-tonal.e-btn-tonal--done {
+  border-color: #1A7A4A;
+  color: #3DB87A;
+}
+
+/* ── STATUS ANIMATIONS ──────────────────────────────────────────────────── */
+.status-dot {
+  animation: statusPulse 2s ease-in-out infinite;
+}
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+/* Travel dot (federation animation) */
+.travel-dot {
+  position: absolute;
+  animation: travelRight linear infinite;
+}
+@keyframes travelRight {
+  0%   { left: 0%;               opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { left: calc(100% - 8px); opacity: 0; }
+}
+
+/* ── REVEAL TRANSITIONS ─────────────────────────────────────────────────── */
+.editorial-enter-active {
+  transition: opacity 0.7s cubic-bezier(0.19, 1, 0.22, 1),
+              transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.editorial-leave-active {
+  transition: opacity 0.25s ease-in, transform 0.25s ease-in;
+}
+.editorial-enter-from {
+  opacity: 0;
+  transform: translateY(40px);
+}
+.editorial-leave-to {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+/* Staggered children (use with CSS variable --delay) */
+.stagger > * {
+  animation: editorialReveal 0.7s cubic-bezier(0.19,1,0.22,1) both;
+  animation-delay: calc(var(--i, 0) * 120ms);
+}
+@keyframes editorialReveal {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── EDITORIAL METRIC BAR ───────────────────────────────────────────────── */
+.e-bar-track {
+  height: 1px;
+  background: #1E1E1E;
+  position: relative;
+  overflow: visible;
+}
+.e-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1px;
+  transition: width 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* ── SECTION DIVIDERS ───────────────────────────────────────────────────── */
+.e-section-divider {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.e-section-divider::before,
+.e-section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #1E1E1E;
+}
+
+/* ── LOCOMOTIVE SCROLL STYLE ────────────────────────────────────────────── */
+
+/**
+ * Scroll-reveal: elements start hidden and slide up into position.
+ * Add data-reveal to any element. Add data-delay="200" for stagger.
+ * The .is-visible class is added by useScrollReveal IntersectionObserver.
+ */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(52px);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Reveal variant: slide from left (for labels/metadata) */
+[data-reveal="left"] {
+  opacity: 0;
+  transform: translateX(-24px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-reveal="left"].is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Reveal variant: scale up (for metric numbers) */
+[data-reveal="scale"] {
+  opacity: 0;
+  transform: scale(0.92) translateY(20px);
+  transition:
+    opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-reveal="scale"].is-visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* Reveal variant: fade only (for subtle elements) */
+[data-reveal="fade"] {
+  opacity: 0;
+  transform: none;
+  transition: opacity 0.8s ease;
+}
+[data-reveal="fade"].is-visible {
+  opacity: 1;
+}
+
+/**
+ * Parallax container — children use translateY based on scroll.
+ * Applied via inline :style binding in components.
+ */
+.parallax-slow   { will-change: transform; }
+.parallax-medium { will-change: transform; }
+
+/**
+ * Marquee — infinite horizontal scroll ticker
+ * (Locomotive Scroll signature: scrolling text band)
+ */
+.marquee-track {
+  display: flex;
+  overflow: hidden;
+  white-space: nowrap;
+  gap: 0;
+}
+
+.marquee-inner {
+  display: flex;
+  animation: marquee 24s linear infinite;
+  flex-shrink: 0;
+  gap: 0;
+}
+
+.marquee-inner--reverse {
+  animation-direction: reverse;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/**
+ * Velocity skew — applied via JS on fast scroll
+ * Creates the Locomotive Scroll "warp" distortion on rapid scroll
+ */
+.scroll-skew {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/**
+ * Scroll progress bar — thin cobalt line at top of viewport
+ */
+.scroll-progress {
+  position: fixed;
+  top: 52px; /* below nav */
+  left: 0;
+  height: 1px;
+  background: #0047FF;
+  z-index: 100;
+  transform-origin: left;
+  transition: transform 0.1s linear;
+  will-change: transform;
+}
+</style>

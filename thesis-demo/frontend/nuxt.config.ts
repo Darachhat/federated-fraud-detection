@@ -20,27 +20,35 @@ export default defineNuxtConfig({
     baseURL: '/',
     buildAssetsDir: '/_nuxt/',
     head: {
-      title: 'Federated Fraud Detection — JSON Tree Concatenation Demo',
+      title: 'Federated Fraud Detection — JSON Tree Concatenation',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         {
           name: 'description',
-          content: 'Interactive demo for the Bachelor\'s Thesis: A Federated Learning Framework for Early Fraud Detection using XGBoost.'
+          content: "Bachelor's Thesis: A Federated Learning Framework for Early Fraud Detection using XGBoost and JSON Tree Concatenation."
         }
       ],
       link: [
+        // Pretendard — premium Korean editorial sans-serif
+        {
+          rel: 'stylesheet',
+          href: 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css'
+        },
+        // JetBrains Mono — monospace for data/code
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap'
+          href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Nanum+Myeongjo:wght@400;700;800&display=swap'
         }
       ]
     },
-    pageTransition: {
-      name: 'fade',
-      mode: 'out-in'
+    pageTransition: { name: 'fade', mode: 'out-in' }
+  },
+  vite: {
+    optimizeDeps: {
+      include: ['vue-chartjs', 'chart.js', 'lenis']
     }
   },
   modules: ['@nuxtjs/tailwindcss']
