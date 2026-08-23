@@ -1,0 +1,47 @@
+// https://nuxt.com/docs/api/configuration/nuxt-config
+
+import packageJSON from './package.json'
+
+export default defineNuxtConfig({
+  compatibilityDate: '2025-07-15',
+  buildDir: '.nuxt',
+  devtools: { enabled: false },
+  components: true,
+  pages: true,
+  ssr: false,
+
+  runtimeConfig: {
+    public: {
+      version: packageJSON.version || ''
+    }
+  },
+
+  app: {
+    baseURL: '/',
+    buildAssetsDir: '/_nuxt/',
+    head: {
+      title: 'Federated Fraud Detection — JSON Tree Concatenation Demo',
+      meta: [
+        { charset: 'utf-8' },
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        {
+          name: 'description',
+          content: 'Interactive demo for the Bachelor\'s Thesis: A Federated Learning Framework for Early Fraud Detection using XGBoost.'
+        }
+      ],
+      link: [
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap'
+        }
+      ]
+    },
+    pageTransition: {
+      name: 'fade',
+      mode: 'out-in'
+    }
+  },
+  modules: ['@nuxtjs/tailwindcss']
+})

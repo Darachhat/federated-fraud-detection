@@ -16,23 +16,54 @@
         institution at any point in the protocol.
       </div>
 
+      <!-- STEP HINT -->
+      <p class="faint" style="font-size:0.82rem; margin-bottom:20px">
+        💡 Click any step to expand it
+      </p>
+
       <!-- 4-STEP WALKTHROUGH -->
       <div class="steps">
         <div
           class="algo-step animate-slide-in"
           v-for="(s, i) in algoSteps"
           :key="i"
-          :style="{ animationDelay: `${i * 0.1}s`, borderColor: s.color }"
+          :style="{ animationDelay: `${i * 0.1}s`, '--step-color': s.color }"
+          :class="{
+            'step-expanded': activeStep === i,
+            'step-dimmed':   activeStep !== null && activeStep !== i,
+          }"
+          @click="toggleStep(i)"
         >
-          <div class="algo-step-num label" :style="{ color: s.color }">Step {{ i + 1 }}</div>
           <div class="algo-step-header">
-            <AppIcon :name="s.icon" :size="26" />
-            <h2 class="h3">{{ s.title }}</h2>
+            <div class="algo-step-left">
+              <div class="algo-step-num label" :style="{ color: s.color }">Step {{ i + 1 }}</div>
+              <div class="algo-step-title-row">
+                <AppIcon :name="s.icon" :size="22" :style="{ color: s.color }" />
+                <h2 class="h3">{{ s.title }}</h2>
+              </div>
+              <p class="muted algo-step-desc">{{ s.desc }}</p>
+            </div>
+            <button class="step-toggle-btn" :aria-label="activeStep === i ? 'Collapse' : 'Expand'">
+              <span class="step-toggle-icon" :class="{ rotated: activeStep === i }">▾</span>
+            </button>
           </div>
-          <p class="muted algo-step-desc">{{ s.desc }}</p>
-          <div v-if="s.code" class="code-block">
-            <pre><code>{{ s.code }}</code></pre>
-          </div>
+
+          <Transition name="expand">
+            <div v-if="s.code && activeStep === i" class="code-block">
+              <div class="code-block-header">
+                <span class="label muted">Python</span>
+                <button
+                  class="copy-btn"
+                  :class="{ 'copy-success': copiedStep === i }"
+                  @click.stop="copyCode(i, s.code)"
+                >
+                  <span v-if="copiedStep === i">✓ Copied</span>
+                  <span v-else>Copy</span>
+                </button>
+              </div>
+              <pre><code>{{ s.code }}</code></pre>
+            </div>
+          </Transition>
         </div>
       </div>
 
@@ -95,6 +126,21 @@
 <script setup>
 useSeoMeta({ title: 'Algorithm — Federated Fraud Detection Demo' })
 
+const activeStep  = ref(null)
+const copiedStep  = ref(null)
+
+function toggleStep(i) {
+  activeStep.value = activeStep.value === i ? null : i
+}
+
+async function copyCode(i, code) {
+  try {
+    await navigator.clipboard.writeText(code)
+    copiedStep.value = i
+    setTimeout(() => { copiedStep.value = null }, 2000)
+  } catch {}
+}
+
 const algoSteps = [
   {
     icon: 'train',
@@ -144,9 +190,9 @@ for client_trees in [bank1_trees, bank2_trees, bank3_trees]:
         all_trees.append(tree)
 
 # Update XGBoost metadata:
-federated["learner"]["gradient_booster"]["model"]["trees"]         = all_trees
-federated["learner"]["gradient_booster"]["model"]["num_trees"]     = str(len(all_trees))
-federated["learner"]["gradient_booster"]["model"]["tree_info"]     = [0] * len(all_trees)
+federated["learner"]["gradient_booster"]["model"]["trees"]            = all_trees
+federated["learner"]["gradient_booster"]["model"]["num_trees"]        = str(len(all_trees))
+federated["learner"]["gradient_booster"]["model"]["tree_info"]        = [0] * len(all_trees)
 federated["learner"]["gradient_booster"]["model"]["iteration_indptr"] = list(range(len(all_trees) + 1))`,
   },
   {
@@ -191,34 +237,100 @@ const metaFields = [
 </script>
 
 <style scoped>
-.steps { display: flex; flex-direction: column; gap: 24px; margin-bottom: 40px; }
+.steps { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
 
 .algo-step {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 3px solid;
+  border-left: 3px solid var(--step-color, var(--border));
   border-radius: var(--radius);
-  padding: 24px;
+  padding: 20px 24px;
+  cursor: pointer;
+  transition: all var(--trans);
+}
+.algo-step:hover { border-color: var(--step-color); background: var(--surface2); }
+.step-expanded {
+  border-color: var(--step-color) !important;
+  background: var(--surface2);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+}
+.step-dimmed { opacity: 0.45; }
+
+.algo-step-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.algo-step-left  { flex: 1; }
+.algo-step-num   { margin-bottom: 4px; }
+.algo-step-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.algo-step-desc { margin: 0; font-size: 0.88rem; }
+
+.step-toggle-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-faint);
+  font-size: 1.1rem;
+  padding: 4px;
+  flex-shrink: 0;
+  transition: color var(--trans);
+}
+.step-toggle-btn:hover { color: var(--text-muted); }
+.step-toggle-icon {
+  display: inline-block;
   transition: transform var(--trans);
 }
-.algo-step:hover { transform: translateX(4px); }
-.algo-step-num   { margin-bottom: 6px; }
-.algo-step-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-.algo-step-icon   { font-size: 1.5rem; }
-.algo-step-desc   { margin-bottom: 16px; }
+.step-toggle-icon.rotated { transform: rotate(180deg); }
 
+/* Code block */
 .code-block {
+  margin-top: 16px;
   background: #0D1117;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  overflow-x: auto;
+  overflow: hidden;
 }
-.code-block pre {
+.code-block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255,255,255,0.02);
+}
+.copy-btn {
+  background: var(--surface3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  cursor: pointer;
+  transition: all var(--trans);
+}
+.copy-btn:hover    { border-color: var(--border-hover); color: var(--text); }
+.copy-success      { background: rgba(0,230,118,0.15); border-color: rgba(0,230,118,0.4); color: var(--success); }
+.code-block pre    {
   padding: 16px 20px;
   font-size: 0.82rem;
   line-height: 1.7;
   color: #C9D1D9;
+  overflow-x: auto;
 }
+
+/* Expand transition */
+.expand-enter-active { transition: opacity 0.25s ease, transform 0.25s ease; }
+.expand-enter-from   { opacity: 0; transform: translateY(-6px); }
+.expand-leave-active { transition: opacity 0.15s ease; }
+.expand-leave-to     { opacity: 0; }
 
 /* Math card */
 .math-card { margin-bottom: 40px; }

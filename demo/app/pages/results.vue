@@ -22,7 +22,9 @@
       <div class="section">
         <h2 class="h3 section-sub">AUPRC Trajectory — 5 Rounds</h2>
         <p class="muted" style="margin-bottom:20px; font-size:0.9rem">
-          Bank 2 recovers from near-random (0.5006) to 0.9830 in a single round.
+          Bank 2 recovers from near-random (0.5006) to
+          <strong style="color:var(--success)">0.9830</strong> in a single round.
+          The vertical line marks the blind spot resolution.
         </p>
         <ClientOnly>
           <div class="chart-wrap card">
@@ -40,6 +42,34 @@
         <ClientOnly>
           <div class="chart-wrap card">
             <canvas ref="f1Chart" height="280" />
+          </div>
+        </ClientOnly>
+      </div>
+
+      <!-- PERFORMANCE COMPARISON BAR CHART -->
+      <div class="section">
+        <h2 class="h3 section-sub">Performance Comparison</h2>
+        <p class="muted" style="margin-bottom:20px; font-size:0.9rem">
+          AUPRC by bank: Local-Only baseline vs Federated Round 5 vs Centralized upper bound.
+        </p>
+        <ClientOnly>
+          <div class="chart-wrap card">
+            <canvas ref="barChart" height="260" />
+          </div>
+        </ClientOnly>
+      </div>
+
+      <!-- FEATURE IMPORTANCE -->
+      <div class="section">
+        <h2 class="h3 section-sub">Feature Importance (XGBoost — F-score)</h2>
+        <p class="muted" style="margin-bottom:20px; font-size:0.9rem">
+          The two <strong style="color:var(--gold)">engineered features</strong>
+          <code class="mono">errorBalanceOrig</code> and <code class="mono">errorBalanceDest</code>
+          dominate — confirming the thesis hypothesis.
+        </p>
+        <ClientOnly>
+          <div class="chart-wrap card" style="height:260px">
+            <canvas ref="featChart" />
           </div>
         </ClientOnly>
       </div>
@@ -86,6 +116,17 @@
               <div class="label muted">Privacy Tax</div>
               <div style="color:var(--gold); font-weight:700">1.46%</div>
             </div>
+            <!-- Visual gauge -->
+            <div class="priv-gauge">
+              <div class="priv-gauge-track">
+                <div class="priv-gauge-fill" style="width:98.54%" />
+                <div class="priv-gauge-mark" style="left:100%" />
+              </div>
+              <div class="priv-gauge-labels">
+                <span class="faint" style="font-size:0.7rem">Federated 0.9830</span>
+                <span class="faint" style="font-size:0.7rem">Central 0.9976</span>
+              </div>
+            </div>
           </div>
           <div class="priv-card card priv-federated">
             <div class="priv-label label muted">Federated Round 5 (private)</div>
@@ -114,7 +155,7 @@
 </template>
 
 <script setup>
-import { FL, CENTRALIZED, FL_ROUNDS, LOCAL } from '~/utils/data'
+import { FL, CENTRALIZED, LOCAL } from '~/utils/data'
 
 useSeoMeta({ title: 'Results — Federated Fraud Detection Demo' })
 
@@ -126,33 +167,65 @@ const summaryCards = [
 ]
 
 const tableRows = [
-  { cond: 'Local-Only (Round 0)', b1: '0.9343', b2: '0.5006', b3: '0.9932', f1: '0.0541 / 0.0000 / 0.6556', b2class: 'cell-warn', cls: '' },
-  { cond: 'FL Round 1',           b1: '0.9830', b2: '0.9830', b3: '0.9830', f1: '0.8430', b2class: 'cell-ok',   cls: '' },
-  { cond: 'FL Round 5',           b1: '0.9830', b2: '0.9830', b3: '0.9830', f1: '0.8526', b2class: 'cell-ok',   cls: 'row-highlight' },
-  { cond: 'Centralized (upper bound)', b1: '0.9976', b2: '0.9976', b3: '0.9976', f1: '0.9516', b2class: '', cls: 'row-central' },
+  { cond: 'Local-Only (Round 0)',      b1: '0.9343', b2: '0.5006', b3: '0.9932', f1: '0.0541 / 0.0000 / 0.6556', b2class: 'cell-warn', cls: '' },
+  { cond: 'FL Round 1',                b1: '0.9830', b2: '0.9830', b3: '0.9830', f1: '0.8430',                    b2class: 'cell-ok',   cls: '' },
+  { cond: 'FL Round 5',                b1: '0.9830', b2: '0.9830', b3: '0.9830', f1: '0.8526',                    b2class: 'cell-ok',   cls: 'row-highlight' },
+  { cond: 'Centralized (upper bound)', b1: '0.9976', b2: '0.9976', b3: '0.9976', f1: '0.9516',                    b2class: '',          cls: 'row-central' },
 ]
 
-// Chart.js — rendered only on client
+// ── Chart refs ────────────────────────────────────────────
 const auprcChart = ref(null)
 const f1Chart    = ref(null)
+const barChart   = ref(null)
+const featChart  = ref(null)
 
-const LABELS  = ['Round 0\n(Local)', 'Round 1', 'Round 2', 'Round 3', 'Round 4', 'Round 5']
-const COLORS  = {
-  bank1: { border: '#1565C0', bg: 'rgba(21,101,192,0.12)' },
-  bank2: { border: '#C62828', bg: 'rgba(198,40,40,0.12)'  },
-  bank3: { border: '#2E7D32', bg: 'rgba(46,125,50,0.12)'  },
+const LABELS = ['Round 0\n(Local)', 'Round 1', 'Round 2', 'Round 3', 'Round 4', 'Round 5']
+
+const COLORS = {
+  bank1:   { border: '#1565C0', bg: 'rgba(21,101,192,0.12)' },
+  bank2:   { border: '#C62828', bg: 'rgba(198,40,40,0.12)' },
+  bank3:   { border: '#2E7D32', bg: 'rgba(46,125,50,0.12)' },
   central: { border: '#546E7A', bg: 'transparent' },
 }
 
 function makeDatasets(metric) {
   return [
-    { label: 'Bank 1 (High-Risk)',       data: FL.bank1[metric], ...COLORS.bank1, tension: 0.3, pointRadius: 5, pointHoverRadius: 7 },
-    { label: 'Bank 2 (Retail / Blind)',  data: FL.bank2[metric], ...COLORS.bank2, tension: 0.3, pointRadius: 5, pointHoverRadius: 7 },
-    { label: 'Bank 3 (Mixed)',           data: FL.bank3[metric], ...COLORS.bank3, tension: 0.3, pointRadius: 5, pointHoverRadius: 7 },
-    { label: `Centralized (${metric === 'auprc' ? CENTRALIZED.auprc : CENTRALIZED.f1})`,
+    { label: 'Bank 1 (High-Risk)',      data: FL.bank1[metric], ...COLORS.bank1, tension: 0.3, pointRadius: 5, pointHoverRadius: 7 },
+    { label: 'Bank 2 (Retail / Blind)', data: FL.bank2[metric], ...COLORS.bank2, tension: 0.3, pointRadius: 5, pointHoverRadius: 7 },
+    { label: 'Bank 3 (Mixed)',          data: FL.bank3[metric], ...COLORS.bank3, tension: 0.3, pointRadius: 5, pointHoverRadius: 7 },
+    {
+      label: `Centralized (${metric === 'auprc' ? CENTRALIZED.auprc : CENTRALIZED.f1})`,
       data: Array(6).fill(metric === 'auprc' ? CENTRALIZED.auprc : CENTRALIZED.f1),
-      ...COLORS.central, borderDash: [6, 4], pointRadius: 0, tension: 0 },
+      ...COLORS.central, borderDash: [6, 4], pointRadius: 0, tension: 0,
+    },
   ]
+}
+
+// ── Inline Chart.js annotation plugin for a vertical line ─
+function makeAnnotationPlugin(xIndex, label, color) {
+  return {
+    id: 'verticalAnnotation',
+    afterDraw(chart) {
+      const { ctx, chartArea, scales } = chart
+      if (!scales.x) return
+      const x = scales.x.getPixelForValue(xIndex)
+      ctx.save()
+      ctx.beginPath()
+      ctx.moveTo(x, chartArea.top)
+      ctx.lineTo(x, chartArea.bottom)
+      ctx.strokeStyle = color
+      ctx.lineWidth   = 1.5
+      ctx.setLineDash([4, 4])
+      ctx.stroke()
+      // label
+      ctx.setLineDash([])
+      ctx.fillStyle = color
+      ctx.font = 'bold 10px Inter, sans-serif'
+      ctx.textAlign = 'center'
+      ctx.fillText(label, x, chartArea.top - 6)
+      ctx.restore()
+    },
+  }
 }
 
 const CHART_OPTS = (yMin) => ({
@@ -166,6 +239,7 @@ const CHART_OPTS = (yMin) => ({
     x: { ticks: { color: '#546E7A', font: { family: 'Inter', size: 10 } }, grid: { color: 'rgba(255,255,255,0.04)' } },
     y: { min: yMin, max: 1.05, ticks: { color: '#546E7A', font: { family: 'Inter', size: 10 } }, grid: { color: 'rgba(255,255,255,0.04)' } },
   },
+  animation: { duration: 900, easing: 'easeInOutQuart' },
 })
 
 onMounted(async () => {
@@ -173,15 +247,107 @@ onMounted(async () => {
   Chart.register(...registerables)
   Chart.defaults.color = '#90A4AE'
 
+  const annotPlugin = makeAnnotationPlugin(1, '✓ Blind Spot Resolved', '#00E676')
+
+  // AUPRC line chart
   new Chart(auprcChart.value, {
     type: 'line',
     data: { labels: LABELS, datasets: makeDatasets('auprc') },
     options: CHART_OPTS(0.35),
+    plugins: [annotPlugin],
   })
+
+  // F1 line chart
   new Chart(f1Chart.value, {
     type: 'line',
     data: { labels: LABELS, datasets: makeDatasets('f1') },
     options: CHART_OPTS(-0.05),
+  })
+
+  // Grouped bar chart — Local vs FL-R5 vs Centralized
+  new Chart(barChart.value, {
+    type: 'bar',
+    data: {
+      labels: ['Bank 1\n(High-Risk)', 'Bank 2\n(Retail)', 'Bank 3\n(Mixed)'],
+      datasets: [
+        {
+          label: 'Local-Only (Round 0)',
+          data: [LOCAL.bank1.auprc, LOCAL.bank2.auprc, LOCAL.bank3.auprc],
+          backgroundColor: ['rgba(21,101,192,0.45)', 'rgba(198,40,40,0.45)', 'rgba(46,125,50,0.45)'],
+          borderColor:     ['#1565C0', '#C62828', '#2E7D32'],
+          borderWidth: 1,
+        },
+        {
+          label: 'Federated Round 5',
+          data: [FL.bank1.auprc[5], FL.bank2.auprc[5], FL.bank3.auprc[5]],
+          backgroundColor: ['rgba(21,101,192,0.85)', 'rgba(198,40,40,0.85)', 'rgba(46,125,50,0.85)'],
+          borderColor:     ['#42A5F5', '#EF5350', '#66BB6A'],
+          borderWidth: 1,
+        },
+        {
+          label: 'Centralized (upper bound)',
+          data: [CENTRALIZED.auprc, CENTRALIZED.auprc, CENTRALIZED.auprc],
+          backgroundColor: 'rgba(84,110,122,0.35)',
+          borderColor: '#546E7A',
+          borderWidth: 1,
+          borderDash: [4, 4],
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { color: '#90A4AE', font: { family: 'Inter', size: 11 } } },
+        tooltip: { mode: 'index', intersect: false },
+      },
+      scales: {
+        x: { ticks: { color: '#546E7A', font: { family: 'Inter', size: 10 } }, grid: { color: 'rgba(255,255,255,0.04)' } },
+        y: { min: 0.3, max: 1.05, ticks: { color: '#546E7A', font: { family: 'Inter', size: 10 } }, grid: { color: 'rgba(255,255,255,0.04)' } },
+      },
+      animation: { duration: 900, easing: 'easeInOutQuart' },
+    },
+  })
+
+  // Feature importance horizontal bar chart
+  const features = [
+    { label: 'errorBalanceOrig ★', value: 0.447, color: '#FFD54F' },
+    { label: 'errorBalanceDest ★', value: 0.312, color: '#FFD54F' },
+    { label: 'amount',             value: 0.119, color: '#42A5F5' },
+    { label: 'oldbalanceOrg',      value: 0.082, color: '#66BB6A' },
+    { label: 'newbalanceDest',     value: 0.040, color: '#90A4AE' },
+  ]
+  new Chart(featChart.value, {
+    type: 'bar',
+    data: {
+      labels: features.map(f => f.label),
+      datasets: [{
+        label: 'Feature Importance (F-score)',
+        data: features.map(f => f.value),
+        backgroundColor: features.map(f => f.color + '99'),
+        borderColor:     features.map(f => f.color),
+        borderWidth: 1,
+        borderRadius: 4,
+      }],
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => ` ${(ctx.raw * 100).toFixed(1)}%`,
+          },
+        },
+      },
+      scales: {
+        x: { min: 0, max: 0.55, ticks: { color: '#546E7A', callback: v => `${(v*100).toFixed(0)}%` }, grid: { color: 'rgba(255,255,255,0.04)' } },
+        y: { ticks: { color: '#90A4AE', font: { family: 'Source Code Pro', size: 11 } }, grid: { display: false } },
+      },
+      animation: { duration: 900, easing: 'easeInOutQuart' },
+    },
   })
 })
 </script>
@@ -243,13 +409,12 @@ onMounted(async () => {
 .priv-federated { border-color: rgba(0,230,118,0.3);  }
 .priv-label  { margin-bottom: 8px; }
 .priv-value  { font-size: 2.2rem; font-weight: 800; margin-bottom: 4px; }
-.priv-metric { }
 
 .priv-arrow {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 12px;
 }
 .priv-tax-badge {
   background: var(--gold-dim);
@@ -259,4 +424,25 @@ onMounted(async () => {
   text-align: center;
 }
 .priv-tax-val { font-size: 1.5rem; font-weight: 800; }
+
+/* Privacy gauge */
+.priv-gauge { width: 200px; }
+.priv-gauge-track {
+  position: relative;
+  height: 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+.priv-gauge-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00E676, #42A5F5);
+  border-radius: 4px;
+  animation: slide-in 0.9s ease both;
+}
+.priv-gauge-labels {
+  display: flex;
+  justify-content: space-between;
+}
 </style>
