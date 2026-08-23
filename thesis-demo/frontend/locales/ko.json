@@ -1,0 +1,118 @@
+{
+  "nav": {
+    "title": "연합·사기·탐지",
+    "subtitle": "JSON 트리 연결 데모",
+    "author": "Sothun Darachhat",
+    "year": "2026"
+  },
+  "hero": {
+    "tag": "학사 논문 · 인터랙티브 데모",
+    "stack": "XGBoost + 연합 학습",
+    "line1": "연합",
+    "line2": "학습을 통한",
+    "line3": "사기",
+    "line4": "탐지",
+    "desc": "XGBoost 의사결정 트리의 덧셈적 특성을 활용한 새로운 프라이버시 보호 알고리즘 — 원시 데이터 전송 없이 순수 JSON 파일 연결을 통해 연합 모델 공유를 가능하게 합니다.",
+    "meta": "PaySim · 635만 레코드"
+  },
+  "strip": {
+    "bank2Auprc": "은행 2 로컬 AUPRC",
+    "blindSpot": "블라인드 스팟 감지",
+    "afterFed": "연합 후",
+    "recovered": "JSON 트리로 복구",
+    "privacyTax": "프라이버시 세금",
+    "vsBaseline": "중앙화 기준선 대비"
+  },
+  "controls": {
+    "label": "데모 파이프라인 제어",
+    "hint": "순서대로 단계를 따르세요",
+    "trainBtn": "로컬 모델 훈련",
+    "trainingBtn": "로컬 모델 훈련 중…",
+    "fedBtn": "JSON 트리 연결 실행",
+    "federatingBtn": "연결 실행 중…",
+    "step1Done": "01단계 완료 — 02단계로 진행하세요",
+    "fedDone": "연합 완료"
+  },
+  "step1": {
+    "num": "01",
+    "title": "로컬 훈련 결과",
+    "sub": "은행별 AUPRC + F1-Score",
+    "blindSpotTitle": "블라인드 스팟 문제",
+    "blindSpotDesc": "은행 2는 2,272,208건의 합법적인 거래가 있지만 사기 레이블이 전혀 없어 — 격리된 상태에서 사기 패턴을 학습할 수 없습니다. AUPRC 0.5006은 통계적으로 무작위 분류기와 동일합니다."
+  },
+  "banks": {
+    "bank1Name": "은행 1",
+    "bank1Label": "고위험 프로파일",
+    "bank2Name": "은행 2",
+    "bank2Label": "소매 / 블라인드 스팟",
+    "bank2RecLabel": "소매 / 복구됨",
+    "bank3Name": "은행 3",
+    "bank3Label": "혼합 프로파일"
+  },
+  "protocol": {
+    "title": "JSON 트리 연결 프로토콜",
+    "sub": "원시 거래 기록 전송 없음",
+    "hint": "JSON 모델 파일만 · 은행 → 글로벌 집계 서버",
+    "bank1": "은행 1",
+    "bank2": "은행 2",
+    "bank3": "은행 3",
+    "server": "서버",
+    "aggregator": "글로벌\n집계 서버",
+    "awaiting": "연합 트리거 대기 중",
+    "receiving": "JSON 모델 파일 수신 중…"
+  },
+  "step2": {
+    "num": "02",
+    "title": "연합 후 결과",
+    "sub": "JSON 트리 연결 후",
+    "recoveryTitle": "블라인드 스팟 해소",
+    "recoveryDesc": "JSON 트리 연결 알고리즘이 은행 1과 은행 3의 사기 탐지 지식을 은행 2로 전달했습니다 — 원시 거래 기록 교환 없이.",
+    "bank2AuprcLabel": "은행 2 AUPRC",
+    "bank2F1Label": "은행 2 F1-Score",
+    "chartTitle": "AUPRC 비교 — 로컬 vs. 연합",
+    "chartSub": "라운드 5 연합",
+    "fedModel": "연합 글로벌 모델",
+    "auprc": "AUPRC",
+    "f1": "F1-Score",
+    "taxTitle": "프라이버시 세금",
+    "taxSub": "중앙화 기준선 대비 AUPRC 격차",
+    "taxNote": "단 1.46%로, 이 트레이드오프는 중앙화 데이터 풀링보다 연합을 강력히 지지합니다.",
+    "baselineTitle": "중앙화 기준선",
+    "baselineSub": "AUPRC (원시 데이터 풀링 — 프라이버시 위반)",
+    "baselineNote": "참조 상한선. 모든 원시 거래 데이터의 중앙화 필요 — 규제 은행에서는 허용되지 않음.",
+    "featTitle": "특성 중요도 — 글로벌 모델 (라운드 5)",
+    "featEngineered": "엔지니어링됨",
+    "featRaw": "원시",
+    "insightTitle": "핵심 인사이트",
+    "insightDesc": "errorBalanceOrig (gain: 45,200)과 errorBalanceDest (gain: 21,500)는 전체 모델 gain의 77% 이상을 차지하는 잔액 이상 엔지니어링 특성입니다."
+  },
+  "algo": {
+    "title": "JSON 트리 연결 알고리즘",
+    "sub": "그래디언트 공유 없음 · FedAvg 없음",
+    "step1Title": "로컬 XGBoost 훈련",
+    "step1Desc": "각 은행은 자체 개인 거래 데이터로만 훈련합니다. 이 단계에서 기관 간 데이터 공유는 전혀 발생하지 않습니다.",
+    "step2Title": "JSON 모델 직렬화",
+    "step2Desc": "XGBoost의 save_model()이 각 훈련된 모델을 분할 특성, 임계값, 리프 점수를 인코딩한 JSON 파일로 직렬화합니다.",
+    "step3Title": "트리 배열 연결",
+    "step3Desc": "서버가 트리 배열을 연결합니다: trees_fed = T₁ ⊕ T₂ ⊕ T₃. 평균화가 아닌 — 의사결정 트리의 순수 구조적 연결입니다.",
+    "step4Title": "글로벌 모델 재배포",
+    "step4Desc": "연합 모델이 모든 은행에 재배포됩니다. 은행 2는 로컬에서 학습할 수 없었던 사기 탐지 트리를 받습니다.",
+    "basisLabel": "이론적 근거 — XGBoost 덧셈 스코어링",
+    "basisNote": "K₁ + K₂ + K₃ 추정기의 트리 배열은 JSON 스키마 구조가 동일 — 연결은 무손실",
+    "privacyTitle": "원시 데이터 격리 보장",
+    "privacyDesc": "어떤 단계에서도 원시 거래 기록, 고객 식별자, 계정 잔액이 전송되지 않습니다. 구조적 모델 아티팩트 — 분할 특성, 임계값, 리프 점수 — 만이 기관 간에 교환됩니다."
+  },
+  "card": {
+    "auprc": "AUPRC",
+    "f1": "F1-Score",
+    "blindSpotChip": "블라인드 스팟",
+    "recoveredChip": "복구됨",
+    "zeroFraudNote": "사기 레이블 없음 — 모델이 사기 패턴을 학습할 수 없음",
+    "recoveryLabel": "JSON 트리 연결로 블라인드 스팟 해소",
+    "recoveryDetail": "은행 1과 은행 3으로부터 원시 데이터 전송 없이 사기 탐지 트리를 수신했습니다."
+  },
+  "footer": {
+    "left": "Sothun Darachhat · 학사 논문 · 2026",
+    "right": "데이터셋: PaySim 합성 금융 거래 · 635만 레코드"
+  }
+}

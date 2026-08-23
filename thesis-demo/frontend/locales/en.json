@@ -1,0 +1,118 @@
+{
+  "nav": {
+    "title": "FED·FRAUD·DETECT",
+    "subtitle": "JSON Tree Concatenation Demo",
+    "author": "Sothun Darachhat",
+    "year": "2026"
+  },
+  "hero": {
+    "tag": "Bachelor's Thesis · Interactive Demo",
+    "stack": "XGBoost + Federated Learning",
+    "line1": "Federated",
+    "line2": "Learning for",
+    "line3": "Fraud",
+    "line4": "Detection",
+    "desc": "A novel, privacy-preserving algorithm that leverages the additive nature of XGBoost decision trees — enabling federated model sharing via pure JSON file concatenation, with zero raw data transfer.",
+    "meta": "PaySim · 6.35M Records"
+  },
+  "strip": {
+    "bank2Auprc": "Bank 2 local AUPRC",
+    "blindSpot": "Blind spot detected",
+    "afterFed": "After federation",
+    "recovered": "Recovered via JSON trees",
+    "privacyTax": "Privacy tax",
+    "vsBaseline": "vs. centralized baseline"
+  },
+  "controls": {
+    "label": "Demo pipeline controls",
+    "hint": "Follow steps in order",
+    "trainBtn": "Train local models",
+    "trainingBtn": "Training local models…",
+    "fedBtn": "Run JSON tree concatenation",
+    "federatingBtn": "Running concatenation…",
+    "step1Done": "Step 01 complete — proceed to step 02",
+    "fedDone": "Federation complete"
+  },
+  "step1": {
+    "num": "01",
+    "title": "Local training results",
+    "sub": "AUPRC + F1-Score per bank",
+    "blindSpotTitle": "The blind spot problem",
+    "blindSpotDesc": "Bank 2 has 2,272,208 legitimate transactions but zero fraud labels — it cannot learn fraud patterns in isolation. Its AUPRC of 0.5006 is statistically equivalent to a random classifier."
+  },
+  "banks": {
+    "bank1Name": "Bank 1",
+    "bank1Label": "High-risk profile",
+    "bank2Name": "Bank 2",
+    "bank2Label": "Retail / Blind spot",
+    "bank2RecLabel": "Retail / Recovered",
+    "bank3Name": "Bank 3",
+    "bank3Label": "Mixed profile"
+  },
+  "protocol": {
+    "title": "JSON tree concatenation protocol",
+    "sub": "No raw transaction records transmitted",
+    "hint": "JSON model files only · banks → global aggregator",
+    "bank1": "Bank 1",
+    "bank2": "Bank 2",
+    "bank3": "Bank 3",
+    "server": "SERVER",
+    "aggregator": "Global\naggregator",
+    "awaiting": "Awaiting federation trigger",
+    "receiving": "Receiving JSON model files…"
+  },
+  "step2": {
+    "num": "02",
+    "title": "Post-federation results",
+    "sub": "After JSON tree concatenation",
+    "recoveryTitle": "Blind spot eliminated",
+    "recoveryDesc": "The JSON Tree Concatenation Algorithm transferred fraud-detection intelligence from Bank 1 and Bank 3 to Bank 2 with zero raw transaction records exchanged.",
+    "bank2AuprcLabel": "Bank 2 AUPRC",
+    "bank2F1Label": "Bank 2 F1-Score",
+    "chartTitle": "AUPRC comparison — local vs. federated",
+    "chartSub": "Round 5 federation",
+    "fedModel": "Federated global model",
+    "auprc": "AUPRC",
+    "f1": "F1-Score",
+    "taxTitle": "Privacy tax",
+    "taxSub": "AUPRC gap vs. centralized baseline",
+    "taxNote": "At only 1.46%, the trade-off strongly favours federation over centralized data pooling.",
+    "baselineTitle": "Centralized baseline",
+    "baselineSub": "AUPRC (raw data pooled — privacy violation)",
+    "baselineNote": "Reference upper bound. Requires all raw transaction data centralized — not permissible in regulated banking.",
+    "featTitle": "Feature importance — global model (Round 5)",
+    "featEngineered": "Engineered",
+    "featRaw": "Raw",
+    "insightTitle": "Key insight",
+    "insightDesc": "errorBalanceOrig (gain: 45,200) and errorBalanceDest (gain: 21,500) are balance-anomaly engineered features accounting for over 77% of total model gain."
+  },
+  "algo": {
+    "title": "JSON tree concatenation algorithm",
+    "sub": "No gradient sharing · No FedAvg",
+    "step1Title": "Local XGBoost training",
+    "step1Desc": "Each bank trains on its own private transaction data exclusively. Zero cross-institution data sharing occurs at this stage.",
+    "step2Title": "JSON model serialization",
+    "step2Desc": "XGBoost's save_model() serializes each trained model into a JSON file encoding split features, thresholds, and leaf scores.",
+    "step3Title": "Tree array concatenation",
+    "step3Desc": "Server concatenates tree arrays: trees_fed = T₁ ⊕ T₂ ⊕ T₃. Not averaging — pure structural concatenation of decision trees.",
+    "step4Title": "Global model redistribution",
+    "step4Desc": "The federated model is redistributed to all banks. Bank 2 receives fraud-detection trees it could never learn locally.",
+    "basisLabel": "Theoretical basis — XGBoost additive scoring",
+    "basisNote": "Tree arrays from K₁ + K₂ + K₃ estimators are structurally identical in JSON schema — concatenation is lossless",
+    "privacyTitle": "Raw-data isolation guarantee",
+    "privacyDesc": "At no stage are raw transaction records, customer identifiers, or account balances transmitted. Only structural model artifacts — split features, thresholds, leaf scores — are exchanged between institutions."
+  },
+  "card": {
+    "auprc": "AUPRC",
+    "f1": "F1-Score",
+    "blindSpotChip": "Blind spot",
+    "recoveredChip": "Recovered",
+    "zeroFraudNote": "Zero fraud labels — model cannot learn fraud patterns",
+    "recoveryLabel": "Blind spot eliminated via JSON tree concatenation",
+    "recoveryDetail": "Received fraud-detection trees from Bank 1 and Bank 3 with zero raw data transfer."
+  },
+  "footer": {
+    "left": "Sothun Darachhat · Bachelor's Thesis · 2026",
+    "right": "Dataset: PaySim Synthetic Financial Transactions · 6.35M Records"
+  }
+}

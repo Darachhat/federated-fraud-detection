@@ -1,0 +1,118 @@
+{
+  "nav": {
+    "title": "ការស្វែង·ការក្លែង·បន្លំ",
+    "subtitle": "ការបង្ហាញ JSON Tree Concatenation",
+    "author": "Sothun Darachhat",
+    "year": "2026"
+  },
+  "hero": {
+    "tag": "និក្ខេបបទបរិញ្ញាបត្រ · ការបង្ហាញអន្តរកម្ម",
+    "stack": "XGBoost + ការរៀនសហព័ន្ធ",
+    "line1": "ការរៀន",
+    "line2": "សហព័ន្ធ",
+    "line3": "ការស្វែង",
+    "line4": "ការក្លែងបន្លំ",
+    "desc": "ក្បួនដោះស្រាយថ្មីក្នុងការការពារឯកជនភាព ដែលប្រើប្រាស់ nature additive នៃ XGBoost decision trees — ដែលអនុញ្ញាតឱ្យចែករំលែកគំរូ federated តាមរយៈ JSON file concatenation ដោយគ្មានការផ្ទេរទិន្នន័យ raw ណាមួយ។",
+    "meta": "PaySim · 6.35 លាន កំណត់ត្រា"
+  },
+  "strip": {
+    "bank2Auprc": "AUPRC ក្នុងស្រុករបស់ ធនាគារ 2",
+    "blindSpot": "រកឃើញចំណុចខ្វក់",
+    "afterFed": "បន្ទាប់ពីការសហព័ន្ធ",
+    "recovered": "ស្ដារឡើងវិញតាម JSON trees",
+    "privacyTax": "ពន្ធឯកជនភាព",
+    "vsBaseline": "ធៀបនឹង baseline centralized"
+  },
+  "controls": {
+    "label": "ការគ្រប់គ្រងការបង្ហាញ",
+    "hint": "អនុវត្តជំហានតាមលំដាប់",
+    "trainBtn": "បណ្ដុះបណ្ដាលគំរូក្នុងស្រុក",
+    "trainingBtn": "កំពុងបណ្ដុះបណ្ដាលគំរូ…",
+    "fedBtn": "ដំណើរការ JSON tree concatenation",
+    "federatingBtn": "កំពុងដំណើរការ…",
+    "step1Done": "ជំហានទី 01 បានបញ្ចប់ — បន្តទៅជំហានទី 02",
+    "fedDone": "ការសហព័ន្ធបានបញ្ចប់"
+  },
+  "step1": {
+    "num": "01",
+    "title": "លទ្ធផលការបណ្ដុះបណ្ដាលក្នុងស្រុក",
+    "sub": "AUPRC + F1-Score ក្នុងមួយធនាគារ",
+    "blindSpotTitle": "បញ្ហាចំណុចខ្វក់",
+    "blindSpotDesc": "ធនាគារ 2 មានប្រតិបត្តិការស្របច្បាប់ 2,272,208 ប៉ុន្តែគ្មានស្លាក fraud ណាមួយ — វាមិនអាចរៀនលំនាំ fraud ដោយ isolate។ AUPRC 0.5006 របស់វា ស្មមនឹងម៉ាស៊ីនចៃដន្យ។"
+  },
+  "banks": {
+    "bank1Name": "ធនាគារ 1",
+    "bank1Label": "ប្រវត្តិហានិភ័យខ្ពស់",
+    "bank2Name": "ធនាគារ 2",
+    "bank2Label": "ការលក់រាយ / ចំណុចខ្វក់",
+    "bank2RecLabel": "ការលក់រាយ / ស្ដារឡើងវិញ",
+    "bank3Name": "ធនាគារ 3",
+    "bank3Label": "ប្រវត្តិចម្រុះ"
+  },
+  "protocol": {
+    "title": "ក្បួន JSON tree concatenation",
+    "sub": "គ្មានការផ្ទេរកំណត់ត្រាប្រតិបត្តិការ raw",
+    "hint": "ឯកសារ JSON model ប៉ុណ្ណោះ · ធនាគារ → ម៉ាស៊ីនប្រមូល global",
+    "bank1": "ធនាគារ 1",
+    "bank2": "ធនាគារ 2",
+    "bank3": "ធនាគារ 3",
+    "server": "ម៉ាស៊ីន",
+    "aggregator": "ម៉ាស៊ីន\nប្រមូល global",
+    "awaiting": "កំពុងរង់ចាំ trigger ការសហព័ន្ធ",
+    "receiving": "កំពុងទទួល JSON model files…"
+  },
+  "step2": {
+    "num": "02",
+    "title": "លទ្ធផលបន្ទាប់ពីការសហព័ន្ធ",
+    "sub": "បន្ទាប់ពី JSON tree concatenation",
+    "recoveryTitle": "ចំណុចខ្វក់ត្រូវបានលុបបំបាត់",
+    "recoveryDesc": "ក្បួន JSON Tree Concatenation បានផ្ទេរភាពវាងវៃក្នុងការស្វែងរក fraud ពីធនាគារ 1 និងធនាគារ 3 ទៅធនាគារ 2 ដោយគ្មានការផ្ទេរទិន្នន័យ raw ណាមួយ។",
+    "bank2AuprcLabel": "AUPRC របស់ ធនាគារ 2",
+    "bank2F1Label": "F1-Score របស់ ធនាគារ 2",
+    "chartTitle": "ការប្រៀបធៀប AUPRC — ក្នុងស្រុក vs. សហព័ន្ធ",
+    "chartSub": "ការសហព័ន្ធ Round 5",
+    "fedModel": "គំរូ federated global",
+    "auprc": "AUPRC",
+    "f1": "F1-Score",
+    "taxTitle": "ពន្ធឯកជនភាព",
+    "taxSub": "គម្លាត AUPRC ធៀបនឹង baseline centralized",
+    "taxNote": "ត្រឹម 1.46% ប៉ុណ្ណោះ ការដូររំណឹងនេះ ជ្រើស federation ច្បាស់ជាងការ centralize ទិន្នន័យ។",
+    "baselineTitle": "Baseline Centralized",
+    "baselineSub": "AUPRC (ទិន្នន័យ raw រួម — បំពានឯកជនភាព)",
+    "baselineNote": "ដែនកំណត់ reference ខ្ពស់។ តម្រូវវាញ centralize ទិន្នន័យ raw ទាំងអស់ — មិនត្រូវបានអនុញ្ញាតក្នុងវិស័យធនាគារ regulated។",
+    "featTitle": "សារៈសំខាន់នៃ Feature — គំរូ global (Round 5)",
+    "featEngineered": "ដែលបានកែច្នៃ",
+    "featRaw": "ដើម",
+    "insightTitle": "ការអង្កេតសំខាន់",
+    "insightDesc": "errorBalanceOrig (gain: 45,200) និង errorBalanceDest (gain: 21,500) ជា feature balance-anomaly ដែលបានកែច្នៃ accounting for over 77% of total model gain។"
+  },
+  "algo": {
+    "title": "ក្បួន JSON tree concatenation",
+    "sub": "គ្មានការចែករំលែក gradient · គ្មាន FedAvg",
+    "step1Title": "ការបណ្ដុះបណ្ដាល XGBoost ក្នុងស្រុក",
+    "step1Desc": "ធនាគារនីមួយៗ បណ្ដុះបណ្ដាលលើទិន្នន័យប្រតិបត្តិការ private របស់ខ្លួន ដោយវិជ្ជាច្បាស់។ គ្មានការចែករំលែកទិន្នន័យ cross-institution ណាមួយ ក្នុងដំណាក់កាលនេះ។",
+    "step2Title": "ការ Serialize គំរូ JSON",
+    "step2Desc": "save_model() របស់ XGBoost serialize គំរូដែលបានបណ្ដុះបណ្ដាលនីមួយៗ ទៅក្នុង JSON file ដែល encode split features, thresholds, និង leaf scores។",
+    "step3Title": "ការ Concatenate tree array",
+    "step3Desc": "Server concatenate tree arrays: trees_fed = T₁ ⊕ T₂ ⊕ T₃ ។ មិនមែន averaging — ជា structural concatenation ដ៏ស្អាត នៃ decision trees។",
+    "step4Title": "ការ Redistribute គំរូ global",
+    "step4Desc": "គំរូ federated ត្រូវបាន redistribute ទៅធនាគារទាំងអស់។ ធនាគារ 2 ទទួល trees ដែលស្វែងរក fraud ដែលវាមិនអាចរៀន ក្នុងស្រុក។",
+    "basisLabel": "មូលដ្ឋានទ្រឹស្ដី — XGBoost additive scoring",
+    "basisNote": "tree arrays ពី K₁ + K₂ + K₃ estimators មាន JSON schema structure ដូចគ្នា — concatenation គ្មានការបាត់បង់",
+    "privacyTitle": "ការធានាការ Isolate ទិន្នន័យ Raw",
+    "privacyDesc": "ក្នុងគ្រប់ដំណាក់កាល គ្មានកំណត់ត្រាប្រតិបត្តិការ raw អត្តសញ្ញាណអតិថិជន ឬ balance គណនីណាមួយ ត្រូវបានផ្ទេរ។ មានតែ artifact structure គំរូ — split features, thresholds, leaf scores — ប៉ុណ្ណោះ ត្រូវបានផ្ទេររវាងស្ថាប័ន។"
+  },
+  "card": {
+    "auprc": "AUPRC",
+    "f1": "F1-Score",
+    "blindSpotChip": "ចំណុចខ្វក់",
+    "recoveredChip": "ស្ដារឡើងវិញ",
+    "zeroFraudNote": "គ្មានស្លាក fraud — គំរូមិនអាចរៀនលំនាំ fraud",
+    "recoveryLabel": "ចំណុចខ្វក់ត្រូវបានលុបបំបាត់ តាម JSON tree concatenation",
+    "recoveryDetail": "ទទួល trees ការស្វែងរក fraud ពី ធនាគារ 1 និង ធនាគារ 3 ដោយគ្មានការផ្ទេរទិន្នន័យ raw ណាមួយ។"
+  },
+  "footer": {
+    "left": "Sothun Darachhat · និក្ខេបបទបរិញ្ញាបត្រ · 2026",
+    "right": "ទិន្នន័យ: PaySim ប្រតិបត្តិការហិរញ្ញវត្ថុ Synthetic · 6.35 លាន កំណត់ត្រា"
+  }
+}

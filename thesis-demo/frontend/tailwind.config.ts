@@ -13,7 +13,7 @@ export default {
     extend: {
       // ── TYPOGRAPHY ──────────────────────────────────────────────────────
       fontFamily: {
-        sans:  ['Pretendard', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        sans:  ['Pretendard', '"Kantumruy Pro"', '"Noto Sans Khmer"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         serif: ['"Nanum Myeongjo"', 'Georgia', 'serif'],
         mono:  ['"JetBrains Mono"', '"Fira Code"', 'Consolas', 'monospace']
       },

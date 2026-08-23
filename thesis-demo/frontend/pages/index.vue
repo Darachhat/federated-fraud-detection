@@ -1,4 +1,7 @@
 <script setup lang="ts">
+// ── i18n Composable ───────────────────────────────────────────────────────
+const { locale, setLocale, t, availableLocales } = useI18n()
+
 // ── Types ─────────────────────────────────────────────────────────────────
 interface BankMetrics { auprc: number; f1_score: number; note?: string }
 interface LocalResult  { bank_1: BankMetrics; bank_2: BankMetrics; bank_3: BankMetrics }
@@ -25,7 +28,7 @@ const scrollY        = ref(0)
 const scrollVelocity = ref(0)
 const scrollProgress = ref(0)
 
-// Hero parallax (display heading moves at 40% of scroll speed — classic Locomotive)
+// Hero parallax (display heading moves at 30% of scroll speed — classic Locomotive)
 const heroParallax = computed(() => ({
   transform: `translateY(${scrollY.value * 0.3}px)`
 }))
@@ -67,7 +70,6 @@ onMounted(() => {
 
   // Lenis scroll listener for parallax + velocity skew + progress bar
   const tryLenis = () => {
-    // Try to get lenis from the plugin's window-exposed instance
     const lenis = (window as any).__lenis_instance
     if (lenis) {
       lenis.on('scroll', ({ scroll, velocity, progress }: { scroll: number; velocity: number; progress: number }) => {
@@ -76,7 +78,6 @@ onMounted(() => {
         scrollProgress.value = progress
       })
     } else {
-      // Fallback: native scroll events
       const onScroll = () => {
         const y = window.scrollY
         const max = document.documentElement.scrollHeight - window.innerHeight
@@ -148,47 +149,47 @@ const federateBtnClass = computed(() => {
   return 'e-btn-tonal--active'
 })
 
-// Marquee ticker items (Locomotive Scroll signature element)
-const marqueeItems = [
-  'Federated Learning',
+// Marquee ticker items
+const marqueeItems = computed(() => [
+  t('hero.line1') + ' ' + t('hero.line2'),
   'JSON Tree Concatenation',
   'XGBoost',
   'Privacy-Preserving ML',
   'AUPRC · F1-Score',
-  'PaySim · 6.35M Records',
-  'Blind Spot Recovery',
-  'Zero Raw Data Transfer',
-]
+  t('hero.meta'),
+  t('step2.recoveryTitle'),
+  t('algo.privacyTitle')
+])
 
-// ── Algorithm steps ───────────────────────────────────────────────────────
-const algoSteps = [
+// ── Algorithm steps translated dynamically ────────────────────────────────
+const algoSteps = computed(() => [
   {
     num: '01', iconKey: 'bank',
-    title: 'Local XGBoost training',
-    desc: 'Each bank trains on its own private transaction data exclusively. Zero cross-institution data sharing occurs at this stage.'
+    title: t('algo.step1Title'),
+    desc: t('algo.step1Desc')
   },
   {
     num: '02', iconKey: 'file',
-    title: 'JSON model serialization',
-    desc: "XGBoost's save_model() serializes each trained model into a JSON file encoding split features, thresholds, and leaf scores."
+    title: t('algo.step2Title'),
+    desc: t('algo.step2Desc')
   },
   {
     num: '03', iconKey: 'merge',
-    title: 'Tree array concatenation',
-    desc: 'Server concatenates tree arrays: trees_fed = T₁ ⊕ T₂ ⊕ T₃. Not averaging — pure structural concatenation of decision trees.'
+    title: t('algo.step3Title'),
+    desc: t('algo.step3Desc')
   },
   {
     num: '04', iconKey: 'hub',
-    title: 'Global model redistribution',
-    desc: 'The federated model is redistributed to all banks. Bank 2 receives fraud-detection trees it could never learn locally.'
+    title: t('algo.step4Title'),
+    desc: t('algo.step4Desc')
   }
-]
+])
 
-const fedBanks = [
-  { id: 'B1', label: 'Bank 1', color: '#4B7BFF', delay: '0s' },
-  { id: 'B2', label: 'Bank 2', color: '#CC2A2A', delay: '0.35s' },
-  { id: 'B3', label: 'Bank 3', color: '#1A7A4A', delay: '0.7s' }
-]
+const fedBanks = computed(() => [
+  { id: 'B1', label: t('banks.bank1Name'), color: '#4B7BFF', delay: '0s' },
+  { id: 'B2', label: t('banks.bank2Name'), color: '#CC2A2A', delay: '0.35s' },
+  { id: 'B3', label: t('banks.bank3Name'), color: '#1A7A4A', delay: '0.7s' }
+])
 </script>
 
 <template>
@@ -204,19 +205,40 @@ const fedBanks = [
     ></div>
 
     <!-- ═══════════════════════════════════════════════════════════════════
-         NAV — Fixed editorial navigation bar
+         NAV — Fixed editorial navigation bar with Language Switcher
     ═══════════════════════════════════════════════════════════════════ -->
     <nav class="fixed top-0 left-0 right-0 z-50 h-[52px] flex items-center border-b border-rule bg-ink/96 backdrop-blur-sm px-8">
       <div class="flex items-center gap-3">
         <div class="w-[18px] h-[18px] bg-cobalt shrink-0" aria-hidden="true"></div>
-        <span class="e-label">FED·FRAUD·DETECT</span>
+        <span class="e-label">{{ t('nav.title') }}</span>
       </div>
-      <div class="mx-6 h-4 w-px bg-rule"></div>
-      <span class="e-label text-stone-dark">JSON Tree Concatenation Demo</span>
-      <div class="ml-auto flex items-center gap-8">
-        <span class="e-label">Sothun Darachhat</span>
-        <div class="h-4 w-px bg-rule" aria-hidden="true"></div>
-        <span class="e-label">2026</span>
+      <div class="mx-6 h-4 w-px bg-rule hidden sm:block"></div>
+      <span class="e-label text-stone-dark hidden md:inline">{{ t('nav.subtitle') }}</span>
+
+      <!-- Right actions: Language Switcher + Author + Year -->
+      <div class="ml-auto flex items-center gap-6">
+
+        <!-- Editorial Language Switcher [ EN | KM | KO ] -->
+        <div class="flex items-center border border-rule divide-x divide-rule bg-surface/80">
+          <button
+            v-for="loc in availableLocales"
+            :key="loc.code"
+            :id="`lang-btn-${loc.code}`"
+            class="px-2.5 py-1 text-[11px] font-mono tracking-wider transition-all duration-200"
+            :class="locale === loc.code ? 'bg-cobalt text-paper font-semibold shadow-sm' : 'text-stone hover:text-paper hover:bg-surface-raised'"
+            :title="`${loc.name} (${loc.region})`"
+            @click="setLocale(loc.code)"
+          >
+            {{ loc.label }}
+          </button>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-6">
+          <div class="h-4 w-px bg-rule" aria-hidden="true"></div>
+          <span class="e-label">{{ t('nav.author') }}</span>
+          <div class="h-4 w-px bg-rule" aria-hidden="true"></div>
+          <span class="e-label">{{ t('nav.year') }}</span>
+        </div>
       </div>
     </nav>
 
@@ -230,70 +252,68 @@ const fedBanks = [
       <div class="border-b border-rule px-8 pt-14 pb-12 overflow-hidden">
         <!-- Top metadata row: parallax reveal from left -->
         <div class="flex items-center justify-between mb-12">
-          <span data-reveal="left" class="e-label">Bachelor's Thesis · Interactive Demo</span>
-          <span data-reveal="left" data-delay="100" class="e-label">XGBoost + Federated Learning</span>
+          <span data-reveal="left" class="e-label">{{ t('hero.tag') }}</span>
+          <span data-reveal="left" data-delay="100" class="e-label">{{ t('hero.stack') }}</span>
         </div>
 
         <!-- Display title — parallax at 30% scroll speed -->
         <div class="parallax-slow scroll-skew" :style="{ ...heroParallax, ...skewStyle }">
           <h1 class="e-display max-w-5xl">
             <span data-reveal class="block overflow-hidden">
-              <span class="block">Federated</span>
+              <span class="block">{{ t('hero.line1') }}</span>
             </span>
             <span data-reveal data-delay="80" class="block overflow-hidden">
-              <span class="block">Learning for</span>
+              <span class="block">{{ t('hero.line2') }}</span>
             </span>
             <span data-reveal data-delay="160" class="block overflow-hidden">
-              <span class="block text-cobalt">Fraud</span>
+              <span class="block text-cobalt">{{ t('hero.line3') }}</span>
             </span>
             <span data-reveal data-delay="240" class="block overflow-hidden">
-              <span class="block">Detection</span>
+              <span class="block">{{ t('hero.line4') }}</span>
             </span>
           </h1>
         </div>
 
         <!-- Bottom row: description + author -->
-        <div class="mt-10 flex items-end justify-between gap-8">
+        <div class="mt-10 flex flex-col md:flex-row md:items-end justify-between gap-8">
           <p data-reveal data-delay="300" class="text-[0.9375rem] text-stone leading-[1.75] max-w-md">
-            A novel, privacy-preserving algorithm that leverages the additive nature
-            of XGBoost decision trees — enabling federated model sharing via pure
-            JSON file concatenation, with zero raw data transfer.
+            {{ t('hero.desc') }}
           </p>
-          <span data-reveal="fade" data-delay="400" class="e-label text-right shrink-0">
-            PaySim · 6.35M Records<br>
-            <span class="text-stone-light mt-1 block">Sothun Darachhat · 2026</span>
+          <span data-reveal="fade" data-delay="400" class="e-label md:text-right shrink-0">
+            {{ t('hero.meta') }}<br>
+            <span class="text-stone-light mt-1 block">{{ t('nav.author') }} · {{ t('nav.year') }}</span>
           </span>
         </div>
       </div>
 
       <!-- Metric strip — slight parallax offset from hero -->
-      <div class="grid grid-cols-3 divide-x divide-rule parallax-medium" :style="metricParallax">
+      <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-rule parallax-medium" :style="metricParallax">
 
         <div data-reveal="scale" class="px-8 py-7">
-          <p class="e-label mb-4">Bank 2 local AUPRC</p>
+          <p class="e-label mb-4">{{ t('strip.bank2Auprc') }}</p>
           <p class="e-num-xl text-danger-text leading-none">0.5006</p>
           <div class="flex items-center gap-2 mt-3">
             <div class="w-1.5 h-1.5 rounded-full bg-danger status-dot shrink-0"></div>
-            <span class="e-label text-danger-text">Blind spot detected</span>
+            <span class="e-label text-danger-text">{{ t('strip.blindSpot') }}</span>
           </div>
         </div>
 
         <div data-reveal="scale" data-delay="120" class="px-8 py-7">
-          <p class="e-label mb-4">After federation</p>
+          <p class="e-label mb-4">{{ t('strip.afterFed') }}</p>
           <p class="e-num-xl text-cobalt leading-none">0.9830</p>
           <div class="flex items-center gap-2 mt-3">
             <svg class="w-3 h-3 text-cobalt shrink-0" viewBox="0 0 24 24" fill="currentColor">
               <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
             </svg>
-            <span class="e-label text-cobalt">Recovered via JSON trees</span>
+            <span class="e-label text-cobalt">{{ t('strip.recovered') }}</span>
           </div>
         </div>
 
         <div data-reveal="scale" data-delay="240" class="px-8 py-7">
-          <p class="e-label mb-4">Privacy tax</p>
+          <p class="e-label mb-4">{{ t('strip.privacyTax') }}</p>
           <p class="e-num-xl text-warn-text leading-none">1.46%</p>
           <div class="mt-3">
-            <span class="e-label text-stone">vs. centralized baseline</span>
+            <span class="e-label text-stone">{{ t('strip.vsBaseline') }}</span>
           </div>
         </div>
 
@@ -305,15 +325,14 @@ const fedBanks = [
     ═══════════════════════════════════════════════════════════════════ -->
     <div class="border-b border-rule py-3 overflow-hidden bg-surface" aria-hidden="true">
       <div class="marquee-track">
-        <!-- Two copies = seamless loop -->
         <div class="marquee-inner">
-          <template v-for="item in [...marqueeItems, ...marqueeItems]" :key="item + Math.random()">
+          <template v-for="(item, idx) in [...marqueeItems, ...marqueeItems]" :key="idx + item">
             <span class="e-label text-stone-dark px-8" style="letter-spacing:0.18em">{{ item }}</span>
             <span class="e-label text-rule-light px-2">·</span>
           </template>
         </div>
         <div class="marquee-inner" aria-hidden="true">
-          <template v-for="item in [...marqueeItems, ...marqueeItems]" :key="'b' + item">
+          <template v-for="(item, idx) in [...marqueeItems, ...marqueeItems]" :key="'b' + idx + item">
             <span class="e-label text-stone-dark px-8" style="letter-spacing:0.18em">{{ item }}</span>
             <span class="e-label text-rule-light px-2">·</span>
           </template>
@@ -329,8 +348,8 @@ const fedBanks = [
       <!-- ─── CONTROLS ────────────────────────────────────────────────── -->
       <section class="border-b border-rule px-8 py-7">
         <div data-reveal="left" class="flex items-center gap-3 mb-6">
-          <span class="e-label">— Demo pipeline controls</span>
-          <span class="e-label text-stone-dark">Follow steps in order</span>
+          <span class="e-label">— {{ t('controls.label') }}</span>
+          <span class="e-label text-stone-dark">{{ t('controls.hint') }}</span>
         </div>
 
         <div data-reveal data-delay="100" class="flex flex-wrap items-center gap-3">
@@ -351,7 +370,7 @@ const fedBanks = [
             <svg v-else class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
               <path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zM11.5 1L2 6v2h19V6l-9.5-5z"/>
             </svg>
-            <span>{{ isTraining ? 'Training local models…' : 'Train local models' }}</span>
+            <span>{{ isTraining ? t('controls.trainingBtn') : t('controls.trainBtn') }}</span>
           </button>
 
           <button
@@ -370,16 +389,16 @@ const fedBanks = [
             <svg v-else class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
               <path d="M13 3v2.06c3.35.5 5.91 3.37 5.99 6.84H21C20.93 7.23 17.46 3.29 13 3zM4.01 12c.08-3.47 2.64-6.34 5.99-6.84V3C5.54 3.29 2.07 7.23 2 12H4.01zM11 21c-4.02-.49-7.27-3.74-7.97-7.97L1 13.05c.77 5.58 5.38 9.9 10.97 9.95H12v-2.06l-1 .06zm1-2.06V21h.03c5.59-.05 10.2-4.37 10.97-9.95l-2.03-.02C20.27 14.26 16.02 18 12 18.94z"/>
             </svg>
-            <span>{{ isFederating ? 'Running concatenation…' : 'Run JSON tree concatenation' }}</span>
+            <span>{{ isFederating ? t('controls.federatingBtn') : t('controls.fedBtn') }}</span>
           </button>
 
           <div v-if="localMetrics && !federatedMetrics && !isFederating" class="ml-2 flex items-center gap-2">
             <div class="w-1.5 h-1.5 rounded-full bg-cobalt status-dot"></div>
-            <span class="e-label text-cobalt">Step 01 complete — proceed to step 02</span>
+            <span class="e-label text-cobalt">{{ t('controls.step1Done') }}</span>
           </div>
           <div v-if="federatedMetrics" class="ml-2 flex items-center gap-2">
             <div class="w-1.5 h-1.5 rounded-full bg-success status-dot"></div>
-            <span class="e-label text-success-text">Federation complete</span>
+            <span class="e-label text-success-text">{{ t('controls.fedDone') }}</span>
           </div>
         </div>
       </section>
@@ -390,31 +409,31 @@ const fedBanks = [
 
           <div data-reveal="left" class="px-8 py-5 border-b border-rule flex items-center justify-between">
             <div class="flex items-center gap-4">
-              <span class="e-label text-cobalt">01</span>
+              <span class="e-label text-cobalt">{{ t('step1.num') }}</span>
               <div class="w-px h-3 bg-rule"></div>
-              <span class="e-label">Local training results</span>
+              <span class="e-label">{{ t('step1.title') }}</span>
             </div>
-            <span class="e-label text-stone-dark">AUPRC + F1-Score per bank</span>
+            <span class="e-label text-stone-dark">{{ t('step1.sub') }}</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-rule">
             <div data-reveal data-delay="0">
               <BankMetricCard
-                bank-id="bank_1" bank-name="Bank 1" bank-label="High-risk profile"
+                bank-id="bank_1" :bank-name="t('banks.bank1Name')" :bank-label="t('banks.bank1Label')"
                 :auprc="localMetrics.bank_1.auprc" :f1-score="localMetrics.bank_1.f1_score"
                 :delay="0"
               />
             </div>
             <div data-reveal data-delay="120">
               <BankMetricCard
-                bank-id="bank_2" bank-name="Bank 2" bank-label="Retail / Blind spot"
+                bank-id="bank_2" :bank-name="t('banks.bank2Name')" :bank-label="t('banks.bank2Label')"
                 :auprc="localMetrics.bank_2.auprc" :f1-score="localMetrics.bank_2.f1_score"
                 :is-blind-spot="true" :delay="0"
               />
             </div>
             <div data-reveal data-delay="240">
               <BankMetricCard
-                bank-id="bank_3" bank-name="Bank 3" bank-label="Mixed profile"
+                bank-id="bank_3" :bank-name="t('banks.bank3Name')" :bank-label="t('banks.bank3Label')"
                 :auprc="localMetrics.bank_3.auprc" :f1-score="localMetrics.bank_3.f1_score"
                 :delay="0"
               />
@@ -424,12 +443,9 @@ const fedBanks = [
           <div data-reveal class="px-8 py-6 border-t border-rule flex items-start gap-6">
             <div class="w-px self-stretch bg-danger shrink-0"></div>
             <div>
-              <p class="e-label text-danger-text mb-2">The blind spot problem</p>
+              <p class="e-label text-danger-text mb-2">{{ t('step1.blindSpotTitle') }}</p>
               <p class="text-[0.9375rem] text-stone leading-relaxed max-w-2xl">
-                Bank 2 has <strong class="text-paper">2,272,208 legitimate transactions</strong> but
-                <strong class="text-danger-text">zero fraud labels</strong> — it cannot learn fraud patterns in isolation.
-                Its AUPRC of <strong class="font-mono text-danger-text">0.5006</strong> is statistically
-                equivalent to a random classifier.
+                {{ t('step1.blindSpotDesc') }}
               </p>
             </div>
           </div>
@@ -442,13 +458,13 @@ const fedBanks = [
         <section v-if="localMetrics && !federatedMetrics" class="border-b border-rule">
 
           <div data-reveal="left" class="px-8 py-5 border-b border-rule flex items-center justify-between">
-            <span class="e-label">JSON tree concatenation protocol</span>
-            <span class="e-label text-stone-dark">No raw transaction records transmitted</span>
+            <span class="e-label">{{ t('protocol.title') }}</span>
+            <span class="e-label text-stone-dark">{{ t('protocol.sub') }}</span>
           </div>
 
           <div class="px-8 py-10 flex flex-col items-center">
             <p data-reveal="fade" class="e-label text-stone-dark mb-10 text-center tracking-[0.35em]">
-              JSON model files only · banks → global aggregator
+              {{ t('protocol.hint') }}
             </p>
 
             <div data-reveal class="flex items-center justify-center gap-6 w-full max-w-xl">
@@ -504,10 +520,10 @@ const fedBanks = [
                   <svg class="w-6 h-6 text-cobalt" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M13 3v2.06c3.35.5 5.91 3.37 5.99 6.84H21C20.93 7.23 17.46 3.29 13 3zM4.01 12c.08-3.47 2.64-6.34 5.99-6.84V3C5.54 3.29 2.07 7.23 2 12H4.01zM11 21c-4.02-.49-7.27-3.74-7.97-7.97L1 13.05c.77 5.58 5.38 9.9 10.97 9.95H12v-2.06l-1 .06zm1-2.06V21h.03c5.59-.05 10.2-4.37 10.97-9.95l-2.03-.02C20.27 14.26 16.02 18 12 18.94z"/>
                   </svg>
-                  <span class="e-label text-cobalt mt-0.5" style="font-size:7px">SERVER</span>
+                  <span class="e-label text-cobalt mt-0.5" style="font-size:7px">{{ t('protocol.server') }}</span>
                 </div>
-                <p class="e-label text-stone text-center mt-3 leading-relaxed" style="letter-spacing:0.15em">
-                  Global<br>aggregator
+                <p class="e-label text-stone text-center mt-3 leading-relaxed whitespace-pre-line" style="letter-spacing:0.15em">
+                  {{ t('protocol.aggregator') }}
                 </p>
               </div>
             </div>
@@ -515,9 +531,9 @@ const fedBanks = [
             <div class="mt-8 flex items-center gap-2">
               <div v-if="isFederating" class="flex items-center gap-2">
                 <div class="w-1.5 h-1.5 rounded-full bg-cobalt status-dot"></div>
-                <span class="e-label text-cobalt">Receiving JSON model files…</span>
+                <span class="e-label text-cobalt">{{ t('protocol.receiving') }}</span>
               </div>
-              <span v-else class="e-label text-stone-dark">Awaiting federation trigger</span>
+              <span v-else class="e-label text-stone-dark">{{ t('protocol.awaiting') }}</span>
             </div>
           </div>
         </section>
@@ -529,30 +545,29 @@ const fedBanks = [
 
           <div data-reveal="left" class="px-8 py-5 border-b border-rule flex items-center justify-between">
             <div class="flex items-center gap-4">
-              <span class="e-label text-cobalt">02</span>
+              <span class="e-label text-cobalt">{{ t('step2.num') }}</span>
               <div class="w-px h-3 bg-rule"></div>
-              <span class="e-label">Post-federation results</span>
+              <span class="e-label">{{ t('step2.title') }}</span>
             </div>
-            <span class="e-label text-stone-dark">After JSON tree concatenation</span>
+            <span class="e-label text-stone-dark">{{ t('step2.sub') }}</span>
           </div>
 
           <div data-reveal class="px-8 py-6 border-b border-rule flex items-start gap-6">
             <div class="w-px self-stretch bg-cobalt shrink-0"></div>
             <div class="flex-1">
-              <p class="e-label text-cobalt mb-2">Blind spot eliminated</p>
+              <p class="e-label text-cobalt mb-2">{{ t('step2.recoveryTitle') }}</p>
               <p class="text-[0.9375rem] text-stone leading-relaxed max-w-2xl">
-                The JSON Tree Concatenation Algorithm transferred fraud-detection intelligence from
-                Bank 1 and Bank 3 to Bank 2 with <strong class="text-paper">zero raw transaction records</strong> exchanged.
+                {{ t('step2.recoveryDesc') }}
               </p>
               <div class="flex flex-wrap gap-4 mt-4">
                 <div class="border border-rule px-4 py-3 text-sm">
-                  <span class="e-label block mb-2">Bank 2 AUPRC</span>
+                  <span class="e-label block mb-2">{{ t('step2.bank2AuprcLabel') }}</span>
                   <span class="font-mono text-danger-text">0.5006</span>
                   <span class="text-stone mx-2">→</span>
                   <span class="font-mono text-cobalt font-semibold">0.9830</span>
                 </div>
                 <div class="border border-rule px-4 py-3 text-sm">
-                  <span class="e-label block mb-2">Bank 2 F1-Score</span>
+                  <span class="e-label block mb-2">{{ t('step2.bank2F1Label') }}</span>
                   <span class="font-mono text-danger-text">0.0000</span>
                   <span class="text-stone mx-2">→</span>
                   <span class="font-mono text-cobalt font-semibold">0.8526</span>
@@ -562,15 +577,33 @@ const fedBanks = [
           </div>
 
           <div v-if="perBankFederated" class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-rule border-b border-rule">
-            <div data-reveal><BankMetricCard bank-id="bank_1" bank-name="Bank 1" bank-label="High-risk profile" :auprc="perBankFederated.bank_1.auprc" :f1-score="perBankFederated.bank_1.f1_score" :is-federated="true" :delay="0" /></div>
-            <div data-reveal data-delay="120"><BankMetricCard bank-id="bank_2" bank-name="Bank 2" bank-label="Retail / Recovered" :auprc="perBankFederated.bank_2.auprc" :f1-score="perBankFederated.bank_2.f1_score" :is-blind-spot="true" :is-federated="true" :delay="0" /></div>
-            <div data-reveal data-delay="240"><BankMetricCard bank-id="bank_3" bank-name="Bank 3" bank-label="Mixed profile" :auprc="perBankFederated.bank_3.auprc" :f1-score="perBankFederated.bank_3.f1_score" :is-federated="true" :delay="0" /></div>
+            <div data-reveal>
+              <BankMetricCard
+                bank-id="bank_1" :bank-name="t('banks.bank1Name')" :bank-label="t('banks.bank1Label')"
+                :auprc="perBankFederated.bank_1.auprc" :f1-score="perBankFederated.bank_1.f1_score"
+                :is-federated="true" :delay="0"
+              />
+            </div>
+            <div data-reveal data-delay="120">
+              <BankMetricCard
+                bank-id="bank_2" :bank-name="t('banks.bank2Name')" :bank-label="t('banks.bank2RecLabel')"
+                :auprc="perBankFederated.bank_2.auprc" :f1-score="perBankFederated.bank_2.f1_score"
+                :is-blind-spot="true" :is-federated="true" :delay="0"
+              />
+            </div>
+            <div data-reveal data-delay="240">
+              <BankMetricCard
+                bank-id="bank_3" :bank-name="t('banks.bank3Name')" :bank-label="t('banks.bank3Label')"
+                :auprc="perBankFederated.bank_3.auprc" :f1-score="perBankFederated.bank_3.f1_score"
+                :is-federated="true" :delay="0"
+              />
+            </div>
           </div>
 
           <div class="border-b border-rule">
             <div data-reveal="left" class="px-8 py-5 border-b border-rule flex items-center justify-between">
-              <span class="e-label">AUPRC comparison — local vs. federated</span>
-              <span class="e-label text-stone-dark">Round 5 federation</span>
+              <span class="e-label">{{ t('step2.chartTitle') }}</span>
+              <span class="e-label text-stone-dark">{{ t('step2.chartSub') }}</span>
             </div>
             <div data-reveal class="px-8 py-8">
               <AuprcBarChart :local-metrics="localMetrics" :federated-auprc="federatedMetrics.global_model_metrics.auprc" />
@@ -579,31 +612,31 @@ const fedBanks = [
 
           <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-rule border-b border-rule">
             <div data-reveal class="px-8 py-8">
-              <p class="e-label text-success-text mb-5">Federated global model</p>
+              <p class="e-label text-success-text mb-5">{{ t('step2.fedModel') }}</p>
               <p class="e-num-xl text-success-text">{{ (federatedMetrics.global_model_metrics.auprc * 100).toFixed(2) }}%</p>
-              <p class="e-label mt-2 mb-5">AUPRC</p>
+              <p class="e-label mt-2 mb-5">{{ t('step2.auprc') }}</p>
               <div class="border-t border-rule pt-5">
                 <p class="e-num-md text-success-text">{{ federatedMetrics.global_model_metrics.f1_score.toFixed(4) }}</p>
-                <p class="e-label mt-1.5">F1-Score</p>
+                <p class="e-label mt-1.5">{{ t('step2.f1') }}</p>
               </div>
             </div>
             <div data-reveal data-delay="120" class="px-8 py-8">
-              <p class="e-label text-warn-text mb-5">Privacy tax</p>
+              <p class="e-label text-warn-text mb-5">{{ t('step2.taxTitle') }}</p>
               <p class="e-num-xl text-warn-text">{{ federatedMetrics.privacy_tax }}</p>
-              <p class="e-label mt-2 mb-5">AUPRC gap vs. centralized baseline</p>
+              <p class="e-label mt-2 mb-5">{{ t('step2.taxSub') }}</p>
               <div class="border-t border-rule pt-5">
                 <p class="text-[0.875rem] text-stone leading-relaxed">
-                  At only 1.46%, the trade-off strongly favours federation over centralized data pooling.
+                  {{ t('step2.taxNote') }}
                 </p>
               </div>
             </div>
             <div data-reveal data-delay="240" class="px-8 py-8">
-              <p class="e-label text-stone mb-5">Centralized baseline</p>
+              <p class="e-label text-stone mb-5">{{ t('step2.baselineTitle') }}</p>
               <p class="e-num-xl text-stone-light">{{ (federatedMetrics.centralized_baseline_reference.auprc * 100).toFixed(2) }}%</p>
-              <p class="e-label mt-2 mb-5">AUPRC (raw data pooled — privacy violation)</p>
+              <p class="e-label mt-2 mb-5">{{ t('step2.baselineSub') }}</p>
               <div class="border-t border-rule pt-5">
                 <p class="text-[0.875rem] text-stone-dark leading-relaxed">
-                  Reference upper bound. Requires all raw transaction data centralized — not permissible in regulated banking.
+                  {{ t('step2.baselineNote') }}
                 </p>
               </div>
             </div>
@@ -611,24 +644,22 @@ const fedBanks = [
 
           <div v-if="featureImportance" class="border-b border-rule">
             <div data-reveal="left" class="px-8 py-5 border-b border-rule flex items-center justify-between">
-              <span class="e-label">Feature importance — global model (Round 5)</span>
+              <span class="e-label">{{ t('step2.featTitle') }}</span>
               <div class="flex items-center gap-5">
                 <span class="flex items-center gap-2 e-label">
-                  <span class="w-2.5 h-1 bg-cobalt inline-block"></span>Engineered
+                  <span class="w-2.5 h-1 bg-cobalt inline-block"></span>{{ t('step2.featEngineered') }}
                 </span>
                 <span class="flex items-center gap-2 e-label">
-                  <span class="w-2.5 h-1 bg-rule-light inline-block"></span>Raw
+                  <span class="w-2.5 h-1 bg-rule-light inline-block"></span>{{ t('step2.featRaw') }}
                 </span>
               </div>
             </div>
             <div data-reveal class="px-8 py-8">
               <FeatureImportanceChart :features="featureImportance.top_features" />
               <div class="mt-6 border-l border-cobalt pl-5">
-                <p class="e-label text-cobalt mb-2">Key insight</p>
+                <p class="e-label text-cobalt mb-2">{{ t('step2.insightTitle') }}</p>
                 <p class="text-[0.9375rem] text-stone leading-relaxed">
-                  <strong class="text-paper">errorBalanceOrig</strong> (gain: 45,200) and
-                  <strong class="text-paper">errorBalanceDest</strong> (gain: 21,500) are balance-anomaly
-                  engineered features accounting for over <strong class="text-cobalt">77%</strong> of total model gain.
+                  {{ t('step2.insightDesc') }}
                 </p>
               </div>
             </div>
@@ -641,8 +672,8 @@ const fedBanks = [
       <section class="border-b border-rule">
 
         <div data-reveal="left" class="px-8 py-5 border-b border-rule flex items-center justify-between">
-          <span class="e-label">JSON tree concatenation algorithm</span>
-          <span class="e-label text-stone-dark">No gradient sharing · No FedAvg</span>
+          <span class="e-label">{{ t('algo.title') }}</span>
+          <span class="e-label text-stone-dark">{{ t('algo.sub') }}</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-rule">
@@ -667,12 +698,12 @@ const fedBanks = [
         </div>
 
         <div data-reveal class="px-8 py-8 border-t border-rule">
-          <p class="e-label text-center mb-5">Theoretical basis — XGBoost additive scoring</p>
+          <p class="e-label text-center mb-5">{{ t('algo.basisLabel') }}</p>
           <p class="font-mono text-[1rem] text-stone-light text-center">
             ŷ<sub>fed</sub>(x) = Σ<sub>k∈T₁</sub>fₖ(x) + Σ<sub>k∈T₂</sub>fₖ(x) + Σ<sub>k∈T₃</sub>fₖ(x)
           </p>
           <p class="e-label text-center text-stone-dark mt-3" style="letter-spacing:0.15em">
-            Tree arrays from K₁ + K₂ + K₃ estimators are structurally identical in JSON schema — concatenation is lossless
+            {{ t('algo.basisNote') }}
           </p>
         </div>
 
@@ -683,10 +714,9 @@ const fedBanks = [
             </svg>
           </div>
           <div>
-            <p class="text-[1rem] font-semibold text-paper mb-2">Raw-data isolation guarantee</p>
+            <p class="text-[1rem] font-semibold text-paper mb-2">{{ t('algo.privacyTitle') }}</p>
             <p class="text-[0.9375rem] text-stone leading-relaxed">
-              At no stage are raw transaction records, customer identifiers, or account balances transmitted.
-              Only structural model artifacts — split features, thresholds, leaf scores — are exchanged between institutions.
+              {{ t('algo.privacyDesc') }}
             </p>
           </div>
         </div>
@@ -697,13 +727,13 @@ const fedBanks = [
       <div class="border-b border-rule py-3 overflow-hidden" aria-hidden="true">
         <div class="marquee-track">
           <div class="marquee-inner marquee-inner--reverse">
-            <template v-for="item in [...marqueeItems, ...marqueeItems]" :key="'r' + item">
+            <template v-for="(item, idx) in [...marqueeItems, ...marqueeItems]" :key="'r' + idx + item">
               <span class="e-label text-stone-dark px-8" style="letter-spacing:0.18em">{{ item }}</span>
               <span class="e-label text-rule-soft px-2">·</span>
             </template>
           </div>
           <div class="marquee-inner marquee-inner--reverse" aria-hidden="true">
-            <template v-for="item in [...marqueeItems, ...marqueeItems]" :key="'r2' + item">
+            <template v-for="(item, idx) in [...marqueeItems, ...marqueeItems]" :key="'r2' + idx + item">
               <span class="e-label text-stone-dark px-8" style="letter-spacing:0.18em">{{ item }}</span>
               <span class="e-label text-rule-soft px-2">·</span>
             </template>
@@ -717,8 +747,8 @@ const fedBanks = [
          FOOTER
     ═══════════════════════════════════════════════════════════════════ -->
     <footer data-reveal="fade" class="px-8 py-6 flex items-center justify-between">
-      <span class="e-label">Sothun Darachhat · Bachelor's Thesis · 2026</span>
-      <span class="e-label text-stone-dark">Dataset: PaySim Synthetic Financial Transactions · 6.35M Records</span>
+      <span class="e-label">{{ t('footer.left') }}</span>
+      <span class="e-label text-stone-dark">{{ t('footer.right') }}</span>
     </footer>
 
   </div>

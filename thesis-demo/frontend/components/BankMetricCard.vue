@@ -1,4 +1,6 @@
 <script setup lang="ts">
+const { t } = useI18n()
+
 // ── Props ──────────────────────────────────────────────────────────────────
 interface Props {
   bankId:      'bank_1' | 'bank_2' | 'bank_3'
@@ -97,7 +99,7 @@ const animStyle = computed(() => ({
         <svg class="w-2.5 h-2.5 text-danger-text shrink-0" viewBox="0 0 24 24" fill="currentColor">
           <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
         </svg>
-        <span class="e-label text-danger-text" style="letter-spacing:0.2em">Blind spot</span>
+        <span class="e-label text-danger-text" style="letter-spacing:0.2em">{{ t('card.blindSpotChip') }}</span>
       </div>
 
       <div
@@ -108,14 +110,14 @@ const animStyle = computed(() => ({
         <svg class="w-2.5 h-2.5 text-success-text shrink-0" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
         </svg>
-        <span class="e-label text-success-text" style="letter-spacing:0.2em">Recovered</span>
+        <span class="e-label text-success-text" style="letter-spacing:0.2em">{{ t('card.recoveredChip') }}</span>
       </div>
     </div>
 
     <!-- ── AUPRC ──────────────────────────────────────────────────────── -->
     <div class="mb-6">
       <div class="flex items-baseline justify-between mb-3">
-        <span class="e-label">AUPRC</span>
+        <span class="e-label">{{ t('card.auprc') }}</span>
         <span class="e-num-lg" :class="theme.numColor">{{ auprcPercent }}%</span>
       </div>
       <!-- Hairline progress bar — editorial 1px track -->
@@ -127,7 +129,7 @@ const animStyle = computed(() => ({
     <!-- ── F1-Score ───────────────────────────────────────────────────── -->
     <div>
       <div class="flex items-baseline justify-between mb-3">
-        <span class="e-label">F1-Score</span>
+        <span class="e-label">{{ t('card.f1') }}</span>
         <span
           class="e-num-md"
           :class="f1Score === 0 && !isFederated ? 'text-danger-text' : theme.numColor"
@@ -145,7 +147,7 @@ const animStyle = computed(() => ({
         class="e-label text-danger-text mt-3"
         style="letter-spacing:0.18em"
       >
-        Zero fraud labels — model cannot learn fraud patterns
+        {{ t('card.zeroFraudNote') }}
       </p>
     </div>
 
@@ -155,10 +157,10 @@ const animStyle = computed(() => ({
         <svg class="w-3.5 h-3.5 text-success-text shrink-0" viewBox="0 0 24 24" fill="currentColor">
           <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
         </svg>
-        <span class="e-label text-success-text">Blind spot eliminated via JSON tree concatenation</span>
+        <span class="e-label text-success-text">{{ t('card.recoveryLabel') }}</span>
       </div>
       <p class="text-[0.875rem] text-stone">
-        Received fraud-detection trees from Bank 1 and Bank 3 with zero raw data transfer.
+        {{ t('card.recoveryDetail') }}
       </p>
     </div>
 
