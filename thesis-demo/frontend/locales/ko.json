@@ -3,7 +3,8 @@
     "title": "FED·FRAUD·DETECT",
     "subtitle": "JSON 트리 연결 데모",
     "author": "Sothun Darachhat",
-    "year": "2026"
+    "year": "2026",
+    "scrollToTop": "맨 위로"
   },
   "hero": {
     "tag": "학사 논문 · 인터랙티브 데모",

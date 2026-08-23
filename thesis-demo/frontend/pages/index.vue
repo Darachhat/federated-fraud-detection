@@ -827,5 +827,10 @@ const fedBanks = computed(() => [
       <span class="e-label text-stone-dark">{{ t('footer.right') }}</span>
     </footer>
 
+    <!-- ═══════════════════════════════════════════════════════════════════
+         SCROLL TO TOP BUTTON
+    ═══════════════════════════════════════════════════════════════════ -->
+    <ScrollToTopButton />
+
   </div>
 </template>
