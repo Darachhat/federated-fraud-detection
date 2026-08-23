@@ -253,7 +253,11 @@ const fedBanks = computed(() => [
     ═══════════════════════════════════════════════════════════════════ -->
     <nav class="fixed top-0 left-0 right-0 z-50 h-[52px] flex items-center border-b border-rule bg-ink/96 backdrop-blur-sm px-4 sm:px-6 lg:px-8">
       <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
-        <div class="w-4 h-4 sm:w-[18px] sm:h-[18px] bg-cobalt shrink-0" aria-hidden="true"></div>
+        <img
+          src="/logo.png"
+          alt="FED·FRAUD·DETECT Logo"
+          class="w-6 h-6 sm:w-7 sm:h-7 object-contain rounded-[3px] border border-cobalt/40 shadow-sm"
+        />
         <span class="e-label text-[10px] sm:text-[11px]">{{ t('nav.title') }}</span>
       </div>
       <div class="mx-4 lg:mx-6 h-4 w-px bg-rule hidden md:block"></div>
@@ -867,7 +871,14 @@ const fedBanks = computed(() => [
          FOOTER
     ═══════════════════════════════════════════════════════════════════ -->
     <footer data-reveal="fade" class="px-4 sm:px-6 lg:px-8 py-5 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-      <span class="e-label">{{ t('footer.left') }}</span>
+      <div class="flex items-center gap-3">
+        <img
+          src="/logo.png"
+          alt="FED·FRAUD·DETECT Logo"
+          class="w-5 h-5 object-contain opacity-80"
+        />
+        <span class="e-label">{{ t('footer.left') }}</span>
+      </div>
       <span class="e-label text-stone-dark">{{ t('footer.right') }}</span>
     </footer>
 
