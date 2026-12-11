@@ -3,6 +3,7 @@
     "title": "FED·FRAUD·DETECT",
     "subtitle": "JSON 트리 연결 데모",
     "author": "Sothun Darachhat",
+    "portfolio": "포트폴리오",
     "year": "2026",
     "scrollToTop": "맨 위로",
     "lightMode": "라이트",
@@ -144,6 +145,30 @@
     "keyMetric3Label": "프라이버시 세금",
     "keyMetric3Sub": "중앙화 데이터 풀링 상한선 대비 격차",
     "footerNote": "ResearchGate 출판 · DOI: 10.13140/RG.2.2.20045.40164 · CC BY 4.0 라이선스"
+  },
+  "tour": {
+    "eyebrow": "인터랙티브 투어 맵",
+    "sub": "노드를 클릭하거나 ↑ ↓ 방향키로 이동하세요",
+    "prev": "이전 섹션",
+    "next": "다음 섹션",
+    "sections": {
+      "hero": "개요",
+      "demo": "실시간 데모",
+      "xgboost": "XGBoost 이유",
+      "architecture": "5계층 구조",
+      "glossary": "핵심 용어",
+      "paper": "학사 논문",
+      "footer": "요약"
+    },
+    "nodes": {
+      "bank1": "은행 1 · 고위험",
+      "bank2": "은행 2 · 블라인드 스팟",
+      "bank3": "은행 3 · 혼합",
+      "hub": "Federated XGBoost",
+      "arch": "5계층 파이프라인",
+      "glossary": "핵심 용어",
+      "paper": "논문 및 DOI"
+    }
   },
   "fraudFlow": {
     "headerTitle": "AI 사기 탐지 작동 방식",

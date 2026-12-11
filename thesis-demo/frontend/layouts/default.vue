@@ -26,6 +26,7 @@
   --c-danger-text: 185 28 28;
   --c-success-text: 21 128 61;
   --c-warn-text: 161 98 7;
+  --c-cobalt-text: 0 71 255;
 }
 
 html.dark {
@@ -44,6 +45,7 @@ html.dark {
   --c-danger-text: 224 80 80;
   --c-success-text: 61 184 122;
   --c-warn-text: 201 162 39;
+  --c-cobalt-text: 91 141 255;
 }
 
 html {

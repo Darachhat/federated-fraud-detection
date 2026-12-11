@@ -1,7 +1,16 @@
 <script setup lang="ts">
-// ── i18n & Theme Composables ──────────────────────────────────────────────
+// ── i18n, Theme & Tour Composables ────────────────────────────────────────
 const { locale, setLocale, t, availableLocales } = useI18n()
 const { isDark, initTheme, toggleTheme } = useTheme()
+const {
+  activeIndex: tourIndex,
+  activeSection: tourSection,
+  totalSections: tourTotal,
+  progressPercent: tourProgress,
+  prevSection,
+  nextSection,
+  initTourObserver
+} = useSectionTour()
 
 // ── Types ─────────────────────────────────────────────────────────────────
 interface BankMetrics { auprc: number; f1_score: number; note?: string }
@@ -90,10 +99,12 @@ onMounted(() => {
     }
   }
   setTimeout(tryLenis, 300)
+  const stopTour = initTourObserver()
 
   onUnmounted(() => {
     observer.disconnect()
     mutObs.disconnect()
+    stopTour()
   })
 })
 
@@ -265,8 +276,43 @@ const fedBanks = computed(() => [
       <div class="mx-4 lg:mx-6 h-4 w-px bg-rule hidden md:block"></div>
       <span class="e-label text-stone-dark hidden md:inline truncate">{{ t('nav.subtitle') }}</span>
 
-      <!-- Right actions: Theme Toggle + Language Switcher + Author + Year -->
-      <div class="ml-auto flex items-center gap-2.5 sm:gap-4">
+      <!-- Right actions: Tour Stepper + Theme Toggle + Language Switcher + Author -->
+      <div class="ml-auto flex items-center gap-2 sm:gap-4">
+
+        <!-- Section Counter (01 / 07) + ↑ / ↓ Stepper -->
+        <div class="hidden md:flex items-center gap-2">
+          <span class="font-mono text-[10px] text-paper tabular-nums">
+            {{ String(tourIndex + 1).padStart(2, '0') }}
+            <span class="text-stone">/ {{ String(tourTotal).padStart(2, '0') }}</span>
+          </span>
+          <span class="font-mono text-[10px] text-stone hidden xl:inline truncate max-w-[110px]">
+            {{ t(`tour.sections.${tourSection.key}`) }}
+          </span>
+          <div class="inline-flex items-center border border-rule bg-surface/80 divide-x divide-rule">
+            <button
+              type="button"
+              class="w-6 h-6 flex items-center justify-center text-stone hover:text-paper hover:bg-surface-raised disabled:opacity-30 transition-colors"
+              :disabled="tourIndex === 0"
+              :title="t('tour.prev')"
+              @click="prevSection"
+            >
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m18 15-6-6-6 6"/>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="w-6 h-6 flex items-center justify-center text-stone hover:text-paper hover:bg-surface-raised disabled:opacity-30 transition-colors"
+              :disabled="tourIndex >= tourTotal - 1"
+              :title="t('tour.next')"
+              @click="nextSection"
+            >
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
 
         <!-- White (Default) / Dark Mode Toggle -->
         <button
@@ -304,20 +350,38 @@ const fedBanks = computed(() => [
           </button>
         </div>
 
-        <div class="hidden lg:flex items-center gap-6">
+        <div class="hidden lg:flex items-center gap-4">
+          <div class="h-4 w-px bg-rule" aria-hidden="true"></div>
+          <a
+            href="https://portfolio.sothundarachhat.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-2.5 py-1 border border-rule bg-surface/80 hover:border-cobalt/60 hover:bg-surface-raised text-[10px] font-mono tracking-wider text-paper inline-flex items-center gap-1.5 transition-all duration-200"
+            title="https://portfolio.sothundarachhat.com/"
+          >
+            <span>{{ t('nav.portfolio') }}</span>
+            <span class="text-cobalt">↗</span>
+          </a>
           <div class="h-4 w-px bg-rule" aria-hidden="true"></div>
           <span class="e-label">{{ t('nav.author') }}</span>
           <div class="h-4 w-px bg-rule" aria-hidden="true"></div>
           <span class="e-label">{{ t('nav.year') }}</span>
         </div>
       </div>
+
+      <!-- Thin Tour Progress Hairline -->
+      <div
+        class="absolute bottom-0 left-0 h-[2px] bg-cobalt transition-all duration-300 ease-out"
+        :style="{ width: `${tourProgress}%` }"
+        aria-hidden="true"
+      />
     </nav>
 
     <!-- ═══════════════════════════════════════════════════════════════════
          HERO — Parallax editorial display header
          Display heading moves at 30% scroll speed (Locomotive signature)
     ═══════════════════════════════════════════════════════════════════ -->
-    <header class="pt-[52px] border-b border-rule overflow-hidden">
+    <header id="hero" class="pt-[52px] border-b border-rule overflow-hidden scroll-mt-[52px]">
 
       <!-- Display headline section -->
       <div class="border-b border-rule px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 lg:pt-10 pb-6 sm:pb-8 overflow-hidden">
@@ -358,7 +422,7 @@ const fedBanks = computed(() => [
           </div>
 
           <div class="lg:col-span-5">
-            <FraudFlowBackground />
+            <ThesisConstellation />
           </div>
         </div>
       </div>
@@ -420,7 +484,7 @@ const fedBanks = computed(() => [
     <!-- ═══════════════════════════════════════════════════════════════════
          MAIN CONTENT
     ═══════════════════════════════════════════════════════════════════ -->
-    <main>
+    <main id="demo" class="scroll-mt-[52px]">
 
       <!-- ─── CONTROLS ────────────────────────────────────────────────── -->
       <section class="border-b border-rule px-4 sm:px-6 lg:px-8 py-5 sm:py-6 lg:py-7 bg-surface/30">
@@ -873,16 +937,24 @@ const fedBanks = computed(() => [
       </section>
 
       <!-- ─── WHAT IS XGBOOST & WHY WE CHOSE IT ────────────────────────── -->
-      <XgboostExplainer />
+      <div id="xgboost" class="scroll-mt-[52px]">
+        <XgboostExplainer />
+      </div>
 
       <!-- ─── 5-LAYER SYSTEM ARCHITECTURE (HOW IT WORKS) ─────────────── -->
-      <ArchitectureLayers />
+      <div id="architecture" class="scroll-mt-[52px]">
+        <ArchitectureLayers />
+      </div>
 
       <!-- ─── KEY TERMS & EXAMPLES GLOSSARY ────────────────────────────── -->
-      <KeyGlossary />
+      <div id="glossary" class="scroll-mt-[52px]">
+        <KeyGlossary />
+      </div>
 
       <!-- ─── RESEARCHGATE PUBLICATION SHOWCASE ────────────────────────── -->
-      <ResearchGatePaperCard />
+      <div id="paper" class="scroll-mt-[52px]">
+        <ResearchGatePaperCard />
+      </div>
 
       <!-- ─── SECOND MARQUEE (reversed direction) ───────────────────────── -->
       <div class="border-b border-rule py-3 overflow-hidden" aria-hidden="true">
@@ -907,21 +979,32 @@ const fedBanks = computed(() => [
     <!-- ═══════════════════════════════════════════════════════════════════
          FOOTER
     ═══════════════════════════════════════════════════════════════════ -->
-    <footer data-reveal="fade" class="px-4 sm:px-6 lg:px-8 py-5 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-      <div class="flex items-center gap-3">
+    <footer id="footer" data-reveal="fade" class="scroll-mt-[52px] px-4 sm:px-6 lg:px-8 py-5 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
         <img
           src="/logo.png"
           alt="FED·FRAUD·DETECT Logo"
           class="w-5 h-5 object-contain opacity-80"
         />
         <span class="e-label">{{ t('footer.left') }}</span>
+        <span class="text-rule-light" aria-hidden="true">·</span>
+        <a
+          href="https://portfolio.sothundarachhat.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-[11px] text-cobalt hover:underline inline-flex items-center gap-1"
+        >
+          <span>{{ t('nav.portfolio') }}</span>
+          <span>↗</span>
+        </a>
       </div>
       <span class="e-label text-stone-dark">{{ t('footer.right') }}</span>
     </footer>
 
     <!-- ═══════════════════════════════════════════════════════════════════
-         SCROLL TO TOP BUTTON
+         RIGHT-EDGE VERTICAL DOT RAIL & SCROLL TO TOP
     ═══════════════════════════════════════════════════════════════════ -->
+    <TourDotRail />
     <ScrollToTopButton />
 
   </div>

@@ -3,6 +3,7 @@
     "title": "FED·FRAUD·DETECT",
     "subtitle": "ការបង្ហាញ JSON Tree Concatenation",
     "author": "Sothun Darachhat",
+    "portfolio": "ផលប័ត្រស្នាដៃ",
     "year": "2026",
     "scrollToTop": "ឡើងលើវិញ",
     "lightMode": "ភ្លឺ",
@@ -144,6 +145,30 @@
     "keyMetric3Label": "ពន្ធឯកជនភាព",
     "keyMetric3Sub": "គម្លាតធៀបនឹង centralized upper bound",
     "footerNote": "បោះពុម្ពផ្សាយលើ ResearchGate · DOI: 10.13140/RG.2.2.20045.40164 · អាជ្ញាបណ្ណ CC BY 4.0"
+  },
+  "tour": {
+    "eyebrow": "ផែនទីដំណើរការអន្តរកម្ម",
+    "sub": "ចុចលើចំណុចណាមួយ ឬប្រើគ្រាប់ចុច ↑ ↓ ដើម្បីរុករក",
+    "prev": "ផ្នែកមុន",
+    "next": "ផ្នែកបន្ទាប់",
+    "sections": {
+      "hero": "ទិដ្ឋភាពទូទៅ",
+      "demo": "ការសាកល្បងផ្ទាល់",
+      "xgboost": "ហេតុអ្វី XGBoost",
+      "architecture": "ប្រព័ន្ធ 5 ស្រទាប់",
+      "glossary": "ពាក្យគន្លឹះ",
+      "paper": "និក្ខេបបទ និង DOI",
+      "footer": "សង្ខេប"
+    },
+    "nodes": {
+      "bank1": "ធនាគារ 1 · ហានិភ័យខ្ពស់",
+      "bank2": "ធនាគារ 2 · ចំណុចខ្វាក់",
+      "bank3": "ធនាគារ 3 · ចម្រុះ",
+      "hub": "Federated XGBoost",
+      "arch": "ដំណើរការ 5 ស្រទាប់",
+      "glossary": "ពាក្យគន្លឹះ",
+      "paper": "និក្ខេបបទ & DOI"
+    }
   },
   "fraudFlow": {
     "headerTitle": "របៀបដែល AI របស់យើងចាប់ការក្លែងបន្លំ",

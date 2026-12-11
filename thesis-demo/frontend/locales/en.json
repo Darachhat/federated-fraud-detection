@@ -3,6 +3,7 @@
     "title": "FED·FRAUD·DETECT",
     "subtitle": "JSON Tree Concatenation Demo",
     "author": "Sothun Darachhat",
+    "portfolio": "Portfolio",
     "year": "2026",
     "scrollToTop": "Scroll to top",
     "lightMode": "Light",
@@ -144,6 +145,30 @@
     "keyMetric3Label": "PRIVACY TAX",
     "keyMetric3Sub": "Gap vs. centralized pooling upper bound",
     "footerNote": "Published on ResearchGate · DOI: 10.13140/RG.2.2.20045.40164 · CC BY 4.0 License"
+  },
+  "tour": {
+    "eyebrow": "INTERACTIVE TOUR MAP",
+    "sub": "Pick a node or use ↑ ↓ arrow keys to explore",
+    "prev": "Previous section",
+    "next": "Next section",
+    "sections": {
+      "hero": "Overview",
+      "demo": "Live Pipeline",
+      "xgboost": "Why XGBoost",
+      "architecture": "5-Layer System",
+      "glossary": "Key Terms",
+      "paper": "Thesis Paper",
+      "footer": "Summary"
+    },
+    "nodes": {
+      "bank1": "Bank 1 · High-Risk",
+      "bank2": "Bank 2 · Blind Spot",
+      "bank3": "Bank 3 · Mixed",
+      "hub": "Federated XGBoost",
+      "arch": "5-Layer Pipeline",
+      "glossary": "Key Terms",
+      "paper": "Thesis & DOI"
+    }
   },
   "fraudFlow": {
     "headerTitle": "HOW OUR AI CATCHES FRAUD",
