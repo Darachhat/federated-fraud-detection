@@ -15,7 +15,7 @@ export default {
       fontFamily: {
         sans:  ['Pretendard', '"Kantumruy Pro"', '"Noto Sans Khmer"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         serif: ['"Nanum Myeongjo"', 'Georgia', 'serif'],
-        mono:  ['"JetBrains Mono"', '"Fira Code"', 'Consolas', 'monospace']
+        mono:  ['"JetBrains Mono"', 'Pretendard', '"Kantumruy Pro"', '"Noto Sans Khmer"', '"Fira Code"', 'Consolas', 'monospace']
       },
       fontSize: {
         // Metadata / label tier — tracked uppercase, 9-11px
@@ -28,15 +28,27 @@ export default {
       },
       // ── EDITORIAL PALETTE ────────────────────────────────────────────────
       colors: {
-        // Monochromatic foundation
-        ink:   '#0B0B0B',
-        paper: '#FFFFFF',
+        // Monochromatic foundation (driven by CSS variables for Light/Dark)
+        ink:   'rgb(var(--c-ink) / <alpha-value>)',
+        paper: 'rgb(var(--c-paper) / <alpha-value>)',
         // Structural grid lines
-        rule:  { DEFAULT: '#1E1E1E', soft: '#2A2A2A', light: '#3A3A3A' },
+        rule: {
+          DEFAULT: 'rgb(var(--c-rule) / <alpha-value>)',
+          soft:    'rgb(var(--c-rule-soft) / <alpha-value>)',
+          light:   'rgb(var(--c-rule-light) / <alpha-value>)'
+        },
         // Text tiers
-        stone: { DEFAULT: '#6B6B6B', light: '#8A8A8A', dark: '#3D3D3D' },
+        stone: {
+          DEFAULT: 'rgb(var(--c-stone) / <alpha-value>)',
+          light:   'rgb(var(--c-stone-light) / <alpha-value>)',
+          dark:    'rgb(var(--c-stone-dark) / <alpha-value>)'
+        },
         // Card surface
-        surface: { DEFAULT: '#111111', raised: '#161616', muted: '#0E0E0E' },
+        surface: {
+          DEFAULT: 'rgb(var(--c-surface) / <alpha-value>)',
+          raised:  'rgb(var(--c-surface-raised) / <alpha-value>)',
+          muted:   'rgb(var(--c-surface-muted) / <alpha-value>)'
+        },
         // Single accent: electric cobalt (used sparingly on interactive elements only)
         cobalt: {
           DEFAULT: '#0047FF',
@@ -46,9 +58,9 @@ export default {
           glow:    'rgba(0, 71, 255, 0.25)'
         },
         // Status semantics (desaturated, not neon)
-        danger:  { DEFAULT: '#CC2A2A', dim: 'rgba(204, 42, 42, 0.08)', text: '#E05050', border: 'rgba(204, 42, 42, 0.25)' },
-        success: { DEFAULT: '#1A7A4A', dim: 'rgba(26, 122, 74, 0.08)',  text: '#3DB87A', border: 'rgba(26, 122, 74, 0.25)' },
-        warn:    { DEFAULT: '#8A6A00', dim: 'rgba(138, 106, 0, 0.08)',  text: '#C9A227', border: 'rgba(138, 106, 0, 0.25)' }
+        danger:  { DEFAULT: '#CC2A2A', dim: 'rgba(204, 42, 42, 0.08)', text: 'rgb(var(--c-danger-text) / <alpha-value>)', border: 'rgba(204, 42, 42, 0.25)' },
+        success: { DEFAULT: '#1A7A4A', dim: 'rgba(26, 122, 74, 0.08)',  text: 'rgb(var(--c-success-text) / <alpha-value>)', border: 'rgba(26, 122, 74, 0.25)' },
+        warn:    { DEFAULT: '#8A6A00', dim: 'rgba(138, 106, 0, 0.08)',  text: 'rgb(var(--c-warn-text) / <alpha-value>)', border: 'rgba(138, 106, 0, 0.25)' }
       },
       // ── SPACING ──────────────────────────────────────────────────────────
       spacing: {

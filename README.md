@@ -33,7 +33,7 @@ accumulate transaction histories with **zero confirmed fraud cases**.
 A supervised fraud detection model trained on such data achieves:
 ```
 Bank 2 (Retail) — Local-Only Baseline:
-  AUPRC    = 0.0000   ← Total detection failure
+  AUPRC    = 0.5006   ← Random-classifier blind spot
   F1-Score = 0.0000   ← Total detection failure
 ```
 
@@ -57,7 +57,7 @@ Bank 1 ◄── federated global model ◄────────────�
 Bank 2 ◄── federated global model ◄────────────────────────┤
 Bank 3 ◄── federated global model ◄────────────────────────┘
 
-Result: Bank 2 AUPRC = 0.0000 → 0.9830 (FL Round 5)
+Result: Bank 2 AUPRC = 0.5006 → 0.9830 (FL Round 5)
         No raw data ever leaves any institution.
 ```
 
@@ -307,7 +307,7 @@ pip install xgboost==1.7.6
 # Verify: python -c "import xgboost; print(xgboost.__version__)"
 ```
 
-### `AUPRC = 0.0 for Bank 2 after federation`
+### `AUPRC = 0.5006 (or F1 = 0.0) for Bank 2 after federation`
 ```bash
 # This is expected at Round 0 (Local-Only baseline).
 # If it persists after Round 1, verify:

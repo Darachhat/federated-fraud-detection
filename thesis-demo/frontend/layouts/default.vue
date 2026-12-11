@@ -10,7 +10,41 @@
 /* ── RESET & BASE ────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-:root { color-scheme: dark; }
+:root {
+  color-scheme: light;
+  --c-ink: 255 255 255;
+  --c-paper: 15 23 42;
+  --c-surface: 248 250 252;
+  --c-surface-raised: 241 245 249;
+  --c-surface-muted: 244 244 245;
+  --c-rule: 226 232 240;
+  --c-rule-soft: 203 213 225;
+  --c-rule-light: 148 163 184;
+  --c-stone: 71 85 105;
+  --c-stone-light: 51 65 85;
+  --c-stone-dark: 100 116 139;
+  --c-danger-text: 185 28 28;
+  --c-success-text: 21 128 61;
+  --c-warn-text: 161 98 7;
+}
+
+html.dark {
+  color-scheme: dark;
+  --c-ink: 11 11 11;
+  --c-paper: 255 255 255;
+  --c-surface: 17 17 17;
+  --c-surface-raised: 22 22 22;
+  --c-surface-muted: 14 14 14;
+  --c-rule: 30 30 30;
+  --c-rule-soft: 42 42 42;
+  --c-rule-light: 58 58 58;
+  --c-stone: 107 107 107;
+  --c-stone-light: 138 138 138;
+  --c-stone-dark: 61 61 61;
+  --c-danger-text: 224 80 80;
+  --c-success-text: 61 184 122;
+  --c-warn-text: 201 162 39;
+}
 
 html {
   scroll-behavior: smooth;
@@ -20,8 +54,9 @@ html {
 }
 
 body {
-  background-color: #0B0B0B;
-  color: #FFFFFF;
+  background-color: rgb(var(--c-ink));
+  color: rgb(var(--c-paper));
+  transition: background-color 0.25s ease, color 0.25s ease;
   font-family: 'Pretendard', 'Kantumruy Pro', 'Noto Sans Khmer', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -33,8 +68,8 @@ body {
 
 /* ── SCROLLBAR: editorial hairline ─────────────────────────────────────── */
 ::-webkit-scrollbar { width: 2px; height: 2px; }
-::-webkit-scrollbar-track { background: #0B0B0B; }
-::-webkit-scrollbar-thumb { background: #1E1E1E; }
+::-webkit-scrollbar-track { background: rgb(var(--c-ink)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--c-rule)); }
 ::-webkit-scrollbar-thumb:hover { background: #0047FF; }
 
 /* ── PAGE TRANSITION ────────────────────────────────────────────────────── */
@@ -44,9 +79,9 @@ body {
 /* ── EDITORIAL LAYOUT PRIMITIVES ────────────────────────────────────────── */
 
 /* Structural 1px rule borders — the grid framework */
-.e-rule          { border-color: #1E1E1E; }
-.e-rule-soft     { border-color: #2A2A2A; }
-.e-rule-light    { border-color: #3A3A3A; }
+.e-rule          { border-color: rgb(var(--c-rule)); }
+.e-rule-soft     { border-color: rgb(var(--c-rule-soft)); }
+.e-rule-light    { border-color: rgb(var(--c-rule-light)); }
 
 /* Metadata label — 11px uppercase tracked */
 .e-label {
@@ -54,7 +89,7 @@ body {
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #6B6B6B;
+  color: rgb(var(--c-stone));
   line-height: 1.2;
 }
 
@@ -110,7 +145,21 @@ html[lang="km"] strong {
   line-height: 1.65;
 }
 
+html[lang="km"] .font-mono {
+  font-family: 'JetBrains Mono', 'Kantumruy Pro', 'Noto Sans Khmer', monospace;
+  letter-spacing: 0.02em;
+  line-height: 1.55;
+}
+
 /* ── KOREAN (KO) TYPOGRAPHY OVERRIDES ───────────────────────────────────── */
+html[lang="ko"] body {
+  font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html[lang="ko"] .font-mono {
+  font-family: 'JetBrains Mono', 'Pretendard', monospace;
+}
+
 html[lang="ko"] .e-display {
   font-size: clamp(2.75rem, 6.5vw, 6.5rem);
   line-height: 1.05;

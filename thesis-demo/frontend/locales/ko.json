@@ -4,7 +4,9 @@
     "subtitle": "JSON 트리 연결 데모",
     "author": "Sothun Darachhat",
     "year": "2026",
-    "scrollToTop": "맨 위로"
+    "scrollToTop": "맨 위로",
+    "lightMode": "라이트",
+    "darkMode": "다크"
   },
   "hero": {
     "tag": "학사 논문 · 인터랙티브 데모",
@@ -14,7 +16,7 @@
     "line3": "사기",
     "line4": "탐지",
     "desc": "XGBoost 의사결정 트리의 덧셈적 특성을 활용한 새로운 프라이버시 보호 알고리즘 — 원시 데이터 전송 없이 순수 JSON 파일 연결을 통해 연합 모델 공유를 가능하게 합니다.",
-    "meta": "PaySim · 635만 레코드"
+    "meta": "PaySim · 636만 레코드"
   },
   "strip": {
     "bank2Auprc": "은행 2 로컬 AUPRC",
@@ -43,7 +45,7 @@
     "title": "로컬 훈련 결과",
     "sub": "은행별 AUPRC + F1-Score",
     "blindSpotTitle": "블라인드 스팟 문제",
-    "blindSpotDesc": "은행 2는 2,272,208건의 합법적인 거래가 있지만 사기 레이블이 전혀 없어 — 격리된 상태에서 사기 패턴을 학습할 수 없습니다. AUPRC 0.5006은 통계적으로 무작위 분류기와 동일합니다."
+    "blindSpotDesc": "은행 2는 2,272,208건의 정상 거래가 있지만 사기 레이블이 전혀 없어 — 격리된 상태에서 사기 패턴을 학습할 수 없습니다. AUPRC 0.5006은 통계적으로 무작위 분류기와 동일합니다."
   },
   "banks": {
     "bank1Name": "은행 1",
@@ -143,8 +145,201 @@
     "keyMetric3Sub": "중앙화 데이터 풀링 상한선 대비 격차",
     "footerNote": "ResearchGate 출판 · DOI: 10.13140/RG.2.2.20045.40164 · CC BY 4.0 라이선스"
   },
+  "fraudFlow": {
+    "headerTitle": "AI 사기 탐지 작동 방식",
+    "treesBadge": "3개 은행 · 데이터 공유 없음",
+    "normalTxn": "정상 결제 · $45",
+    "normalCheck": "계좌 A $45 송금 → 계좌 B $45 입금",
+    "fraudStart": "의심 이체 · $1,000",
+    "fraudCheck": "계좌 A에서 $1,000 출금 → 계좌 B 입금 $0",
+    "gate": "공동 은행 AI 검사",
+    "approved": "정상 승인",
+    "detected": "차단됨",
+    "step1": "01 송금 시작",
+    "step2": "02 자금 불일치",
+    "step3": "03 AI 검사",
+    "step4": "04 사기 차단",
+    "caption": "은행 2는 과거 사기 이력이 전혀 없지만, 고객 데이터를 공유하지 않고도 은행 1·3의 학습 결과를 함께 활용해 사라진 자금을 즉시 차단합니다."
+  },
+  "xgboostSection": {
+    "title": "XGBoost 선택 이유 · 핵심 엔진",
+    "sub": "XGBoost의 개념과 연합 사기 탐지에 최적인 이유",
+    "whatTag": "00 · XGBOOST란?",
+    "whatTitle": "eXtreme Gradient Boosting — 순차적 결정 트리 앙상블",
+    "whatDesc": "XGBoost는 여러 개의 결정 트리(Decision Tree)를 순차적으로 학습시키는 앙상블 알고리즘입니다. 각 새 트리는 이전 트리의 오차를 보완하며, 모든 트리의 점수를 합산해 최종 사기 확률을 예측하므로 빠르고 정확하며 JSON 직렬화가 간편합니다.",
+    "whatFormulaNote": "은행별 100개 순차 트리(max_depth = 6, learning_rate = 0.1)의 점수를 합산해 최종 사기 확률 산출",
+    "whyLabel": "신경망 대신 XGBOOST를 선택한 4가지 이유",
+    "reasons": {
+      "r1": {
+        "num": "01",
+        "tag": "정형 데이터",
+        "title": "금융 정형(Tabular) 데이터에 최적",
+        "desc": "잔액, 거래 금액, 거래 유형 같은 구조화된 금융 테이블에서는 그래디언트 부스팅 트리가 딥러닝 신경망보다 더 높은 정확도와 안정성을 보입니다."
+      },
+      "r2": {
+        "num": "02",
+        "tag": "불균형 처리",
+        "title": "극심한 불균형 내장 지원 (scale_pos_weight = 773)",
+        "desc": "사기 비율 0.13%(773:1) 환경에서도 별도의 인위적 오버샘플링 없이 희귀한 사기 클래스에 직접 가중치를 부여합니다."
+      },
+      "r3": {
+        "num": "03",
+        "tag": "실용성",
+        "title": "일반 CPU 환경에서의 빠른 학습",
+        "desc": "값비싼 GPU 클러스터 없이도 표준 멀티코어 CPU만으로 수백만 건의 PaySim 거래 데이터를 빠르게 학습할 수 있습니다."
+      },
+      "r4": {
+        "num": "04",
+        "tag": "연합 학습 적합성",
+        "title": "무손실 JSON 트리 연결 가능",
+        "desc": "연속 가중치를 평균내는 FedAvg와 달리, XGBoost는 이산 JSON 트리를 합산하므로 비-IID 은행 간 클라이언트 드리프트 없이 직접 병합할 수 있습니다."
+      }
+    }
+  },
+  "architecture": {
+    "title": "시스템 아키텍처 · 작동 원리",
+    "sub": "원시 은행 데이터 사일로에서 프라이버시 보호 사기 탐지까지의 5계층 파이프라인",
+    "simpleMode": "간단히 보기",
+    "techMode": "기술 상세 보기",
+    "privacyBoundary": "프라이버시 경계 · JSON 트리 구조만 전송됨 (원시 거래 데이터 0건)",
+    "beforeLabel": "은행 2 로컬 단독",
+    "afterLabel": "은행 2 연합 학습 (R1–R5)",
+    "layer1": {
+      "num": "01",
+      "tag": "DATA SILOS",
+      "title": "데이터 및 비-IID 은행 분할",
+      "simple": "636만 건의 PaySim 거래 데이터(773:1 사기 불균형)로 3개 은행을 시뮬레이션합니다. 은행 2는 저위험 소매 은행으로 사기 사례가 0건이어서 단독 AI 모델이 완전히 실패하는 블라인드 스팟이 발생합니다.",
+      "tech": "계층적 80/20 글로벌 분할(글로벌 테스트 1,272,524건, seed=42), 거래 유형별 비-IID 분할, 은행별 80/20 로컬 학습/검증 분할(통합 학습 4,072,078건: 은행 1 = 1,064,011 @ 0.2892%, 은행 2 = 2,272,208 @ 0.0000%, 은행 3 = 735,859 @ 0.2893%).",
+      "module": "src/data/partitioner.py",
+      "badge1": "6,362,620건 거래",
+      "badge2": "비-IID 은행 3곳",
+      "badge3": "127만 글로벌 테스트"
+    },
+    "layer2": {
+      "num": "02",
+      "tag": "FEATURES",
+      "title": "도메인 기반 특성 공학",
+      "simple": "거래 금액만으로는 숨겨진 사기 패턴을 찾기 어렵습니다. 두 가지 잔액 오차 특성이 이체 및 현금 인출 시 잔액 불일치를 즉시 포착합니다.",
+      "tech": "식별자 열(nameOrig, nameDest, isFlaggedFraud) 제거, 거래 유형 원-핫 인코딩 후 errorBalanceOrig = newbalanceOrig - (oldbalanceOrg - amount) 및 errorBalanceDest = newbalanceDest - (oldbalanceDest + amount) 계산.",
+      "module": "src/data/preprocessor.py",
+      "badge1": "errorBalanceOrig",
+      "badge2": "errorBalanceDest",
+      "badge3": "원-핫 인코딩"
+    },
+    "layer3": {
+      "num": "03",
+      "tag": "LOCAL AI",
+      "title": "로컬 XGBoost 학습 (각 은행 내부)",
+      "simple": "각 은행은 자체 서버의 비공개 데이터로만 XGBoost 사기 탐지 모델을 학습합니다. 고객의 원시 거래 기록은 절대 은행 밖으로 나가지 않습니다.",
+      "tech": "XGBClassifier(n_estimators=100, max_depth=6, learning_rate=0.1, scale_pos_weight=773, eval_metric='aucpr'). 1라운드는 새로 학습하고 2–5라운드는 이전 글로벌 모델(xgb_model)로 웜 스타트한 뒤 JSON으로 직렬화합니다.",
+      "module": "src/models/xgboost_trainer.py",
+      "badge1": "라운드당 100 트리",
+      "badge2": "최대 깊이 6",
+      "badge3": "웜 스타트 R2–R5"
+    },
+    "layer4": {
+      "num": "04",
+      "tag": "FEDERATION",
+      "title": "JSON 트리 연결 서버",
+      "simple": "신경망 가중치 평균(FedAvg)은 결정 트리에 적용할 수 없습니다. 대신 글로벌 서버가 각 은행의 JSON 트리 구조를 직접 병합하여 원시 데이터 없이 통합 사기 탐지 모델을 생성합니다.",
+      "tech": "각 클라이언트 JSON에서 learner.gradient_booster.model.trees를 추출하고 트리 ID를 순차 재인덱싱한 뒤 trees, num_trees, tree_info, iteration_indptr를 갱신하여 가산 점수 합산(Additive Scoring) ŷ_global(x) = Σ Σ f_k^(i)(x)를 보존합니다.",
+      "module": "src/federated/aggregator.py",
+      "badge1": "원시 데이터 공유 0건",
+      "badge2": "무손실 트리 병합",
+      "badge3": "5 라운드 통신"
+    },
+    "layer5": {
+      "num": "05",
+      "tag": "EVALUATION",
+      "title": "불균형 데이터 맞춤 평가 및 성과",
+      "simple": "사기 비율이 0.13%일 때 정확도(Accuracy)는 사기를 0건 잡아도 99.87%가 나와 왜곡됩니다. AUPRC와 F1-Score 기준, 은행 2는 단 1라운드 만에 완전한 탐지 실패에서 중앙화 수준으로 회복합니다.",
+      "tech": "Accuracy 제외, global_test.csv(threshold=0.5)에서 평가. 은행 2는 AUPRC 0.5006 → 0.9830, F1 0.0000 → 0.8526(R2–R5)으로 회복되며 중앙화 상한선(0.9976 AUPRC) 대비 프라이버시 세금은 1.46%에 불과합니다.",
+      "module": "src/evaluation/metrics.py",
+      "badge1": "0.5006 → 0.9830 AUPRC",
+      "badge2": "0.0000 → 0.8526 F1",
+      "badge3": "프라이버시 세금 1.46%"
+    }
+  },
+  "glossary": {
+    "title": "핵심 용어 및 예시",
+    "sub": "실제 논문 수치를 바탕으로 한 쉬운 용어 해설",
+    "searchPlaceholder": "용어 검색 (예: AUPRC, JSON, Bank 2)...",
+    "exampleLabel": "예시",
+    "emptyState": "일치하는 용어가 없습니다.",
+    "tabs": {
+      "all": "전체 (9)",
+      "metrics": "평가 지표",
+      "algorithm": "알고리즘",
+      "data": "데이터 및 프라이버시"
+    },
+    "items": {
+      "auprc": {
+        "cat": "metrics",
+        "tag": "지표",
+        "term": "AUPRC",
+        "meaning": "정밀도-재현율 곡선 아래 면적(Area Under the Precision-Recall Curve). 모든 임계값에서 희귀한 사기 거래를 정상 거래보다 얼마나 잘 순위화하는지 측정합니다.",
+        "example": "사기 비율 0.13% 환경에서 '모두 정상'이라 예측해도 정확도(Accuracy)는 99.87%가 되지만, AUPRC는 이를 걸러냅니다. 은행 2는 연합 학습 후 0.5006에서 0.9830으로 상승합니다."
+      },
+      "f1": {
+        "cat": "metrics",
+        "tag": "지표",
+        "term": "F1-Score",
+        "meaning": "임계값 0.5에서 정밀도(오탐 감소)와 재현율(실제 사기 탐지)의 조화 평균입니다.",
+        "example": "은행 2는 단독 학습 시 F1 = 0.0000(사기 0건 탐지)이지만, 연합 2–5라운드 후 F1 = 0.8526(정밀도 0.7482, 재현율 0.9909)에 도달합니다."
+      },
+      "concat": {
+        "cat": "algorithm",
+        "tag": "알고리즘",
+        "term": "JSON 트리 연결 (Tree Concatenation)",
+        "meaning": "신경망 가중치를 평균내는 FedAvg 대신, 각 은행의 XGBoost JSON 결정 트리 배열을 직접 이어 붙이는 병합 기법입니다.",
+        "example": "100개 트리(은행 1) + 100개 트리(은행 2) + 100개 트리(은행 3) = 하나의 글로벌 JSON 모델 내 300개 트리로 손실 없이 가산 예측을 보존합니다."
+      },
+      "blindSpot": {
+        "cat": "data",
+        "tag": "문제점",
+        "term": "블라인드 스팟 문제",
+        "meaning": "저위험 소매 은행이 수백만 건의 정상 거래를 보유하고도 확인된 사기 사례가 0건일 때 단독 AI가 사기 패턴을 전혀 학습하지 못하는 현상입니다.",
+        "example": "은행 2는 2,272,208건의 거래 중 사기 레이블이 0건입니다. 단독 학습 시 탐지율 0%(F1 = 0.0000)에 머물다 연합 학습으로 은행 1·3의 패턴을 공유받습니다."
+      },
+      "nonIid": {
+        "cat": "data",
+        "tag": "데이터 사일로",
+        "term": "비-IID 데이터 (Non-IID)",
+        "meaning": "독립 동일 분포가 아닌 데이터 — 각 은행마다 고객군과 거래 유형 분포가 서로 다릅니다.",
+        "example": "은행 1은 고위험 이체/현금인출(사기 0.2892%), 은행 2는 소매 결제/입금(0.0000%), 은행 3은 혼합 거래(0.2893%)를 보유합니다."
+      },
+      "privacyTax": {
+        "cat": "metrics",
+        "tag": "트레이드오프",
+        "term": "프라이버시 세금 (Privacy Tax)",
+        "meaning": "원시 데이터를 모두 중앙 서버에 모았을 때와 프라이버시를 보호하는 연합 학습 간의 작은 성능 격차입니다.",
+        "example": "중앙화 풀링은 0.9976 AUPRC(개인정보 침해), 연합 학습은 0.9830 AUPRC를 기록해 프라이버시 세금은 단 1.46%입니다."
+      },
+      "xgboost": {
+        "cat": "algorithm",
+        "tag": "모델",
+        "term": "XGBoost & scale_pos_weight",
+        "meaning": "여러 결정 트리의 점수를 합산하는 그래디언트 부스팅 모델로, scale_pos_weight를 통해 희귀한 사기 오분류에 큰 페널티를 부여합니다.",
+        "example": "정상 773건당 사기 1건 비율에서 scale_pos_weight=773은 사기 1건 미탐지 비용을 오탐 1건보다 773배 크게 반영합니다."
+      },
+      "balanceError": {
+        "cat": "algorithm",
+        "tag": "특성 공학",
+        "term": "잔액 오차 특성 (Balance Error)",
+        "meaning": "이체/출금 후 계좌 잔액이 거래 금액과 일치하는지 계산하는 도메인 특성(errorBalanceOrig, errorBalanceDest)입니다.",
+        "example": "$1,000을 이체했는데 송금자 잔액이 $1,000 줄지 않으면 오차가 0이 아니게 되며, 이는 전체 모델 중요도의 77% 이상을 차지합니다."
+      },
+      "fedVsCentral": {
+        "cat": "data",
+        "tag": "프라이버시",
+        "term": "연합 학습 vs. 중앙화 풀링",
+        "meaning": "연합 학습은 모델 구조만 공유해 GDPR/PDPA를 준수하는 반면, 중앙화 방식은 원시 고객 데이터를 한 서버로 모읍니다.",
+        "example": "중앙화 모드에서는 4,072,078건의 원시 행이 이동하지만, 연합 모드에서는 원시 데이터가 단 1건도 은행 밖으로 나가지 않으며 JSON 트리만 교환됩니다."
+      }
+    }
+  },
   "footer": {
     "left": "Sothun Darachhat · 학사 논문 · 2026",
-    "right": "데이터셋: PaySim 합성 금융 거래 · 635만 레코드"
+    "right": "데이터셋: PaySim 합성 금융 거래 · 636만 레코드"
   }
 }

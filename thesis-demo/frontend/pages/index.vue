@@ -1,6 +1,7 @@
 <script setup lang="ts">
-// ── i18n Composable ───────────────────────────────────────────────────────
+// ── i18n & Theme Composables ──────────────────────────────────────────────
 const { locale, setLocale, t, availableLocales } = useI18n()
+const { isDark, initTheme, toggleTheme } = useTheme()
 
 // ── Types ─────────────────────────────────────────────────────────────────
 interface BankMetrics { auprc: number; f1_score: number; note?: string }
@@ -42,8 +43,9 @@ const skewStyle = computed(() => {
   return { transform: `skewY(${skew}deg)` }
 })
 
-// ── Init scroll tracking ──────────────────────────────────────────────────
+// ── Init scroll tracking & theme ──────────────────────────────────────────
 onMounted(() => {
+  initTheme()
   // Activate scroll reveal
   const observer = new IntersectionObserver(
     (entries) => {
@@ -251,20 +253,40 @@ const fedBanks = computed(() => [
     <!-- ═══════════════════════════════════════════════════════════════════
          NAV — Fixed editorial navigation bar with Language Switcher
     ═══════════════════════════════════════════════════════════════════ -->
-    <nav class="fixed top-0 left-0 right-0 z-50 h-[52px] flex items-center border-b border-rule bg-ink/96 backdrop-blur-sm px-4 sm:px-6 lg:px-8">
+    <nav class="fixed top-0 left-0 right-0 z-50 h-[52px] flex items-center backdrop-blur-sm px-4 sm:px-6 lg:px-8">
       <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
         <img
           src="/logo.png"
           alt="FED·FRAUD·DETECT Logo"
-          class="w-6 h-6 sm:w-7 sm:h-7 object-contain rounded-[3px] border border-cobalt/40 shadow-sm"
+          class="w-6 h-6 sm:w-7 sm:h-7 object-contain rounded-[3px] shadow-sm"
         />
         <span class="e-label text-[10px] sm:text-[11px]">{{ t('nav.title') }}</span>
       </div>
       <div class="mx-4 lg:mx-6 h-4 w-px bg-rule hidden md:block"></div>
       <span class="e-label text-stone-dark hidden md:inline truncate">{{ t('nav.subtitle') }}</span>
 
-      <!-- Right actions: Language Switcher + Author + Year -->
-      <div class="ml-auto flex items-center gap-3 sm:gap-6">
+      <!-- Right actions: Theme Toggle + Language Switcher + Author + Year -->
+      <div class="ml-auto flex items-center gap-2.5 sm:gap-4">
+
+        <!-- White (Default) / Dark Mode Toggle -->
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          class="px-2 sm:px-2.5 py-1 border border-rule bg-surface/80 hover:bg-surface-raised text-[10px] sm:text-[11px] font-mono tracking-wider text-paper flex items-center gap-1.5 transition-all duration-200"
+          :title="isDark ? t('nav.lightMode') : t('nav.darkMode')"
+          @click="toggleTheme"
+        >
+          <!-- Sun icon (shown in Dark mode to switch to Light) -->
+          <svg v-if="isDark" class="w-3.5 h-3.5 text-warn-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+          </svg>
+          <!-- Moon icon (shown in White mode to switch to Dark) -->
+          <svg v-else class="w-3.5 h-3.5 text-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span class="hidden sm:inline">{{ isDark ? t('nav.lightMode') : t('nav.darkMode') }}</span>
+        </button>
 
         <!-- Editorial Language Switcher with Precision SVG Country Flags [ EN | KM | KO ] -->
         <div class="flex items-center border border-rule divide-x divide-rule bg-surface/80">
@@ -273,7 +295,7 @@ const fedBanks = computed(() => [
             :key="loc.code"
             :id="`lang-btn-${loc.code}`"
             class="px-2 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-mono tracking-wider flex items-center gap-1.5 transition-all duration-200"
-            :class="locale === loc.code ? 'bg-cobalt text-paper font-semibold shadow-sm' : 'text-stone hover:text-paper hover:bg-surface-raised'"
+            :class="locale === loc.code ? 'bg-cobalt text-white font-semibold shadow-sm' : 'text-stone hover:text-paper hover:bg-surface-raised'"
             :title="`${loc.name} (${loc.region})`"
             @click="setLocale(loc.code)"
           >
@@ -298,40 +320,46 @@ const fedBanks = computed(() => [
     <header class="pt-[52px] border-b border-rule overflow-hidden">
 
       <!-- Display headline section -->
-      <div class="border-b border-rule px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 lg:pt-14 pb-8 sm:pb-10 lg:pb-12 overflow-hidden">
+      <div class="border-b border-rule px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 lg:pt-10 pb-6 sm:pb-8 overflow-hidden">
         <!-- Top metadata row: parallax reveal from left -->
-        <div class="flex items-center justify-between mb-6 sm:mb-10 lg:mb-12">
+        <div class="flex items-center justify-between mb-4 sm:mb-6 lg:mb-8">
           <span data-reveal="left" class="e-label text-[10px] sm:text-[11px]">{{ t('hero.tag') }}</span>
           <span data-reveal="left" data-delay="100" class="e-label text-[10px] sm:text-[11px]">{{ t('hero.stack') }}</span>
         </div>
 
-        <!-- Display title — parallax at 30% scroll speed -->
-        <div class="parallax-slow scroll-skew" :style="{ ...heroParallax, ...skewStyle }">
-          <h1 class="e-display max-w-5xl">
-            <span data-reveal class="block overflow-visible py-0.5">
-              <span class="block">{{ t('hero.line1') }}</span>
-            </span>
-            <span data-reveal data-delay="80" class="block overflow-visible py-0.5">
-              <span class="block">{{ t('hero.line2') }}</span>
-            </span>
-            <span data-reveal data-delay="160" class="block overflow-visible py-0.5">
-              <span class="block text-cobalt">{{ t('hero.line3') }}</span>
-            </span>
-            <span data-reveal data-delay="240" class="block overflow-visible py-0.5">
-              <span class="block">{{ t('hero.line4') }}</span>
-            </span>
-          </h1>
-        </div>
+        <!-- 12-Col Grid: Display Title + Description (Left) | Real-Time Detection Panel (Right) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="parallax-slow scroll-skew" :style="{ ...heroParallax, ...skewStyle }">
+              <h1 class="e-display max-w-5xl">
+                <span data-reveal class="block overflow-visible py-0.5">
+                  <span class="block">{{ t('hero.line1') }}</span>
+                </span>
+                <span data-reveal data-delay="80" class="block overflow-visible py-0.5">
+                  <span class="block">{{ t('hero.line2') }}</span>
+                </span>
+                <span data-reveal data-delay="160" class="block overflow-visible py-0.5">
+                  <span class="block text-cobalt">{{ t('hero.line3') }}</span>
+                </span>
+                <span data-reveal data-delay="240" class="block overflow-visible py-0.5">
+                  <span class="block">{{ t('hero.line4') }}</span>
+                </span>
+              </h1>
+            </div>
 
-        <!-- Bottom row: description + author -->
-        <div class="mt-6 sm:mt-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6 sm:gap-8">
-          <p data-reveal data-delay="300" class="text-[0.875rem] sm:text-[0.9375rem] text-stone leading-[1.75] max-w-md">
-            {{ t('hero.desc') }}
-          </p>
-          <span data-reveal="fade" data-delay="400" class="e-label sm:text-right shrink-0">
-            {{ t('hero.meta') }}<br>
-            <span class="text-stone-light mt-1 block">{{ t('nav.author') }} · {{ t('nav.year') }}</span>
-          </span>
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-1">
+              <p data-reveal data-delay="260" class="text-[0.875rem] sm:text-[0.9375rem] text-stone leading-[1.7] max-w-xl">
+                {{ t('hero.desc') }}
+              </p>
+              <span data-reveal="fade" data-delay="320" class="e-label sm:text-right shrink-0">
+                {{ t('hero.meta') }}
+              </span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <FraudFlowBackground />
+          </div>
         </div>
       </div>
 
@@ -843,6 +871,15 @@ const fedBanks = computed(() => [
         </div>
 
       </section>
+
+      <!-- ─── WHAT IS XGBOOST & WHY WE CHOSE IT ────────────────────────── -->
+      <XgboostExplainer />
+
+      <!-- ─── 5-LAYER SYSTEM ARCHITECTURE (HOW IT WORKS) ─────────────── -->
+      <ArchitectureLayers />
+
+      <!-- ─── KEY TERMS & EXAMPLES GLOSSARY ────────────────────────────── -->
+      <KeyGlossary />
 
       <!-- ─── RESEARCHGATE PUBLICATION SHOWCASE ────────────────────────── -->
       <ResearchGatePaperCard />

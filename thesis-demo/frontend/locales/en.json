@@ -4,7 +4,9 @@
     "subtitle": "JSON Tree Concatenation Demo",
     "author": "Sothun Darachhat",
     "year": "2026",
-    "scrollToTop": "Scroll to top"
+    "scrollToTop": "Scroll to top",
+    "lightMode": "Light",
+    "darkMode": "Dark"
   },
   "hero": {
     "tag": "Bachelor's Thesis · Interactive Demo",
@@ -14,7 +16,7 @@
     "line3": "Fraud",
     "line4": "Detection",
     "desc": "A novel, privacy-preserving algorithm that leverages the additive nature of XGBoost decision trees — enabling federated model sharing via pure JSON file concatenation, with zero raw data transfer.",
-    "meta": "PaySim · 6.35M Records"
+    "meta": "PaySim · 6.36M Records"
   },
   "strip": {
     "bank2Auprc": "Bank 2 local AUPRC",
@@ -143,8 +145,201 @@
     "keyMetric3Sub": "Gap vs. centralized pooling upper bound",
     "footerNote": "Published on ResearchGate · DOI: 10.13140/RG.2.2.20045.40164 · CC BY 4.0 License"
   },
+  "fraudFlow": {
+    "headerTitle": "HOW OUR AI CATCHES FRAUD",
+    "treesBadge": "3 Banks · 0 Data Shared",
+    "normalTxn": "Normal Payment · $45",
+    "normalCheck": "Account A sends $45 → Account B gets $45",
+    "fraudStart": "Suspicious Transfer · $1,000",
+    "fraudCheck": "Account A loses $1,000, but Account B gets $0",
+    "gate": "Checked by Shared Bank AI",
+    "approved": "Approved",
+    "detected": "Blocked",
+    "step1": "01 Money Sent",
+    "step2": "02 Missing Money",
+    "step3": "03 Shared AI Check",
+    "step4": "04 Fraud Blocked",
+    "caption": "Even though Bank 2 has never seen fraud before, it uses shared knowledge from Banks 1 & 3 — without sharing customer data — to stop missing money instantly."
+  },
+  "xgboostSection": {
+    "title": "Why XGBoost · Core Engine",
+    "sub": "What XGBoost is and why it fits federated fraud detection",
+    "whatTag": "00 · WHAT IS XGBOOST?",
+    "whatTitle": "eXtreme Gradient Boosting — Sequential Decision Trees",
+    "whatDesc": "XGBoost is an ensemble machine learning algorithm that builds decision trees one after another. Each new tree learns from the errors of the previous trees, and the final fraud score is the sum of all tree outputs — making it fast, accurate, and easy to serialize as JSON.",
+    "whatFormulaNote": "100 sequential trees per bank (max_depth = 6, learning_rate = 0.1) summed into one fraud probability score",
+    "whyLabel": "4 REASONS WE CHOSE XGBOOST OVER NEURAL NETWORKS",
+    "reasons": {
+      "r1": {
+        "num": "01",
+        "tag": "TABULAR DATA",
+        "title": "Best-in-Class for Tabular Transactions",
+        "desc": "Structured banking tables (balances, amounts, transaction types) are handled more accurately and reliably by gradient-boosted trees than deep neural networks."
+      },
+      "r2": {
+        "num": "02",
+        "tag": "IMBALANCE",
+        "title": "Native Skew Handling (scale_pos_weight = 773)",
+        "desc": "With only 0.13% fraud (773:1 imbalance), XGBoost weights rare fraud cases directly during training without needing synthetic oversampling."
+      },
+      "r3": {
+        "num": "03",
+        "tag": "EFFICIENCY",
+        "title": "Fast CPU Training for Real Banks",
+        "desc": "Trains on millions of PaySim rows in seconds using standard multi-core CPUs — avoiding expensive GPU infrastructure."
+      },
+      "r4": {
+        "num": "04",
+        "tag": "FEDERATED FIT",
+        "title": "Enables Lossless JSON Tree Concatenation",
+        "desc": "Because XGBoost sums discrete JSON trees instead of continuous weights, banks can merge models directly without FedAvg weight-averaging drift."
+      }
+    }
+  },
+  "architecture": {
+    "title": "System Architecture · How It Works",
+    "sub": "5-layer pipeline from raw bank silos to privacy-preserving fraud detection",
+    "simpleMode": "Simple View",
+    "techMode": "Technical View",
+    "privacyBoundary": "PRIVACY BOUNDARY · ONLY JSON TREE STRUCTURES CROSS (0 RAW TRANSACTIONS)",
+    "beforeLabel": "Bank 2 Local-Only",
+    "afterLabel": "Bank 2 Federated (R1–R5)",
+    "layer1": {
+      "num": "01",
+      "tag": "DATA SILOS",
+      "title": "Data & Non-IID Bank Partitioning",
+      "simple": "Simulates three separate banks using 6.36M PaySim transactions (773:1 fraud imbalance). Bank 2 serves low-risk retail customers with zero fraud examples — creating a blind spot where isolated AI fails.",
+      "tech": "Stratified 80/20 global split (1,272,524 global test records, seed=42), Non-IID partitioning by transaction type, and 80/20 per-bank train/val holdout (4,072,078 pooled training rows: Bank 1 = 1,064,011 @ 0.2892%, Bank 2 = 2,272,208 @ 0.0000%, Bank 3 = 735,859 @ 0.2893%).",
+      "module": "src/data/partitioner.py",
+      "badge1": "6,362,620 Txns",
+      "badge2": "3 Non-IID Banks",
+      "badge3": "1.27M Global Test"
+    },
+    "layer2": {
+      "num": "02",
+      "tag": "FEATURES",
+      "title": "Domain Feature Engineering",
+      "simple": "Raw transaction amounts alone miss hidden fraud patterns. Two balance-error features expose when account balances do not add up after a transfer or cash-out.",
+      "tech": "Drops identifier columns (nameOrig, nameDest, isFlaggedFraud), one-hot encodes transaction type, and computes errorBalanceOrig = newbalanceOrig - (oldbalanceOrg - amount) and errorBalanceDest = newbalanceDest - (oldbalanceDest + amount).",
+      "module": "src/data/preprocessor.py",
+      "badge1": "errorBalanceOrig",
+      "badge2": "errorBalanceDest",
+      "badge3": "One-Hot Type"
+    },
+    "layer3": {
+      "num": "03",
+      "tag": "LOCAL AI",
+      "title": "Local XGBoost Training (Inside Each Bank)",
+      "simple": "Each bank trains its own XGBoost fraud detector privately on its own server. Raw customer names, amounts, and account records never leave the bank.",
+      "tech": "XGBClassifier(n_estimators=100, max_depth=6, learning_rate=0.1, scale_pos_weight=773, eval_metric='aucpr'). Round 1 trains from scratch; Rounds 2–5 warm-start via xgb_model from the prior global model and serialize to JSON.",
+      "module": "src/models/xgboost_trainer.py",
+      "badge1": "100 Trees / Round",
+      "badge2": "Max Depth 6",
+      "badge3": "Warm-Start R2–R5"
+    },
+    "layer4": {
+      "num": "04",
+      "tag": "FEDERATION",
+      "title": "JSON Tree Concatenation Server",
+      "simple": "Standard weight averaging (FedAvg) breaks decision trees. Instead, the Global Server directly merges the banks' JSON decision trees into one combined fraud detector without seeing any raw data.",
+      "tech": "Extracts learner.gradient_booster.model.trees from each client JSON, deep-copies and re-indexes tree IDs sequentially, and updates trees, num_trees, tree_info, and iteration_indptr — preserving additive scoring ŷ_global(x) = Σ Σ f_k^(i)(x).",
+      "module": "src/federated/aggregator.py",
+      "badge1": "0 Raw Data Shared",
+      "badge2": "Lossless Tree Merge",
+      "badge3": "5 Comm. Rounds"
+    },
+    "layer5": {
+      "num": "05",
+      "tag": "EVALUATION",
+      "title": "Imbalance-Safe Evaluation & Impact",
+      "simple": "With only 0.13% fraud, normal Accuracy is misleading (99.87% even when catching zero fraud). Using AUPRC and F1-Score, collaboration lifts Bank 2 from total failure to near-centralized accuracy in one round.",
+      "tech": "Accuracy excluded; evaluated on global_test.csv at threshold=0.5. Bank 2 recovers from 0.5006 → 0.9830 AUPRC and 0.0000 → 0.8526 F1 (R2–R5), incurring only a 1.46% privacy tax vs. centralized pooling (0.9976 AUPRC).",
+      "module": "src/evaluation/metrics.py",
+      "badge1": "0.5006 → 0.9830 AUPRC",
+      "badge2": "0.0000 → 0.8526 F1",
+      "badge3": "1.46% Privacy Tax"
+    }
+  },
+  "glossary": {
+    "title": "Key Terms & Examples",
+    "sub": "Plain-language guide with real thesis examples",
+    "searchPlaceholder": "Filter terms (e.g. AUPRC, JSON, Bank 2)...",
+    "exampleLabel": "EXAMPLE",
+    "emptyState": "No matching terms found.",
+    "tabs": {
+      "all": "All (9)",
+      "metrics": "Metrics",
+      "algorithm": "Algorithm",
+      "data": "Data & Privacy"
+    },
+    "items": {
+      "auprc": {
+        "cat": "metrics",
+        "tag": "METRIC",
+        "term": "AUPRC",
+        "meaning": "Area Under the Precision-Recall Curve. Measures how well the model ranks rare fraud cases above legitimate transactions across all thresholds.",
+        "example": "Under 0.13% fraud, a useless model predicting 'no fraud' scores 99.87% Accuracy — but AUPRC exposes it. Bank 2 jumps from 0.5006 (random) to 0.9830 AUPRC after federation."
+      },
+      "f1": {
+        "cat": "metrics",
+        "tag": "METRIC",
+        "term": "F1-Score",
+        "meaning": "The harmonic mean of Precision (low false alarms) and Recall (catching real fraud) at the 0.5 decision threshold.",
+        "example": "Bank 2 starts at 0.0000 F1 locally (catches 0 fraud). After 1–5 federated rounds, F1 reaches 0.8526 (Precision 0.7482, Recall 0.9909)."
+      },
+      "concat": {
+        "cat": "algorithm",
+        "tag": "ALGORITHM",
+        "term": "JSON Tree Concatenation",
+        "meaning": "Merging XGBoost models by appending their JSON decision-tree arrays instead of averaging neural network weights (FedAvg).",
+        "example": "100 trees (Bank 1) + 100 trees (Bank 2) + 100 trees (Bank 3) = 300 trees in one global JSON model, preserving exact additive predictions."
+      },
+      "blindSpot": {
+        "cat": "data",
+        "tag": "PROBLEM",
+        "term": "Blind Spot Problem",
+        "meaning": "When a low-risk retail bank has millions of legitimate transactions but zero confirmed fraud cases, isolated AI cannot learn fraud rules.",
+        "example": "Bank 2 holds 2,272,208 transactions and 0 fraud labels. Trained alone, it detects 0% of fraud (F1 = 0.0000) until federation shares patterns from Banks 1 & 3."
+      },
+      "nonIid": {
+        "cat": "data",
+        "tag": "DATA SILOS",
+        "term": "Non-IID Data",
+        "meaning": "Non-Independent and Identically Distributed data — each bank serves different customer profiles and transaction types.",
+        "example": "Bank 1 has high-risk TRANSFER/CASH_OUT (0.2892% fraud), Bank 2 has retail PAYMENT/CASH_IN (0.0000% fraud), and Bank 3 has mixed traffic (0.2893% fraud)."
+      },
+      "privacyTax": {
+        "cat": "metrics",
+        "tag": "TRADE-OFF",
+        "term": "Privacy Tax",
+        "meaning": "The small performance gap between privacy-preserving Federated Learning and pooling all raw data onto one central server.",
+        "example": "Centralized pooling scores 0.9976 AUPRC (violates privacy); Federated Learning scores 0.9830 AUPRC — a tiny 1.46% privacy tax."
+      },
+      "xgboost": {
+        "cat": "algorithm",
+        "tag": "MODEL",
+        "term": "XGBoost & scale_pos_weight",
+        "meaning": "Gradient-boosted decision trees that sum predictions across trees, using scale_pos_weight to penalize missed rare frauds.",
+        "example": "With 773 legitimate rows per 1 fraud row, scale_pos_weight=773 tells XGBoost that missing 1 fraud costs 773× more than 1 false alarm."
+      },
+      "balanceError": {
+        "cat": "algorithm",
+        "tag": "FEATURES",
+        "term": "Balance Error Features",
+        "meaning": "Domain-engineered features (errorBalanceOrig, errorBalanceDest) measuring whether account balances match the transaction amount.",
+        "example": "If $1,000 is transferred but the sender's balance does not drop by $1,000, errorBalanceOrig is non-zero — accounting for >77% of total model gain."
+      },
+      "fedVsCentral": {
+        "cat": "data",
+        "tag": "PRIVACY",
+        "term": "Federated vs. Centralized",
+        "meaning": "Federated Learning shares only model structures (GDPR/PDPA-compliant), whereas Centralized Pooling merges raw customer records.",
+        "example": "In Centralized mode, 4,072,078 raw rows move to one server. In Federated mode, 0 raw rows leave any bank — only JSON trees are exchanged."
+      }
+    }
+  },
   "footer": {
     "left": "Sothun Darachhat · Bachelor's Thesis · 2026",
-    "right": "Dataset: PaySim Synthetic Financial Transactions · 6.35M Records"
+    "right": "Dataset: PaySim Synthetic Financial Transactions · 6.36M Records"
   }
 }
